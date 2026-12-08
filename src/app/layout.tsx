@@ -1,27 +1,10 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Jost } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ConditionalStickyBar from '@/components/ConditionalStickyBar';
+import './fonts/fonts.css';
 import './globals.css';
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, siteJsonLd, jsonLdScript } from '@/lib/seo';
-
-// Self-hosted via next/font — no external Google Fonts request at
-// runtime (an actual SEO/performance improvement over the previous
-// Astro build's <link> tag: no render-blocking third-party request,
-// automatic font-display: swap, and no layout shift once loaded).
-const playfair = Playfair_Display({
-  variable: '--font-display-family',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic']
-});
-
-const jost = Jost({
-  variable: '--font-body-family',
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600']
-});
 
 // Content comes from Sanity. Pages are pre-built and served from Netlify's
 // cache. When something is published in the Studio, a Sanity webhook calls
@@ -56,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${jost.variable}`}>
+    <html lang="en">
       <body>
         {/* Business, both clinics and Dr. Barrett — powers Google's local
             knowledge panel and rich results. See src/lib/seo.ts. */}

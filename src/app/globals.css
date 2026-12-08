@@ -100,12 +100,9 @@
      a light editorial serif is what keeps this feeling like a spa brand
      and not a dashboard, paired with a lighter default weight than before.
   ------------------------------------------------------------------------ */
-  /* Resolved by next/font/google in layout.tsx (self-hosted at build time,
-     not a runtime Google Fonts request) — --font-display-family/--font-
-     body-family are the CSS variables next/font generates, already
-     carrying their own fallback stacks. */
-  --font-display: var(--font-display-family), Georgia, 'Times New Roman', serif;
-  --font-body: var(--font-body-family), 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
+  /* Bundled in fonts/fonts.css so builds don't depend on downloads from Google Fonts. */
+  --font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost Variable', 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
 
   /* --- TYPE: Scale (fluid via clamp — mobile-first, scales to desktop) --
      Pixel targets lifted verbatim from the handoff's type scale: H1
