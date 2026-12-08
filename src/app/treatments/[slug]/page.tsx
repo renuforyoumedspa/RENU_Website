@@ -7,6 +7,7 @@ import { getAllTreatments, getTreatmentBySlug, getRelatedTreatments } from '@/sa
 import { imageSrc } from '@/sanity/lib/image';
 import { resolveBeforeAfter } from '@/lib/before-after';
 import { DEFAULT_VISIT_STEPS, DEFAULT_FAQS, getDefaultAccordions } from '@/data/shared-content';
+import { treatmentSearchCopy, treatmentSummary } from '@/data/treatment-search-copy';
 import { EXOSOME_ADDON } from '@/data/add-ons';
 import BookingLink from '@/components/BookingLink';
 import { abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
@@ -20,17 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const treatment = await getTreatmentBySlug(slug);
   if (!treatment) return {};
-  // "Botox® in Stuart & Tequesta, FL | RENU Medical Aesthetics" — the
-  // treatment + city pairing is what patients search for, and what the old
-  // site's pages ranked on.
-  const title = `${treatment.name} in Stuart & Tequesta, FL`;
-  const laserTechnicianSlugs = new Set(['coollaser', 'tightening', 'ultherapy']);
-  const description = laserTechnicianSlugs.has(treatment.slug)
-    ? `${treatment.name} in Stuart and Tequesta, FL, performed by a laser technician with over four years of experience who trained under Dr. Barrett.`
-    : `${treatment.name} in Stuart and Tequesta, FL at physician-led RENU Medical Aesthetics. Explore benefits, treatment areas, recovery and real patient results.`;
+  const { title, description } = treatmentSearchCopy(treatment);
   const image = imageSrc(treatment.image);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/treatments/${treatment.slug}/` },
     openGraph: {
@@ -63,6 +57,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const related = await getRelatedTreatments(treatment, 3);
   const heroImageSrc = imageSrc(treatment.image);
   const contentImageSrc = imageSrc(treatment.contentImage);
+  const summary = treatmentSummary(treatment);
 
   // Structured data: the procedure itself, the breadcrumb trail, and the
   // Q&A that's visible on this page (the "What it treats" drop-downs plus
@@ -71,7 +66,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     '@context': 'https://schema.org',
     '@type': 'MedicalProcedure',
     name: treatment.name,
-    description: treatment.blurb,
+    description: summary,
     url: abs(`/treatments/${treatment.slug}/`),
     image: heroImageSrc ? abs(heroImageSrc) : undefined,
     procedureType: procedureType(treatment.techs),
@@ -129,19 +124,17 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             <div className="detail-treats">
               {/* With a photo, the box takes the photo's own shape so nothing
                   is cropped (often a side-by-side before & after). */}
-              <div
-                className="detail-treats__media"
-                style={contentImageSrc && treatment.contentImageDims ? { aspectRatio: `${treatment.contentImageDims.width} / ${treatment.contentImageDims.height}` } : undefined}
-              >
-                {contentImageSrc ? (
+              {contentImageSrc && (
+                <div
+                  className="detail-treats__media"
+                  style={treatment.contentImageDims ? { aspectRatio: `${treatment.contentImageDims.width} / ${treatment.contentImageDims.height}` } : undefined}
+                >
                   <Image src={contentImageSrc} alt={treatment.contentImageAlt || treatment.name} fill sizes="(min-width: 780px) 480px, 90vw" />
-                ) : (
-                  <span className="detail-placeholder-caption">content image — {treatment.name}</span>
-                )}
-              </div>
+                </div>
+              )}
               <div className="detail-treats__info">
                 <div className="detail-treats__prose">
-                  {treatment.body ? <PortableText value={treatment.body as never} /> : <p>{treatment.blurb}</p>}
+                  {treatment.body ? <PortableText value={treatment.body as never} /> : <p>{summary}</p>}
                 </div>
                 {/* What it is / How it works / How it helps / Treatable areas —
                     always shown (were click-to-open drop-downs). */}
@@ -173,12 +166,17 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
 
           <aside className="detail-aside">
             <span className="detail-aside__eyebrow">Book {treatment.name}</span>
-            <h3 className="detail-aside__title">Pick a time online</h3>
+            <h2 className="detail-aside__title">Pick a time online</h2>
             <div className="detail-aside__actions">
               <BookingLink>Book Online</BookingLink>
               <a href="tel:5614066123" className="detail-aside__call">Call 561-406-6123</a>
             </div>
-            <p className="detail-aside__note">Stuart (845 SE Osceola, 772-266-4450) or Tequesta (304 Tequesta Dr, 561-406-6123). Consults are with Dr. Barrett and include a full facial assessment — no obligation to treat that day.</p>
+            <p className="detail-aside__note">
+              <Link href="/locations/stuart/">Stuart</Link> (845 SE Osceola, 772-266-4450) or{' '}
+              <Link href="/locations/tequesta/">Tequesta</Link> (304 Tequesta Dr, 561-406-6123).
+              {' '}Consults are with <Link href="/about/#dr-barrett">Dr. Barrett</Link> and include a full facial assessment.
+              {' '}There&apos;s no obligation to treat that day.
+            </p>
           </aside>
         </div>
       </section>
@@ -241,13 +239,13 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       {related.length > 0 && (
         <section className="detail-related">
           <div className="detail-related__inner">
-            <h2 className="detail-related__title">Often paired with</h2>
+            <h2 className="detail-related__title">Related treatments</h2>
             <div className="detail-related__grid">
               {related.map((r) => (
                 <Link className="detail-related__card" href={`/treatments/${r.slug}/`} key={r._id}>
                   <div className="detail-related__area">{r.areas[0]}</div>
                   <div className="detail-related__name">{r.name}</div>
-                  <div className="detail-related__blurb">{r.blurb}</div>
+                  <div className="detail-related__blurb">{treatmentSummary(r)}</div>
                 </Link>
               ))}
             </div>

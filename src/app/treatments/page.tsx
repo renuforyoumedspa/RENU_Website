@@ -1,11 +1,12 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getAllTreatments } from '@/sanity/lib/queries';
+import TreatmentCards from '@/components/TreatmentCards';
 import TreatmentsGrid from '@/components/TreatmentsGrid';
 
 export const metadata: Metadata = {
-  title: 'Med Spa Treatments in Stuart & Tequesta, FL',
-  description: 'Every non-surgical treatment at RENU Medical Aesthetics: Botox®, dermal fillers, RENUlift™, Ultherapy®, laser resurfacing, microneedling and more. Serving Stuart, Tequesta, Jupiter and Port St. Lucie, FL.',
+  title: { absolute: 'Med Spa Treatments in Stuart & Tequesta, FL | RENU' },
+  description: 'Explore Botox®, dermal fillers, Ultherapy®, laser resurfacing and other nonsurgical treatments at RENU Medical Aesthetics in Stuart and Tequesta, FL.',
   alternates: { canonical: '/treatments/' }
 };
 
@@ -17,12 +18,18 @@ export default async function TreatmentsIndexPage() {
       <section className="idx-header idx-header--dark">
         <div className="idx-header__inner">
           <span className="idx-header__eyebrow">All treatments</span>
-          <h1 className="idx-header__title">Every treatment RENU offers, on one page.</h1>
-          <p className="idx-header__lead">Filter by area, by what&apos;s bothering you, or by technology. Each treatment opens its own page — one template, {treatments.length} treatments.</p>
+          <h1 className="idx-header__title">Nonsurgical treatments in Stuart and Tequesta</h1>
+          <p className="idx-header__lead">Explore {treatments.length} treatments for the face, skin, body and hair. Find out what each treatment is for and how to book a consultation.</p>
         </div>
       </section>
 
-      <Suspense fallback={null}>
+      <Suspense fallback={
+        <section className="idx-results" aria-label="All RENU treatments">
+          <div className="idx-results__inner">
+            <TreatmentCards treatments={treatments} />
+          </div>
+        </section>
+      }>
         <TreatmentsGrid treatments={treatments} />
       </Suspense>
     </>

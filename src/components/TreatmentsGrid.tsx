@@ -1,14 +1,9 @@
 'use client';
 
-import Link from '@/components/Link';
-import Image from 'next/image';
-import { useMemo, useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import type { Treatment } from '@/sanity/lib/queries';
-import { imageSrc } from '@/sanity/lib/image';
-import BookingLink from '@/components/BookingLink';
 import { AREAS, CONCERNS, TECHS } from '@/data/taxonomy';
-import { MOST_RECOMMENDED } from '@/data/recommended';
+import TreatmentCards from './TreatmentCards';
 
 const AXES = [
   { key: 'area', label: 'Area', values: AREAS },
@@ -17,83 +12,36 @@ const AXES = [
 ] as const;
 
 export default function TreatmentsGrid({ treatments }: { treatments: Treatment[] }) {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [filters, setFilters] = useState({
+  const filters = {
     area: searchParams.get('area') || 'All',
     concern: searchParams.get('concern') || 'All',
     tech: searchParams.get('tech') || 'All'
-  });
+  };
 
-  // Keep state in sync if the URL changes out from under us (back/forward nav).
-  useEffect(() => {
-    setFilters({
-      area: searchParams.get('area') || 'All',
-      concern: searchParams.get('concern') || 'All',
-      tech: searchParams.get('tech') || 'All'
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  function replaceFilters(params: URLSearchParams) {
+    const query = params.toString();
+    window.history.replaceState(null, '', query ? `/treatments/?${query}` : '/treatments/');
+  }
 
-  function setAxis(axis: 'area' | 'concern' | 'tech', value: string) {
-    const next = { ...filters, [axis]: value };
-    setFilters(next);
-    const params = new URLSearchParams();
-    if (next.area !== 'All') params.set('area', next.area);
-    if (next.concern !== 'All') params.set('concern', next.concern);
-    if (next.tech !== 'All') params.set('tech', next.tech);
-    const qs = params.toString();
-    router.replace(qs ? `/treatments/?${qs}` : '/treatments/', { scroll: false });
+  function setAxis(axis: keyof typeof filters, value: string) {
+    const params = new URLSearchParams(window.location.search);
+    if (value === 'All') params.delete(axis);
+    else params.set(axis, value);
+    replaceFilters(params);
   }
 
   function clearAll() {
-    setFilters({ area: 'All', concern: 'All', tech: 'All' });
-    router.replace('/treatments/', { scroll: false });
+    const params = new URLSearchParams(window.location.search);
+    for (const { key } of AXES) params.delete(key);
+    replaceFilters(params);
   }
 
-  // Client's most recommended treatments lead (in their order); the rest
-  // follow. Filters apply to both groups.
-  const recommended = useMemo(
-    () => new Map(MOST_RECOMMENDED.map((slug, i) => [slug, i])),
-    []
-  );
-
-  const shown = useMemo(
-    () =>
-      treatments.filter(
-        (t) =>
-          // Tags are multi-valued, so each card appears once however many
-          // of the selected tags it carries.
-          (filters.area === 'All' || (t.areas as string[]).includes(filters.area)) &&
-          (filters.concern === 'All' || t.concerns.includes(filters.concern)) &&
-          (filters.tech === 'All' || (t.techs as string[]).includes(filters.tech))
-      ),
-    [treatments, filters]
-  );
-  const top = shown.filter((t) => recommended.has(t.slug)).sort((a, b) => recommended.get(a.slug)! - recommended.get(b.slug)!);
-  const rest = shown.filter((t) => !recommended.has(t.slug));
-
-  const card = (t: Treatment) => (
-    <article className="idx-card" key={t._id}>
-      <div className="idx-card__media">
-        {imageSrc(t.image) && <Image src={imageSrc(t.image)!} alt={t.name} fill sizes="(min-width: 1080px) 33vw, (min-width: 620px) 50vw, 90vw" />}
-      </div>
-      <div className="idx-card__body">
-        <div className="idx-card__chips">
-          {/* Show the tag the visitor filtered by (e.g. "Body" for Sculptra®
-              under Area: Body), else the treatment's primary tag. */}
-          <span className="idx-chip idx-chip--area">{filters.area !== 'All' ? filters.area : t.areas[0]}</span>
-          <span className="idx-chip idx-chip--tech">{filters.tech !== 'All' ? filters.tech : t.techs[0]}</span>
-        </div>
-        <h3 className="idx-card__name">{t.name}</h3>
-        <p className="idx-card__blurb">{t.blurb}</p>
-        <div className="idx-card__actions">
-          <Link href={`/treatments/${t.slug}/`} className="btn btn--primary">See treatment</Link>
-          <BookingLink className="btn btn--secondary">Book visit</BookingLink>
-        </div>
-      </div>
-    </article>
+  const shown = treatments.filter(treatment =>
+    (filters.area === 'All' || treatment.areas.some(area => area === filters.area)) &&
+    (filters.concern === 'All' || treatment.concerns.includes(filters.concern)) &&
+    (filters.tech === 'All' || treatment.techs.some(tech => tech === filters.tech))
   );
 
   return (
@@ -128,20 +76,7 @@ export default function TreatmentsGrid({ treatments }: { treatments: Treatment[]
           </div>
 
           {shown.length > 0 ? (
-            <>
-              {top.length > 0 && (
-                <section className="idx-group" aria-labelledby="idx-group-top">
-                  <h2 className="idx-group__title" id="idx-group-top">Most sought-after treatments</h2>
-                  <div className="idx-grid">{top.map(card)}</div>
-                </section>
-              )}
-              {rest.length > 0 && (
-                <section className="idx-group" aria-labelledby={top.length > 0 ? 'idx-group-rest' : undefined}>
-                  {top.length > 0 && <h2 className="idx-group__title" id="idx-group-rest">More treatments</h2>}
-                  <div className="idx-grid">{rest.map(card)}</div>
-                </section>
-              )}
-            </>
+            <TreatmentCards treatments={shown} area={filters.area} tech={filters.tech} />
           ) : (
             <div className="idx-empty">
               <p>No treatment matches that combination.</p>
