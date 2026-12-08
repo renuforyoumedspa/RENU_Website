@@ -36,15 +36,19 @@ export const DEFAULT_BEFORE_AFTERS = [
 // Any section written for the treatment in Sanity (whatItIs, howItWorks,
 // howItHelps, treatableAreas) replaces its generated default.
 export function getDefaultAccordions(treatment: {
-  name: string; areas: readonly string[]; techs: readonly string[]; concerns: readonly string[]; blurb: string;
+  name: string; slug?: string; areas: readonly string[]; techs: readonly string[]; concerns: readonly string[]; blurb: string;
   whatItIs?: string; howItWorks?: string; howItHelps?: string; treatableAreas?: string;
 }) {
   const areaLower = listToSentence(treatment.areas).toLowerCase();
   const concernLower = listToSentence(treatment.concerns).toLowerCase();
   const tech = treatment.techs[0].toLowerCase();
   const article = /^[aeiou]/.test(tech) ? 'an' : 'a';
+  const laserTechnicianSlugs = new Set(['coollaser', 'tightening', 'ultherapy']);
+  const providerCopy = treatment.slug && laserTechnicianSlugs.has(treatment.slug)
+    ? ' Each treatment is performed by a laser technician with over four years of experience who trained under Dr. Barrett.'
+    : '';
   return [
-    { q: "What it is", a: treatment.whatItIs || `${treatment.name} is ${article} ${tech}-based treatment offered at both RENU clinics, performed personally by Dr. Barrett rather than handed off to a technician.` },
+    { q: "What it is", a: treatment.whatItIs || `${treatment.name} is ${article} ${tech}-based treatment offered at both RENU clinics.${providerCopy}` },
     { q: "How it works", a: treatment.howItWorks || treatment.blurb },
     { q: "How it helps", a: treatment.howItHelps || `Patients choose ${treatment.name} to address ${concernLower} — dosing and technique are staged conservatively so the change reads as rested, not "done."` },
     { q: "Treatable areas", a: treatment.treatableAreas || `Most commonly used for ${areaLower} concerns. Dr. Barrett will confirm the exact areas that make sense for you at your consultation.` }

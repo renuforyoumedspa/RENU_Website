@@ -17,6 +17,7 @@ const FOOTER_COLS = [
     title: 'Practice',
     links: [
       { label: 'About the Practice', href: '/about/' },
+      { label: 'Locations', href: '/locations/' },
       { label: 'Gallery', href: '/gallery/' },
       { label: 'Blog', href: '/blog/' },
       { label: 'Financing', href: '/financing/' },
@@ -51,8 +52,8 @@ export default async function Footer() {
         <div>
           <div className="chrome-footer__heading">Clinics</div>
           <div className="chrome-footer__clinics">
-            <div>Stuart<br />845 SE Osceola Street<br />Stuart, FL 34994<br /><a href="tel:7722664450">772-266-4450</a></div>
-            <div>Tequesta<br />304 Tequesta Drive, Suite 300<br />Tequesta, FL 33469<br /><a href="tel:5614066123">561-406-6123</a></div>
+            <div><Link href="/locations/stuart/">Stuart</Link><br />845 SE Osceola Street<br />Stuart, FL 34994<br /><a href="tel:7722664450">772-266-4450</a></div>
+            <div><Link href="/locations/tequesta/">Tequesta</Link><br />304 Tequesta Drive, Suite 300<br />Tequesta, FL 33469<br /><a href="tel:5614066123">561-406-6123</a></div>
           </div>
         </div>
       </div>

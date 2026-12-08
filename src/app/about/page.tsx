@@ -6,8 +6,8 @@ import { imageSrc } from '@/sanity/lib/image';
 import BookingLink from '@/components/BookingLink';
 
 export const metadata: Metadata = {
-  title: 'Dr. Valerie Barrett, MD | About the Practice',
-  description: 'Board-certified physician Dr. Valerie Barrett founded RENU Medical Aesthetics in 2002 and personally performs every injectable and laser treatment at the Stuart and Tequesta, FL clinics.',
+  title: 'About Dr. Valerie Barrett, MD',
+  description: 'Meet Dr. Valerie Barrett, MD, founder of RENU with 25+ years of medical aesthetics experience and clinics in Stuart and Tequesta, Florida.',
   alternates: { canonical: '/about/' }
 };
 
@@ -22,7 +22,7 @@ export default async function AboutPage() {
         <div className="split-hero__content">
           <span className="split-hero__eyebrow">About the Practice</span>
           <h1 className="split-hero__title">Dr. Valerie Barrett, MD</h1>
-          <p className="split-hero__lead">25 years of board-certified, non-surgical care — Botox®, Radiesse®, Ultherapy®, Sculptra®, and fractional CO2 laser resurfacing.</p>
+          <p className="split-hero__lead">Founder of RENU Medical Aesthetics, with more than 25 years of experience creating personalized, natural-looking nonsurgical treatment plans.</p>
         </div>
         <div className="split-hero__media">
           <Image
@@ -47,7 +47,7 @@ export default async function AboutPage() {
             />
           </div>
           <div className="provider__content">
-            <span className="eyebrow">25 Years of Experience</span>
+            <span className="eyebrow">25+ Years of Medical Aesthetics Experience</span>
             <h2 className="section-title" id="dr-barrett-heading">Meet Dr. Barrett</h2>
             <div className="provider__credentials">
               <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>Board-Certified MD</span>
@@ -60,19 +60,27 @@ export default async function AboutPage() {
               rested, confident version of yourself.&quot;
             </p>
             <p className="section-sub" style={{ marginBottom: 'var(--space-md)' }}>
-              For 25 years, Dr. Barrett has built RENU around one idea: results should
-              look like you, not like &quot;work.&quot; Board-certified, she performs every
-              injectable, laser, and energy-based treatment herself — at both Stuart
-              and Tequesta.
+              For more than 25 years, Dr. Barrett has practiced medical aesthetics with
+              one guiding philosophy: the best results should look refreshed and natural,
+              never overdone. She founded RENU Medical Aesthetics in 2002 and leads both
+              the Stuart and Tequesta clinics.
+            </p>
+            <p className="section-sub" style={{ marginBottom: 'var(--space-md)' }}>
+              Dr. Barrett personally performs injectable treatments and designs each
+              patient&apos;s plan around anatomy, goals, timing and comfort. RENU&apos;s clinical
+              team provides other services under her leadership. RENU Cool Laser,
+              Ultherapy® and Body Sculpting &amp; Tightening are performed by a laser
+              technician with over four years of experience who trained under Dr. Barrett.
             </p>
             <p className="section-sub" style={{ marginBottom: 'var(--space-lg)' }}>
-              That&apos;s why patients return for years, not months — and why RENU&apos;s
-              before-and-after results hold up over time. Some patients still look
-              younger than their starting point, years later.
+              Patients come to RENU from Stuart, Tequesta, Jupiter, Palm Beach Gardens,
+              Port St. Lucie, Hobe Sound, Palm City, Jensen Beach and throughout Martin
+              County for honest guidance and treatment plans built for lasting,
+              natural-looking results.
             </p>
             <div className="btn-group">
               <BookingLink className="btn btn--primary">Book a Consultation</BookingLink>
-              <Link href="/treatments/" className="btn btn--secondary">See Her Treatments</Link>
+              <Link href="/treatments/" className="btn btn--secondary">Explore RENU Treatments</Link>
             </div>
           </div>
         </div>
@@ -87,7 +95,7 @@ export default async function AboutPage() {
         <div className="split-body__aside">
           <div className="credential-grid">
             <div className="credential-grid__cell"><div className="credential-grid__key">Credential</div><div className="credential-grid__value">Board-certified MD</div></div>
-            <div className="credential-grid__cell"><div className="credential-grid__key">Experience</div><div className="credential-grid__value">25 years</div></div>
+            <div className="credential-grid__cell"><div className="credential-grid__key">Experience</div><div className="credential-grid__value">25+ years</div></div>
             <div className="credential-grid__cell"><div className="credential-grid__key">Focus</div><div className="credential-grid__value">Non-surgical only</div></div>
             <div className="credential-grid__cell"><div className="credential-grid__key">Injectables</div><div className="credential-grid__value">Done by Dr. Barrett</div></div>
             <div className="credential-grid__cell"><div className="credential-grid__key">Plans</div><div className="credential-grid__value">Designed by Dr. Barrett</div></div>

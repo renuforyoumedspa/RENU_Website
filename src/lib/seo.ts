@@ -14,8 +14,8 @@ export const DEFAULT_OG_IMAGE = '/assets/renu-hero.jpg';
 // Cities the old site ranked for and the practice serves. The clinics are
 // in Stuart and Tequesta; Jupiter, Port St. Lucie, Palm Beach Gardens and
 // Hobe Sound are served from them (never claimed as office locations).
-export const SERVICE_AREA = ['Stuart', 'Tequesta', 'Jupiter', 'Port St. Lucie', 'Palm Beach Gardens', 'Hobe Sound'];
-export const SERVICE_AREA_TEXT = 'Stuart, Tequesta, Jupiter, Port St. Lucie and Palm Beach Gardens, FL';
+export const SERVICE_AREA = ['Stuart', 'Tequesta', 'Jupiter', 'Palm Beach Gardens', 'Port St. Lucie', 'Hobe Sound', 'Palm City', 'Jensen Beach', 'Martin County'];
+export const SERVICE_AREA_TEXT = 'Stuart, Tequesta, Jupiter, Palm Beach Gardens, Port St. Lucie, Hobe Sound, Palm City, Jensen Beach and Martin County';
 
 export const LOCATIONS = [
   {
@@ -24,7 +24,11 @@ export const LOCATIONS = [
     street: '845 SE Osceola Street',
     city: 'Stuart',
     zip: '34994',
-    phone: '+1-772-266-4450'
+    phone: '+1-772-266-4450',
+    path: '/locations/stuart/',
+    image: '/assets/location-stuart.jpg',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=845+Southeast+Osceola+Street%2C+Stuart%2C+FL+34994',
+    serviceAreas: ['Stuart', 'Palm City', 'Jensen Beach', 'Port St. Lucie', 'Hobe Sound', 'Martin County']
   },
   {
     id: 'tequesta',
@@ -32,7 +36,11 @@ export const LOCATIONS = [
     street: '304 Tequesta Drive, Suite 300',
     city: 'Tequesta',
     zip: '33469',
-    phone: '+1-561-406-6123'
+    phone: '+1-561-406-6123',
+    path: '/locations/tequesta/',
+    image: '/assets/location-tequesta.jpg',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=304+Tequesta+Drive+Suite+300%2C+Tequesta%2C+FL+33469',
+    serviceAreas: ['Tequesta', 'Jupiter', 'Palm Beach Gardens', 'Hobe Sound']
   }
 ] as const;
 
@@ -48,13 +56,18 @@ export const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_U
 const PHYSICIAN_ID = `${SITE_URL}/#dr-valerie-barrett`;
 const ORG_ID = `${SITE_URL}/#organization`;
 
+const areaServedJsonLd = (areas: readonly string[]) => areas.map((area) => ({
+  '@type': area === 'Martin County' ? 'AdministrativeArea' : 'City',
+  name: area === 'Martin County' ? `${area}, FL` : `${area}, Florida`
+}));
+
 export function physicianJsonLd() {
   return {
     '@type': 'Physician',
     '@id': PHYSICIAN_ID,
     name: 'Dr. Valerie Barrett, MD',
     honorificSuffix: 'MD',
-    description: 'Board-certified physician and founder of RENU Medical Aesthetics, performing non-surgical aesthetic treatments since 2002.',
+    description: 'Board-certified physician and founder of RENU Medical Aesthetics with more than 25 years of experience in personalized, non-surgical medical aesthetics.',
     url: abs('/about/'),
     worksFor: { '@id': ORG_ID }
   };
@@ -79,15 +92,21 @@ export function siteJsonLd() {
         foundingDate: '2002',
         founder: { '@id': PHYSICIAN_ID },
         priceRange: '$$$',
-        areaServed: SERVICE_AREA.map((city) => ({ '@type': 'City', name: `${city}, FL` })),
+        areaServed: areaServedJsonLd(SERVICE_AREA),
         department: LOCATIONS.map((l) => ({ '@id': `${SITE_URL}/#${l.id}` })),
-        sameAs: ['https://www.yelp.com/biz/renu-medical-aesthetics-stuart', 'https://www.threads.com/@renutequesta']
+        sameAs: [
+          'https://www.facebook.com/RENUMedical/',
+          'https://www.instagram.com/renutequesta/',
+          'https://www.yelp.com/biz/renu-medical-aesthetics-stuart',
+          'https://www.threads.com/@renutequesta'
+        ]
       },
       ...LOCATIONS.map((l) => ({
         '@type': 'MedicalClinic',
         '@id': `${SITE_URL}/#${l.id}`,
         name: l.name,
-        url: abs('/contact/'),
+        url: abs(l.path),
+        hasMap: l.mapUrl,
         telephone: l.phone,
         image: abs(DEFAULT_OG_IMAGE),
         parentOrganization: { '@id': ORG_ID },
@@ -100,6 +119,7 @@ export function siteJsonLd() {
           addressCountry: 'US'
         },
         openingHoursSpecification: OPENING_HOURS,
+        areaServed: areaServedJsonLd(l.serviceAreas),
         employee: { '@id': PHYSICIAN_ID }
       })),
       physicianJsonLd(),
@@ -111,6 +131,36 @@ export function siteJsonLd() {
         publisher: { '@id': ORG_ID }
       }
     ]
+  };
+}
+
+export function locationJsonLd(locationId: (typeof LOCATIONS)[number]['id']) {
+  const location = LOCATIONS.find((item) => item.id === locationId);
+  if (!location) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['MedicalBusiness', 'MedicalClinic'],
+    '@id': `${SITE_URL}/#${location.id}`,
+    name: location.name,
+    url: abs(location.path),
+    image: abs(location.image),
+    telephone: location.phone,
+    email: EMAIL,
+    priceRange: '$$$',
+    hasMap: location.mapUrl,
+    parentOrganization: { '@id': ORG_ID },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: location.street,
+      addressLocality: location.city,
+      addressRegion: 'FL',
+      postalCode: location.zip,
+      addressCountry: 'US'
+    },
+    areaServed: areaServedJsonLd(location.serviceAreas),
+    openingHoursSpecification: OPENING_HOURS,
+    employee: { '@id': PHYSICIAN_ID }
   };
 }
 

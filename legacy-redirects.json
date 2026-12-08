@@ -717,7 +717,7 @@
   },
   {
     "source": "/jupiter-tequesta",
-    "destination": "/contact/"
+    "destination": "/locations/tequesta/"
   },
   {
     "source": "/jupiteresidents-wonder-botox-vs-dysport",
@@ -832,10 +832,6 @@
     "destination": "/treatments/renulift/"
   },
   {
-    "source": "/locations",
-    "destination": "/contact/"
-  },
-  {
     "source": "/male-hair-restoration",
     "destination": "/treatments/hair/"
   },
@@ -881,11 +877,11 @@
   },
   {
     "source": "/medical-spa-stuart",
-    "destination": "/treatments/"
+    "destination": "/locations/stuart/"
   },
   {
     "source": "/medical-spa-tequesta",
-    "destination": "/treatments/"
+    "destination": "/locations/tequesta/"
   },
   {
     "source": "/medicalweightloss.html",
@@ -1073,7 +1069,7 @@
   },
   {
     "source": "/renu-medical-aesthetics-in-stuart-fl",
-    "destination": "/contact/"
+    "destination": "/locations/stuart/"
   },
   {
     "source": "/renu-temple-lift",
@@ -1281,7 +1277,7 @@
   },
   {
     "source": "/tequesta",
-    "destination": "/contact/"
+    "destination": "/locations/tequesta/"
   },
   {
     "source": "/testimonialsnew",

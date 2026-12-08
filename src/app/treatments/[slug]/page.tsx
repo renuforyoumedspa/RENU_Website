@@ -24,7 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // treatment + city pairing is what patients search for, and what the old
   // site's pages ranked on.
   const title = `${treatment.name} in Stuart & Tequesta, FL`;
-  const description = `${treatment.blurb} Performed by Dr. Valerie Barrett, MD at RENU in Stuart and Tequesta, serving Jupiter, Port St. Lucie and Palm Beach Gardens.`;
+  const laserTechnicianSlugs = new Set(['coollaser', 'tightening', 'ultherapy']);
+  const description = laserTechnicianSlugs.has(treatment.slug)
+    ? `${treatment.name} in Stuart and Tequesta, FL, performed by a laser technician with over four years of experience who trained under Dr. Barrett.`
+    : `${treatment.name} in Stuart and Tequesta, FL at physician-led RENU Medical Aesthetics. Explore benefits, treatment areas, recovery and real patient results.`;
   const image = imageSrc(treatment.image);
   return {
     title,

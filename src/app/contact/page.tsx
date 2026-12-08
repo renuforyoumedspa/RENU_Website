@@ -3,6 +3,7 @@ import Image from 'next/image';
 import ContactForm from '@/components/ContactForm';
 import { REVIEWS } from '@/data/site-data';
 import BookingLink from '@/components/BookingLink';
+import Link from '@/components/Link';
 
 export const metadata: Metadata = {
   title: 'Contact & Locations: Stuart and Tequesta, FL',
@@ -31,12 +32,13 @@ export default function ContactPage() {
             <Image src="/assets/location-stuart.jpg" alt="RENU Medical Aesthetics — Stuart location" fill sizes="(min-width: 640px) 50vw, 100vw" />
           </div>
           <div className="location-card__body">
-            <h2 className="location-card__city">Stuart</h2>
+            <h2 className="location-card__city"><Link href="/locations/stuart/">Stuart</Link></h2>
             <p className="location-card__reviews">{formatReviewLine(REVIEWS.stuart)}</p>
             <p className="location-card__address">845 Southeast Osceola Street<br />Stuart, FL 34994</p>
             <p className="location-card__meta">Mon–Fri 9:00–5:00 · <a href="tel:7722664450">772-266-4450</a></p>
             <div className="location-card__actions">
               <BookingLink className="btn btn--primary">Book Online</BookingLink>
+              <Link href="/locations/stuart/" className="btn btn--secondary">Stuart Clinic</Link>
               <a href="https://www.google.com/maps/search/?api=1&query=845+Southeast+Osceola+Street%2C+Stuart%2C+FL+34994" target="_blank" rel="noopener" className="btn btn--secondary">Directions</a>
             </div>
           </div>
@@ -47,12 +49,13 @@ export default function ContactPage() {
             <Image src="/assets/location-tequesta.jpg" alt="RENU Medical Aesthetics — Tequesta location" fill sizes="(min-width: 640px) 50vw, 100vw" />
           </div>
           <div className="location-card__body">
-            <h2 className="location-card__city">Tequesta</h2>
+            <h2 className="location-card__city"><Link href="/locations/tequesta/">Tequesta</Link></h2>
             <p className="location-card__reviews">{formatReviewLine(REVIEWS.tequesta)}</p>
             <p className="location-card__address">304 Tequesta Drive, Suite 300<br />Tequesta, FL 33469</p>
             <p className="location-card__meta">Mon–Fri 9:00–5:00 · <a href="tel:5614066123">561-406-6123</a></p>
             <div className="location-card__actions">
               <BookingLink className="btn btn--primary">Book Online</BookingLink>
+              <Link href="/locations/tequesta/" className="btn btn--secondary">Tequesta Clinic</Link>
               <a href="https://www.google.com/maps/search/?api=1&query=304+Tequesta+Drive+Suite+300%2C+Tequesta%2C+FL+33469" target="_blank" rel="noopener" className="btn btn--secondary">Directions</a>
             </div>
           </div>

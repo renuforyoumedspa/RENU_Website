@@ -17,6 +17,7 @@ const NAV_ITEMS = [
     children: [
       { id: 'about', label: 'About the Practice', href: '/about/' },
       { id: 'gallery', label: 'Gallery', href: '/gallery/' },
+      { id: 'locations', label: 'Locations', href: '/locations/' },
       { id: 'blog', label: 'Blog', href: '/blog/' },
       { id: 'financing', label: 'Financing', href: '/financing/' },
       { id: 'privacy', label: 'Privacy Policy', href: '/privacy/' }
@@ -30,6 +31,7 @@ function activeIdFromPath(pathname: string): string {
   if (pathname.startsWith('/find-my-treatment')) return 'quiz';
   if (pathname.startsWith('/about')) return 'about';
   if (pathname.startsWith('/gallery')) return 'gallery';
+  if (pathname.startsWith('/locations')) return 'locations';
   if (pathname.startsWith('/blog')) return 'blog';
   if (pathname.startsWith('/financing')) return 'financing';
   if (pathname.startsWith('/privacy')) return 'privacy';
