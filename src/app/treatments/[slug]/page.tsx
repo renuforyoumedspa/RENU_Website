@@ -160,6 +160,15 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                     <p>{EXOSOME_ADDON.text}</p>
                   </div>
                 )}
+                {realBeforeAfters.length > 0 && (
+                  <Link className="detail-results-cue" href="#before-after-results">
+                    <span className="detail-results-cue__eyebrow">More before &amp; after results below</span>
+                    <span className="detail-results-cue__title">
+                      View {realBeforeAfters.length} more {treatment.name} before-and-after {realBeforeAfters.length === 1 ? 'result' : 'results'}
+                    </span>
+                    <span className="detail-results-cue__action">See the photos <span aria-hidden="true">↓</span></span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -202,7 +211,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
           the section is hidden when a treatment has none (it used to fall
           back to placeholder tiles with made-up captions). */}
       {realBeforeAfters.length > 0 && (
-      <section className="detail-ba">
+      <section className="detail-ba" id="before-after-results">
         <div className="detail-ba__inner">
           <div className="detail-ba__header">
             <h2 className="detail-ba__title">{treatment.name} before &amp; after</h2>

@@ -1683,6 +1683,48 @@ input { font-family: inherit; }
 .detail-treats__prose ul, .detail-treats__prose ol { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.9; color: var(--renu-ink-muted); }
 .detail-treats__prose p:last-child { margin-bottom: 0; }
 
+/* Shown only when Sanity has additional before-and-after entries for this
+   treatment. The in-page link makes the lower photo gallery discoverable
+   without sending patients away from the treatment page. */
+.detail-results-cue {
+  display: grid;
+  gap: 7px;
+  padding: 20px 22px;
+  border: 1px solid var(--renu-border-on-tint);
+  border-radius: 18px;
+  background: var(--renu-champagne);
+  color: var(--renu-ink);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.detail-results-cue:hover {
+  border-color: var(--renu-bronze);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.detail-results-cue:focus-visible {
+  outline: 3px solid var(--renu-gold);
+  outline-offset: 3px;
+}
+.detail-results-cue__eyebrow {
+  color: var(--renu-taupe-deep);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.detail-results-cue__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  line-height: 1.25;
+}
+.detail-results-cue__action {
+  color: var(--renu-bronze-deep);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* "How the visit goes" — its own full-width horizontal section, same
    structure/visual language as .detail-ba below (tinted band, centered
    header, a row of tiles) rather than a stacked list inside the two-column
@@ -1734,7 +1776,7 @@ input { font-family: inherit; }
 .detail-aside__actions a.detail-aside__call:hover { background: transparent; border-color: var(--renu-bronze); }
 .detail-aside__note { margin: 18px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--renu-meta-gray); }
 
-.detail-ba { background: var(--renu-ivory); padding: 72px var(--space-2xs); }
+.detail-ba { background: var(--renu-ivory); padding: 72px var(--space-2xs); scroll-margin-top: calc(var(--chrome-header-h, 62px) + 16px); }
 .detail-ba__inner { max-width: 1560px; margin: 0 auto; }
 .detail-ba__header { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
 .detail-ba__title { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.375rem); margin: 0; }
