@@ -1650,8 +1650,15 @@ input { font-family: inherit; }
 .detail-h2 { font-family: var(--font-display); font-weight: var(--weight-regular); font-size: 30px; margin: 0 0 14px; }
 
 .detail-treats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+.detail-treats__visual {
+  flex: 0 1 480px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
 .detail-treats__media {
-  flex: 0 0 480px;
+  width: 100%;
   aspect-ratio: 9 / 10;
   border-radius: 22px;
   overflow: hidden;
@@ -1661,6 +1668,7 @@ input { font-family: inherit; }
   align-items: flex-end;
   padding: var(--space-lg);
 }
+.detail-treats__media--has-results { border-radius: 22px 22px 0 0; }
 .detail-treats__info { flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px; }
 
 .detail-accordion { display: flex; flex-direction: column; }
@@ -1683,53 +1691,47 @@ input { font-family: inherit; }
 .detail-treats__prose ul, .detail-treats__prose ol { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.9; color: var(--renu-ink-muted); }
 .detail-treats__prose p:last-child { margin-bottom: 0; }
 
-/* High on the page, directly below the quick facts. Shown only when Sanity
-   has additional before-and-after entries for the treatment. */
-.detail-results-banner {
-  padding: 20px var(--space-2xs);
-  background: var(--renu-white);
-  border-bottom: 1px solid var(--renu-border);
-}
-.detail-results-banner__link {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 22px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+/* Attached to the treatment's lead before-and-after image. On phones this
+   photo-and-link block comes before the treatment explanation, so patients
+   see the gallery invitation without hunting farther down the page. */
+.detail-results-card {
+  display: grid;
+  gap: 7px;
+  padding: 18px 20px 20px;
   color: var(--renu-ink);
-  background: linear-gradient(135deg, var(--renu-champagne), var(--renu-ivory));
-  border: 1px solid var(--renu-border-on-tint);
-  border-left: 6px solid var(--renu-bronze);
-  transition: border-color 160ms ease, background 160ms ease;
-}
-.detail-results-banner__link:hover {
-  border-color: var(--renu-bronze);
   background: var(--renu-champagne);
+  border: 1px solid var(--renu-border-on-tint);
+  border-top: 0;
+  border-left: 6px solid var(--renu-bronze);
+  border-radius: 0 0 22px 22px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.detail-results-card:hover {
+  border-color: var(--renu-bronze);
+  background: var(--renu-sand);
   text-decoration: none;
 }
-.detail-results-banner__link:focus-visible {
+.detail-results-card:focus-visible {
   outline: 3px solid var(--renu-gold);
   outline-offset: 3px;
 }
-.detail-results-banner__copy { display: grid; gap: 5px; }
-.detail-results-banner__eyebrow {
+.detail-results-card__eyebrow {
   color: var(--renu-bronze-deep);
   font-size: 11.5px;
   font-weight: var(--weight-medium);
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
-.detail-results-banner__title {
+.detail-results-card__title {
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
   line-height: 1.2;
 }
-.detail-results-banner__note { color: var(--renu-ink-muted); font-size: 14px; line-height: 1.5; }
-.detail-results-banner__button {
-  flex: 0 0 auto;
-  padding: 13px 20px;
+.detail-results-card__note { color: var(--renu-ink-muted); font-size: 14px; line-height: 1.5; }
+.detail-results-card__button {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 11px 17px;
   color: var(--renu-white);
   background: var(--renu-espresso);
   border-radius: var(--radius-btn);
@@ -1740,9 +1742,10 @@ input { font-family: inherit; }
   white-space: nowrap;
 }
 @media (max-width: 640px) {
-  .detail-results-banner { padding-block: 16px; }
-  .detail-results-banner__link { align-items: stretch; flex-direction: column; gap: 16px; padding: 20px; }
-  .detail-results-banner__button { text-align: center; }
+  .detail-treats { gap: 24px; }
+  .detail-treats__visual { flex-basis: 100%; }
+  .detail-results-card { padding: 17px 18px 19px; }
+  .detail-results-card__button { justify-self: stretch; text-align: center; }
 }
 
 /* "How the visit goes" — its own full-width horizontal section, same

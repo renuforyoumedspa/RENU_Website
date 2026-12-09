@@ -117,21 +117,6 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
         <div className="detail-facts__cell"><div className="detail-facts__key">Lasts</div><div className="detail-facts__value">{treatment.facts?.lasts}</div></div>
       </section>
 
-      {realBeforeAfters.length > 0 && (
-        <div className="detail-results-banner">
-          <Link className="detail-results-banner__link" href="#before-after-results">
-            <span className="detail-results-banner__copy">
-              <span className="detail-results-banner__eyebrow">Before &amp; After Gallery</span>
-              <span className="detail-results-banner__title">
-                See {realBeforeAfters.length} more {treatment.name} before-and-after {realBeforeAfters.length === 1 ? 'result' : 'results'}
-              </span>
-              <span className="detail-results-banner__note">Click here to jump to the photos, or keep scrolling.</span>
-            </span>
-            <span className="detail-results-banner__button">View Results <span aria-hidden="true">↓</span></span>
-          </Link>
-        </div>
-      )}
-
       <section className="detail-body">
         <div className="detail-body__inner">
           <div className="detail-body__main">
@@ -140,11 +125,23 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
               {/* With a photo, the box takes the photo's own shape so nothing
                   is cropped (often a side-by-side before & after). */}
               {contentImageSrc && (
-                <div
-                  className="detail-treats__media"
-                  style={treatment.contentImageDims ? { aspectRatio: `${treatment.contentImageDims.width} / ${treatment.contentImageDims.height}` } : undefined}
-                >
-                  <Image src={contentImageSrc} alt={treatment.contentImageAlt || treatment.name} fill sizes="(min-width: 780px) 480px, 90vw" />
+                <div className="detail-treats__visual">
+                  <div
+                    className={`detail-treats__media${realBeforeAfters.length > 0 ? ' detail-treats__media--has-results' : ''}`}
+                    style={treatment.contentImageDims ? { aspectRatio: `${treatment.contentImageDims.width} / ${treatment.contentImageDims.height}` } : undefined}
+                  >
+                    <Image src={contentImageSrc} alt={treatment.contentImageAlt || treatment.name} fill sizes="(min-width: 780px) 480px, 90vw" />
+                  </div>
+                  {realBeforeAfters.length > 0 && (
+                    <Link className="detail-results-card" href="#before-after-results">
+                      <span className="detail-results-card__eyebrow">More Before &amp; After Photos</span>
+                      <span className="detail-results-card__title">
+                        See {realBeforeAfters.length} more {treatment.name} {realBeforeAfters.length === 1 ? 'result' : 'results'}
+                      </span>
+                      <span className="detail-results-card__note">Tap to jump to the full gallery, or keep scrolling.</span>
+                      <span className="detail-results-card__button">View Results <span aria-hidden="true">↓</span></span>
+                    </Link>
+                  )}
                 </div>
               )}
               <div className="detail-treats__info">
