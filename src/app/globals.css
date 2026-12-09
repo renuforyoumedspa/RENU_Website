@@ -1683,46 +1683,66 @@ input { font-family: inherit; }
 .detail-treats__prose ul, .detail-treats__prose ol { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.9; color: var(--renu-ink-muted); }
 .detail-treats__prose p:last-child { margin-bottom: 0; }
 
-/* Shown only when Sanity has additional before-and-after entries for this
-   treatment. The in-page link makes the lower photo gallery discoverable
-   without sending patients away from the treatment page. */
-.detail-results-cue {
-  display: grid;
-  gap: 7px;
-  padding: 20px 22px;
-  border: 1px solid var(--renu-border-on-tint);
-  border-radius: 18px;
-  background: var(--renu-champagne);
+/* High on the page, directly below the quick facts. Shown only when Sanity
+   has additional before-and-after entries for the treatment. */
+.detail-results-banner {
+  padding: 20px var(--space-2xs);
+  background: var(--renu-white);
+  border-bottom: 1px solid var(--renu-border);
+}
+.detail-results-banner__link {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   color: var(--renu-ink);
-  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  background: linear-gradient(135deg, var(--renu-champagne), var(--renu-ivory));
+  border: 1px solid var(--renu-border-on-tint);
+  border-left: 6px solid var(--renu-bronze);
+  transition: border-color 160ms ease, background 160ms ease;
 }
-.detail-results-cue:hover {
+.detail-results-banner__link:hover {
   border-color: var(--renu-bronze);
-  box-shadow: var(--shadow-sm);
+  background: var(--renu-champagne);
   text-decoration: none;
-  transform: translateY(-1px);
 }
-.detail-results-cue:focus-visible {
+.detail-results-banner__link:focus-visible {
   outline: 3px solid var(--renu-gold);
   outline-offset: 3px;
 }
-.detail-results-cue__eyebrow {
-  color: var(--renu-taupe-deep);
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.detail-results-cue__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
-  line-height: 1.25;
-}
-.detail-results-cue__action {
+.detail-results-banner__copy { display: grid; gap: 5px; }
+.detail-results-banner__eyebrow {
   color: var(--renu-bronze-deep);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: var(--weight-medium);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
+}
+.detail-results-banner__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+  line-height: 1.2;
+}
+.detail-results-banner__note { color: var(--renu-ink-muted); font-size: 14px; line-height: 1.5; }
+.detail-results-banner__button {
+  flex: 0 0 auto;
+  padding: 13px 20px;
+  color: var(--renu-white);
+  background: var(--renu-espresso);
+  border-radius: var(--radius-btn);
+  font-size: 12.5px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .detail-results-banner { padding-block: 16px; }
+  .detail-results-banner__link { align-items: stretch; flex-direction: column; gap: 16px; padding: 20px; }
+  .detail-results-banner__button { text-align: center; }
 }
 
 /* "How the visit goes" — its own full-width horizontal section, same

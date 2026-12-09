@@ -117,6 +117,21 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
         <div className="detail-facts__cell"><div className="detail-facts__key">Lasts</div><div className="detail-facts__value">{treatment.facts?.lasts}</div></div>
       </section>
 
+      {realBeforeAfters.length > 0 && (
+        <div className="detail-results-banner">
+          <Link className="detail-results-banner__link" href="#before-after-results">
+            <span className="detail-results-banner__copy">
+              <span className="detail-results-banner__eyebrow">Before &amp; After Gallery</span>
+              <span className="detail-results-banner__title">
+                See {realBeforeAfters.length} more {treatment.name} before-and-after {realBeforeAfters.length === 1 ? 'result' : 'results'}
+              </span>
+              <span className="detail-results-banner__note">Click here to jump to the photos, or keep scrolling.</span>
+            </span>
+            <span className="detail-results-banner__button">View Results <span aria-hidden="true">↓</span></span>
+          </Link>
+        </div>
+      )}
+
       <section className="detail-body">
         <div className="detail-body__inner">
           <div className="detail-body__main">
@@ -159,15 +174,6 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                     <h3 className="detail-addon__title">{EXOSOME_ADDON.title}</h3>
                     <p>{EXOSOME_ADDON.text}</p>
                   </div>
-                )}
-                {realBeforeAfters.length > 0 && (
-                  <Link className="detail-results-cue" href="#before-after-results">
-                    <span className="detail-results-cue__eyebrow">More before &amp; after results below</span>
-                    <span className="detail-results-cue__title">
-                      View {realBeforeAfters.length} more {treatment.name} before-and-after {realBeforeAfters.length === 1 ? 'result' : 'results'}
-                    </span>
-                    <span className="detail-results-cue__action">See the photos <span aria-hidden="true">↓</span></span>
-                  </Link>
                 )}
               </div>
             </div>
