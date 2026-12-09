@@ -117,6 +117,27 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* "Age in Reverse" carousel — one slide per patient (before & after
+          photo, years, treatments used with links). Sanity: Homepage →
+          "Age in Reverse slides". Hidden until at least one slide has a photo. */}
+      {ageInReverse.length > 0 && (
+      <section className="section section--bg-alt" id="age-in-reverse" aria-labelledby="ba-heading">
+        <div className="container">
+          <div className="section-head section-head--center">
+            <span className="eyebrow">Real Results</span>
+            <h2 className="section-title" id="ba-heading">Age in Reverse</h2>
+            <p className="section-sub">Results that hold up — some of these photos are years apart, not weeks, and patients still look younger than their own starting point.</p>
+          </div>
+
+          <AgeInReverseCarousel slides={ageInReverse} />
+
+          <div className="ba-footer">
+            <Link href="/treatments/" className="btn btn--secondary">View All Treatments</Link>
+          </div>
+        </div>
+      </section>
+      )}
+
       <section className="section section--bg-alt" id="favorites" aria-labelledby="favorites-heading">
         <div className="container">
           <div className="section-head section-head--center">
@@ -166,27 +187,6 @@ export default async function HomePage() {
           <Link href="/treatments/?area=Body" className="full-bleed-banner__link" style={{ left: '67.14%', width: '32.86%' }} aria-label="Body treatments"><span className="full-bleed-banner__label" aria-hidden="true">Body</span></Link>
         </nav>
       </section>
-
-      {/* "Age in Reverse" carousel — one slide per patient (before & after
-          photo, years, treatments used with links). Sanity: Homepage →
-          "Age in Reverse slides". Hidden until at least one slide has a photo. */}
-      {ageInReverse.length > 0 && (
-      <section className="section section--bg-alt" id="age-in-reverse" aria-labelledby="ba-heading">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <span className="eyebrow">Real Results</span>
-            <h2 className="section-title" id="ba-heading">Age in Reverse</h2>
-            <p className="section-sub">Results that hold up — some of these photos are years apart, not weeks, and patients still look younger than their own starting point.</p>
-          </div>
-
-          <AgeInReverseCarousel slides={ageInReverse} />
-
-          <div className="ba-footer">
-            <Link href="/treatments/" className="btn btn--secondary">View All Treatments</Link>
-          </div>
-        </div>
-      </section>
-      )}
 
       <section className="section section--bg-alt" id="testimonials" aria-labelledby="testimonials-heading">
         <div className="container">
