@@ -56,21 +56,6 @@ export default async function PostCarePage({ params }: PageProps<'/[postCareSlug
             <p>If your RENU provider gave you instructions that differ from this page, follow the personalized instructions provided to you.</p>
           </div>
 
-          <aside className={styles.urgentCard} aria-label="After-hours physician support and emergency guidance">
-            <span>After-Hours Physician Support</span>
-            <h2>Physician-led care continues after your visit.</h2>
-            {page.contactNote && <p className={styles.treatmentAlert}>{page.contactNote}</p>}
-            <p>Dr. Valerie Barrett, MD provides an after-hours physician line for urgent concerns related to a recent RENU treatment. Outside normal office hours, call <strong>772-919-1370</strong>.</p>
-            <a className="btn btn--primary" href="tel:7729191370">Call the After-Hours Physician Line</a>
-
-            <div className={styles.emergencyCallout}>
-              <strong>Medical emergency? Call 911 immediately.</strong>
-              <p>If you believe you are experiencing a medical emergency, call 911 or go to the nearest emergency department. Do not wait for a return call from RENU or use the after-hours physician line in place of emergency services.</p>
-            </div>
-
-            <p className={styles.routineNote}>The after-hours line is for urgent post-treatment concerns. For routine questions or scheduling, contact the Stuart or Tequesta office during normal business hours.</p>
-          </aside>
-
           {page.intro && <p className={styles.intro}>{page.intro}</p>}
 
           {page.sections.map((section, index) => {
@@ -94,6 +79,21 @@ export default async function PostCarePage({ params }: PageProps<'/[postCareSlug
               <p>You may come into the office for the “Red Light Treatment,” which helps reduce redness, swelling, and bruising, resulting in a shorter healing time. Please call the office first to make sure the light is available.</p>
             </aside>
           )}
+
+          <aside className={styles.urgentCard} aria-label="After-hours physician support and emergency guidance">
+            <span>After-Hours Physician Support</span>
+            <h2>Physician-led care continues after your visit.</h2>
+            {page.contactNote && <p className={styles.treatmentAlert}>{page.contactNote}</p>}
+            <p>Dr. Valerie Barrett, MD provides an after-hours physician line for urgent concerns related to a recent RENU treatment. Outside normal office hours, call <strong>772-919-1370</strong>.</p>
+            <a className="btn btn--primary" href="tel:7729191370">Call the After-Hours Physician Line</a>
+
+            <div className={styles.emergencyCallout}>
+              <strong>Medical emergency? Call 911 immediately.</strong>
+              <p>If you believe you are experiencing a medical emergency, call 911 or go to the nearest emergency department. Do not wait for a return call from RENU or use the after-hours physician line in place of emergency services.</p>
+            </div>
+
+            <p className={styles.routineNote}>The after-hours line is for urgent post-treatment concerns. For routine questions or scheduling, contact the Stuart or Tequesta office during normal business hours.</p>
+          </aside>
 
         </article>
 
