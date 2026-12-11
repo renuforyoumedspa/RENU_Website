@@ -1,0 +1,259 @@
+.hero {
+  background: var(--renu-champagne);
+  border-bottom: 1px solid var(--renu-border-on-tint);
+  padding: clamp(42px, 6vw, 84px) var(--section-pad-x);
+}
+
+.heroInner {
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  color: var(--renu-meta-gray);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: var(--renu-bronze-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.eyebrow,
+.contactEyebrow {
+  display: block;
+  color: var(--renu-bronze-deep);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 850px;
+  margin-top: 12px;
+  color: var(--renu-espresso);
+  font-size: var(--text-2xl);
+}
+
+.hero p {
+  max-width: 740px;
+  margin-top: 20px;
+  color: var(--renu-ink-muted);
+  font-size: var(--text-md);
+  line-height: 1.7;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) minmax(250px, 330px);
+  gap: clamp(32px, 5vw, 72px);
+  width: min(1180px, calc(100% - (2 * var(--section-pad-x))));
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 92px) 0 110px;
+  align-items: start;
+}
+
+.article {
+  min-width: 0;
+}
+
+.personalizedNote {
+  border-left: 4px solid var(--renu-bronze);
+  background: var(--renu-ivory);
+  padding: 22px 24px;
+  color: var(--renu-ink-muted);
+}
+
+.personalizedNote strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--renu-espresso);
+  font-size: 1.05rem;
+}
+
+.personalizedNote p,
+.intro,
+.section p,
+.supportCard p,
+.urgentCard p,
+.contactCard p {
+  line-height: 1.75;
+}
+
+.intro {
+  margin-top: 34px;
+  color: var(--renu-ink-muted);
+  font-size: var(--text-md);
+}
+
+.section {
+  padding: 34px 0;
+  border-bottom: 1px solid var(--renu-border);
+}
+
+.section h2,
+.supportCard h2,
+.contactCard h2 {
+  color: var(--renu-espresso);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+
+.section p {
+  margin-top: 16px;
+  color: var(--renu-ink-muted);
+}
+
+.section ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.section li {
+  position: relative;
+  padding-left: 27px;
+  color: var(--renu-ink-muted);
+  line-height: 1.7;
+}
+
+.section li::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--renu-bronze);
+}
+
+.supportCard,
+.urgentCard {
+  margin-top: 34px;
+  padding: 28px;
+}
+
+.supportCard {
+  border: 1px solid var(--renu-border-on-tint);
+  background: var(--renu-champagne);
+}
+
+.supportCard p {
+  margin-top: 12px;
+  color: var(--renu-ink-muted);
+}
+
+.urgentCard {
+  background: var(--renu-espresso);
+  color: var(--renu-white);
+}
+
+.urgentCard > span {
+  color: var(--renu-gold-light);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.urgentCard p {
+  margin: 10px 0 22px;
+  color: var(--renu-sand);
+  font-size: 1.05rem;
+}
+
+.urgentCard :global(.btn) {
+  width: fit-content;
+}
+
+.contactCard {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  border: 1px solid var(--renu-border);
+  background: var(--renu-ivory);
+  padding: 28px;
+}
+
+.contactCard h2 {
+  margin: 9px 0 24px;
+}
+
+.office {
+  display: grid;
+  gap: 4px;
+  padding: 15px 0;
+  border-top: 1px solid var(--renu-border);
+}
+
+.office strong {
+  color: var(--renu-espresso);
+}
+
+.office a {
+  width: fit-content;
+  color: var(--renu-bronze-deep);
+  font-size: 1.12rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.contactCard p {
+  margin-top: 18px;
+  color: var(--renu-ink-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding-bottom: 92px;
+  }
+
+  .contactCard {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: 34px;
+    padding-bottom: 42px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 23px;
+  }
+
+  .layout {
+    gap: 26px;
+    padding-top: 34px;
+  }
+
+  .personalizedNote,
+  .supportCard,
+  .urgentCard,
+  .contactCard {
+    padding: 21px;
+  }
+
+  .section {
+    padding: 28px 0;
+  }
+
+  .urgentCard :global(.btn) {
+    width: 100%;
+    text-align: center;
+  }
+}
