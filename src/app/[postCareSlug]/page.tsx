@@ -51,10 +51,12 @@ export default async function PostCarePage({ params }: PageProps<'/[postCareSlug
 
       <div className={styles.layout}>
         <article className={styles.article}>
-          <div className={styles.personalizedNote}>
-            <strong>Follow your personalized care plan.</strong>
-            <p>If your RENU provider gave you instructions that differ from this page, follow the personalized instructions provided to you.</p>
-          </div>
+          {page.slug === 'coolpeel-laser-post-care-instructions' && (
+            <div className={styles.personalizedNote}>
+              <strong>Your personalized plan comes first.</strong>
+              <p>Please refer to the personalized post-care instructions provided by your technician for more detail.</p>
+            </div>
+          )}
 
           {page.intro && <p className={styles.intro}>{page.intro}</p>}
 

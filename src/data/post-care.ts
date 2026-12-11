@@ -159,7 +159,6 @@ export const POST_CARE_PAGES = [
     title: 'CoolPeel Laser Post-Care Instructions',
     shortTitle: 'CoolPeel Laser Aftercare',
     description: 'Post-care instructions for RENU Medical Aesthetics patients following a CoolPeel laser treatment.',
-    intro: 'Please refer to the personalized post-care instructions provided by your technician for more detail.',
     sections: [
       {
         title: 'Immediately after treatment',
