@@ -8,6 +8,7 @@ export type PostCarePage = {
   slug: string;
   title: string;
   shortTitle: string;
+  treatmentName: string;
   description: string;
   intro?: string;
   sections: readonly PostCareSection[];
@@ -19,8 +20,9 @@ export const POST_CARE_PAGES = [
   {
     slug: 'hyfercator-post-care-instructions',
     title: 'Hyfrecator Post-Care Instructions',
-    shortTitle: 'Hyfrecator Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following a Hyfrecator treatment.',
+    shortTitle: 'Hyfrecator Aftercare Instructions',
+    treatmentName: 'Hyfrecator treatment',
+    description: 'Hyfrecator aftercare instructions for RENU Medical Aesthetics patients in Stuart and Tequesta, including skincare, activity and sun protection.',
     sections: [
       {
         title: 'After your treatment',
@@ -40,8 +42,9 @@ export const POST_CARE_PAGES = [
   {
     slug: 'pcdc-dca-post-care-instructions',
     title: 'PCDC / DCA Post-Care Instructions',
-    shortTitle: 'PCDC / DCA Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following PCDC or DCA injections.',
+    shortTitle: 'PCDC / DCA Injection Aftercare',
+    treatmentName: 'PCDC / DCA injections',
+    description: 'PCDC and DCA injection aftercare for RENU patients in Stuart and Tequesta, including expected swelling, icing, activity and when to call.',
     intro: 'Following your treatment, it is normal to experience some swelling and redness. You may also notice bruising, tenderness, numbness, or firmness in the treatment area. These effects typically resolve within seven days, although in some cases they may persist for up to 14 days.',
     sections: [
       {
@@ -79,7 +82,8 @@ export const POST_CARE_PAGES = [
     slug: 'dermal-filler-post-care-instructions',
     title: 'Dermal Filler Post-Care Instructions',
     shortTitle: 'Dermal Filler Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following a dermal filler treatment.',
+    treatmentName: 'Dermal filler treatment',
+    description: 'Dermal filler aftercare instructions for RENU patients in Stuart and Tequesta, covering swelling, bruising, activity, skincare and follow-up care.',
     sections: [
       {
         title: 'After your treatment',
@@ -110,8 +114,9 @@ export const POST_CARE_PAGES = [
   {
     slug: 'botox-xeomin-dysport-post-care-instructions',
     title: 'Botox, Xeomin & Dysport Post-Care Instructions',
-    shortTitle: 'Neuromodulator Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following Botox, Xeomin, or Dysport treatment.',
+    shortTitle: 'Botox, Xeomin & Dysport Aftercare',
+    treatmentName: 'Botox, Xeomin and Dysport treatment',
+    description: 'Botox, Xeomin and Dysport aftercare for RENU patients in Stuart and Tequesta, including injection-site care, activity and follow-up guidance.',
     intro: 'These instructions apply after treatment with Botox, Dysport, or Xeomin.',
     sections: [
       {
@@ -130,8 +135,9 @@ export const POST_CARE_PAGES = [
   {
     slug: 'sculptra-post-care-instructions',
     title: 'Sculptra Post-Care Instructions',
-    shortTitle: 'Sculptra Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following a Sculptra treatment.',
+    shortTitle: 'Sculptra Aftercare Instructions',
+    treatmentName: 'Sculptra treatment',
+    description: 'Sculptra aftercare instructions for RENU patients in Stuart and Tequesta, including the 5-5-5 massage rule, swelling and recovery guidance.',
     sections: [
       {
         title: 'The 5-5-5 massage rule',
@@ -158,7 +164,8 @@ export const POST_CARE_PAGES = [
     slug: 'coolpeel-laser-post-care-instructions',
     title: 'CoolPeel Laser Post-Care Instructions',
     shortTitle: 'CoolPeel Laser Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following a CoolPeel laser treatment.',
+    treatmentName: 'CoolPeel laser treatment',
+    description: 'CoolPeel laser aftercare for RENU patients in Stuart and Tequesta, covering the first 24 hours, skincare, sun protection and expected downtime.',
     sections: [
       {
         title: 'Immediately after treatment',
@@ -222,7 +229,8 @@ export const POST_CARE_PAGES = [
     slug: 'microneedling-post-care-instructions',
     title: 'Microneedling Post-Care Instructions',
     shortTitle: 'Microneedling Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following a facial microneedling treatment.',
+    treatmentName: 'Facial microneedling treatment',
+    description: 'Microneedling aftercare for RENU patients in Stuart and Tequesta, including makeup, sun exposure, skincare products and exercise after treatment.',
     intro: 'To support optimal healing and results following your microneedling treatment, please follow these post-procedure instructions.',
     sections: [
       {
@@ -261,7 +269,8 @@ export const POST_CARE_PAGES = [
     slug: 'hair-microneedling-exosomes-post-care-instructions',
     title: 'Hair Microneedling with Exosomes Post-Care Instructions',
     shortTitle: 'Hair Microneedling Aftercare',
-    description: 'Post-care instructions for RENU Medical Aesthetics patients following hair microneedling with exosomes.',
+    treatmentName: 'Hair microneedling with exosomes',
+    description: 'Hair microneedling with exosomes aftercare for RENU patients, including scalp care, washing, sun exposure, exercise and treatment scheduling.',
     intro: 'To support optimal healing and results following your hair microneedling treatment with exosomes, please follow these post-procedure instructions.',
     sections: [
       {

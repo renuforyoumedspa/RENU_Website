@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from '@/components/Link';
 import { getPostCarePage, POST_CARE_PAGES } from '@/data/post-care';
+import { abs, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import styles from './post-care.module.css';
 
 export const dynamicParams = false;
@@ -20,10 +21,17 @@ export async function generateMetadata({ params }: PageProps<'/[postCareSlug]'>)
     title: page.shortTitle,
     description: page.description,
     alternates: { canonical: `/${page.slug}/` },
+    robots: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1
+    },
     openGraph: {
       title: page.title,
       description: page.description,
-      url: `/${page.slug}/`
+      url: `/${page.slug}/`,
+      type: 'article'
     }
   };
 }
@@ -34,14 +42,43 @@ export default async function PostCarePage({ params }: PageProps<'/[postCareSlug
 
   if (!page) notFound();
 
+  const pagePath = `/${page.slug}/`;
+  const medicalPageJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    '@id': `${abs(pagePath)}#webpage`,
+    url: abs(pagePath),
+    name: page.title,
+    headline: page.title,
+    description: page.description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${abs('/')}#website` },
+    publisher: { '@id': `${abs('/')}#organization` },
+    about: {
+      '@type': 'MedicalProcedure',
+      name: page.treatmentName
+    },
+    audience: {
+      '@type': 'PeopleAudience',
+      audienceType: 'RENU Medical Aesthetics patients'
+    }
+  };
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: page.title, path: pagePath }
+  ]);
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(medicalPageJsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
+
       <header className={styles.hero}>
         <div className={styles.heroInner}>
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
-            <span>Post-Care Instructions</span>
+            <span>{page.title}</span>
           </nav>
           <span className={styles.eyebrow}>Patient Aftercare</span>
           <h1>{page.title}</h1>
