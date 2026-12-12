@@ -66,14 +66,16 @@ export default async function AboutPage() {
               the Stuart and Tequesta clinics.
             </p>
             <p className="section-sub" style={{ marginBottom: 'var(--space-md)' }}>
-              Dr. Barrett personally performs injectable treatments and designs each
+              Dr. Barrett personally performs injectable treatments such
+              as <Link href="/treatments/botox/" className="text-link">Botox®</Link>, <Link href="/treatments/sculptra/" className="text-link">Sculptra®</Link> and
+              <Link href="/treatments/restylane/" className="text-link">Restylane®</Link>, along with the <Link href="/treatments/renulift/" className="text-link">RENUlift™</Link> thread lift, and designs each
               patient&apos;s plan around anatomy, goals, timing and comfort. RENU&apos;s clinical
-              team provides other services under her leadership. RENU Cool Laser,
-              Ultherapy® and Body Sculpting &amp; Tightening are performed by a laser
+              team provides other services under her leadership. <Link href="/treatments/coollaser/" className="text-link">RENU Cool Laser</Link>,{' '}
+              <Link href="/treatments/ultherapy/" className="text-link">Ultherapy®</Link> and <Link href="/treatments/tightening/" className="text-link">Body Sculpting &amp; Tightening</Link> are performed by a laser
               technician with over four years of experience who trained under Dr. Barrett.
             </p>
             <p className="section-sub" style={{ marginBottom: 'var(--space-lg)' }}>
-              Patients come to RENU from Stuart, Tequesta, Jupiter, Palm Beach Gardens,
+              Patients come to RENU from <Link href="/locations/stuart/" className="text-link">Stuart</Link>, <Link href="/locations/tequesta/" className="text-link">Tequesta</Link>, Jupiter, Palm Beach Gardens,
               Port St. Lucie, Hobe Sound, Palm City, Jensen Beach and throughout Martin
               County for honest guidance and treatment plans built for lasting,
               natural-looking results.

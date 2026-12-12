@@ -85,11 +85,11 @@
   },
   {
     "source": "/aesthetic-services-jupiter-stuart",
-    "destination": "/treatments/"
+    "destination": "/locations/"
   },
   {
     "source": "/aesthetic-services-jupiter-stuart-port-st-lucie",
-    "destination": "/treatments/"
+    "destination": "/locations/"
   },
   {
     "source": "/aesthetic-trends-of-2023-whats-hot-and-whats-not",
@@ -109,7 +109,7 @@
   },
   {
     "source": "/ask-the-doctor",
-    "destination": "/blog/"
+    "destination": "/about/"
   },
   {
     "source": "/baby-botox-is-popular-pre-juventation-among-millenials",
@@ -129,7 +129,7 @@
   },
   {
     "source": "/before-after-cellulite-treatment-jupiter",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/before-after-kybella-jupiter",
@@ -201,7 +201,7 @@
   },
   {
     "source": "/best-non-invasive-anti-aging-treatments",
-    "destination": "/treatments/?concern=Lines+%26+wrinkles"
+    "destination": "/treatments/renulift/"
   },
   {
     "source": "/blog/2012/12/04/november-specials",
@@ -225,15 +225,15 @@
   },
   {
     "source": "/body-sculpting-jupiter",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/body-sculpting",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/body-sculting-plastic-surgery-alternatives-in-tequesta-fl",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/body",
@@ -289,7 +289,7 @@
   },
   {
     "source": "/category/anti-aging-skin-care-treatments",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/category/anti-aging-treatment",
@@ -309,11 +309,11 @@
   },
   {
     "source": "/category/cellulite-reduction-procedures",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/category/cellulite-reduction-treatment",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/category/cosmetic-spa",
@@ -321,7 +321,7 @@
   },
   {
     "source": "/category/dermal-fillers",
-    "destination": "/treatments/?tech=Injectable"
+    "destination": "/treatments/restylane/"
   },
   {
     "source": "/category/easy-weight-loss",
@@ -329,11 +329,11 @@
   },
   {
     "source": "/category/facials",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/home-facials-vs-med-spa-facials-in-jupiter-fl/"
   },
   {
     "source": "/category/high-tech-facials",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/home-facials-vs-med-spa-facials-in-jupiter-fl/"
   },
   {
     "source": "/category/juvederm",
@@ -345,11 +345,11 @@
   },
   {
     "source": "/category/laser-lipo",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/category/laser-treatments",
-    "destination": "/treatments/?tech=Laser"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/category/lip-wrinkle-treatments",
@@ -361,11 +361,11 @@
   },
   {
     "source": "/category/microdermabrasion",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/category/non-invasive-liposuction",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/category/non-surgical-cosmetic-treatment",
@@ -377,11 +377,11 @@
   },
   {
     "source": "/category/oxygen-facial",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/home-facials-vs-med-spa-facials-in-jupiter-fl/"
   },
   {
     "source": "/category/profrectional-laser-treatment",
-    "destination": "/blog/"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/category/radiesse",
@@ -397,7 +397,7 @@
   },
   {
     "source": "/category/stretch-mark-reduction",
-    "destination": "/blog/"
+    "destination": "/treatments/microneedling/"
   },
   {
     "source": "/category/thermage",
@@ -413,27 +413,27 @@
   },
   {
     "source": "/category/wrinkle-reduction-without-surgery",
-    "destination": "/treatments/?concern=Lines+%26+wrinkles"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/category/wrinkle-treatment",
-    "destination": "/treatments/?concern=Lines+%26+wrinkles"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/cellulite-reduction",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/cellulite-treatment-jupiter",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/chemical-peels-jupiter",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/tequesta-residents-ask-are-chemical-peels-safe-for-your-skin/"
   },
   {
     "source": "/chempeel.html",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/tequesta-residents-ask-are-chemical-peels-safe-for-your-skin/"
   },
   {
     "source": "/chiropractic-care",
@@ -497,15 +497,15 @@
   },
   {
     "source": "/dermal-fillers-injectables-jupiter",
-    "destination": "/treatments/?tech=Injectable"
+    "destination": "/treatments/restylane/"
   },
   {
     "source": "/dermaplaing-in-stuart-and-jupiter",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/dermaplaning-jupiter",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/discover-botox-in-stuart",
@@ -577,7 +577,7 @@
   },
   {
     "source": "/facial-treatments-jupiter",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/home-facials-vs-med-spa-facials-in-jupiter-fl/"
   },
   {
     "source": "/facial-vessels-2",
@@ -589,19 +589,19 @@
   },
   {
     "source": "/facials-jupiter",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/home-facials-vs-med-spa-facials-in-jupiter-fl/"
   },
   {
     "source": "/facials.html",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/home-facials-vs-med-spa-facials-in-jupiter-fl/"
   },
   {
     "source": "/filler.html",
-    "destination": "/treatments/?tech=Injectable"
+    "destination": "/treatments/restylane/"
   },
   {
     "source": "/find-out-how-khloe-kardashian-lost-all-those-inches-an-alternative-to-traditional-liposuction",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/full-service-and-more",
@@ -645,11 +645,11 @@
   },
   {
     "source": "/how-to-get-rid-of-cellulite-with-ilipo-laser-in-stuart-fl",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/ilipo.html",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/index.html",
@@ -665,15 +665,15 @@
   },
   {
     "source": "/is-clinical-3",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/jupiter-residents-wonder-what-my-personal-skin-care-regimen-is/"
   },
   {
     "source": "/is-clinical",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/jupiter-residents-wonder-what-my-personal-skin-care-regimen-is/"
   },
   {
     "source": "/jessica-alba-shines-after-her-lipo-laser-treatments",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin",
@@ -749,7 +749,7 @@
   },
   {
     "source": "/laser-body-sculpting-vs-traditional-liposuction",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/laser-eyelid-tightening",
@@ -769,7 +769,7 @@
   },
   {
     "source": "/laser-lipo-jupiter",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/laser-resurfacing",
@@ -785,7 +785,7 @@
   },
   {
     "source": "/laser-treatments-jupiter",
-    "destination": "/treatments/?tech=Laser"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/lasers-injectables",
@@ -865,15 +865,15 @@
   },
   {
     "source": "/medical-spa-botox-body-sculpting-in-jupiter-and-port-st-lucie-fl",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/medical-spa-jupiter",
-    "destination": "/treatments/"
+    "destination": "/locations/tequesta/"
   },
   {
     "source": "/medical-spa-skin-specialist-in-tequesta-and-jupiter-facials-and-skin-care",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/locations/tequesta/"
   },
   {
     "source": "/medical-spa-stuart",
@@ -953,7 +953,7 @@
   },
   {
     "source": "/patient-forms",
-    "destination": "/treatments/"
+    "destination": "/contact/"
   },
   {
     "source": "/pdo-thread-lift-cost",
@@ -1101,7 +1101,7 @@
   },
   {
     "source": "/reverse-your-aging",
-    "destination": "/treatments/?concern=Lines+%26+wrinkles"
+    "destination": "/treatments/renulift/"
   },
   {
     "source": "/reviews",
@@ -1149,7 +1149,7 @@
   },
   {
     "source": "/services/body-laser-contouring",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/services/botox",
@@ -1157,7 +1157,7 @@
   },
   {
     "source": "/services/chemical-peels",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/tequesta-residents-ask-are-chemical-peels-safe-for-your-skin/"
   },
   {
     "source": "/services/dot-fractional-co2-laser",
@@ -1169,11 +1169,11 @@
   },
   {
     "source": "/services/facials",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/home-facials-vs-med-spa-facials-in-jupiter-fl/"
   },
   {
     "source": "/services/filler",
-    "destination": "/treatments/?tech=Injectable"
+    "destination": "/treatments/restylane/"
   },
   {
     "source": "/services/hair-restoration",
@@ -1209,11 +1209,11 @@
   },
   {
     "source": "/skin-care-products-jupiter",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/jupiter-residents-wonder-what-my-personal-skin-care-regimen-is/"
   },
   {
     "source": "/skin-rejuvenation-port-st-lucie",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/skin-tightening-face",
@@ -1253,7 +1253,7 @@
   },
   {
     "source": "/stuart-residents-ask-who-is-a-good-candidate-for-dermaplaning",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/summer-savings",
@@ -1353,7 +1353,7 @@
   },
   {
     "source": "/weight-loss-in-tequesta-ilipo-non-surgical-laser-liposuction",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/weve-got-you-covered-hands-down",
@@ -1373,7 +1373,7 @@
   },
   {
     "source": "/wrinkle-treatment-palm-beach",
-    "destination": "/treatments/?concern=Lines+%26+wrinkles"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/xeomin-before-and-after",
@@ -1393,7 +1393,7 @@
   },
   {
     "source": "/zo-skin-health",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/blog/jupiter-residents-wonder-what-my-personal-skin-care-regimen-is/"
   },
   {
     "source": "/treatments/pdo",
@@ -1405,11 +1405,11 @@
   },
   {
     "source": "/treatments/dermaplane",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/treatments/cellulite",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/blog/pdo-threads-the-latest-trends",
@@ -1421,11 +1421,11 @@
   },
   {
     "source": "/blog/stuart-residents-ask-who-is-a-good-candidate-for-dermaplaning",
-    "destination": "/treatments/?area=Skin"
+    "destination": "/treatments/coollaser/"
   },
   {
     "source": "/blog/how-to-get-rid-of-cellulite-with-ilipo-laser-in-stuart-fl",
-    "destination": "/treatments/?area=Body"
+    "destination": "/treatments/tightening/"
   },
   {
     "source": "/treatments/resurfacing",

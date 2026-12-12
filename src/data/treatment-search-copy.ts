@@ -98,7 +98,7 @@ export function treatmentSearchCopy(treatment: TreatmentInfo) {
   return {
     title: `${name} in Stuart & Tequesta, FL | RENU`,
     description: copy?.technician
-      ? `${name} in Stuart and Tequesta, ${TECHNICIAN_CREDIT}.`
-      : `${treatmentSummary(treatment)} Visit RENU in Stuart or Tequesta, FL.`
+      ? `${name} in Stuart and Tequesta, near Jupiter, FL, ${TECHNICIAN_CREDIT}.`
+      : `${treatmentSummary(treatment)} Visit RENU in Stuart or Tequesta, FL, near Jupiter and Palm Beach Gardens.`
   };
 }

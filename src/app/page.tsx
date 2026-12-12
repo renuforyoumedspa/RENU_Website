@@ -47,7 +47,7 @@ export default async function HomePage() {
         <div className="hero__media">
           <Image
             src="/assets/renu-hero.jpg"
-            alt=""
+            alt="Woman with naturally radiant, youthful skin in warm light, representing RENU Medical Aesthetics in Stuart and Tequesta, FL"
             fill
             priority
             sizes="100vw"

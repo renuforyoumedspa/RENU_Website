@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
-import { getAllBlogPosts, getBlogPostBySlug } from '@/sanity/lib/queries';
+import { getAllBlogPosts, getAllTreatments, getBlogPostBySlug } from '@/sanity/lib/queries';
+import { relatedTreatmentSlugs } from '@/data/blog-related';
 import { imageSrc } from '@/sanity/lib/image';
 import { SITE_NAME, abs, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 
@@ -63,6 +64,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
   const heroSrc = imageSrc(post.heroImage);
+  const allTreatments = await getAllTreatments();
+  const related = relatedTreatmentSlugs(post)
+    .map((s) => allTreatments.find((t) => t.slug === s))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -110,6 +115,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <ul className="blog-post__tags" aria-label="Tags">
             {post.tags.map((t) => <li key={t}>{t}</li>)}
           </ul>
+        )}
+        {related.length > 0 && (
+          <aside className="blog-post__related" aria-labelledby="blog-related-heading">
+            <h2 id="blog-related-heading" className="blog-post__related-title">Related treatments at RENU</h2>
+            <ul>
+              {related.map((t) => (
+                <li key={t.slug}>
+                  <Link href={`/treatments/${t.slug}/`}>
+                    <strong>{t.name}</strong>
+                    <span>{t.blurb}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="blog-post__related-local">
+              Offered at our <Link href="/locations/stuart/">Stuart</Link> and <Link href="/locations/tequesta/">Tequesta</Link> clinics, serving Jupiter, Palm Beach Gardens and Port St. Lucie.
+            </p>
+          </aside>
         )}
         <Link href="/blog/" className="blog-post__back">← Back to Blog</Link>
       </article>
