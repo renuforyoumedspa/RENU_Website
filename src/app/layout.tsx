@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ConditionalStickyBar from '@/components/ConditionalStickyBar';
+import SiteAnalytics from '@/components/SiteAnalytics';
 import './fonts/fonts.css';
 import './globals.css';
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, siteJsonLd, jsonLdScript } from '@/lib/seo';
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`
   },
   // ~155 characters: Google cuts longer descriptions off mid-sentence.
-  description: 'Physician-led med spa in Stuart & Tequesta, FL. Dr. Valerie Barrett, MD offers Botox, fillers, RENUlift™, Ultherapy® and laser treatments near Jupiter.',
+  description: 'Physician-led med spa in Stuart & Tequesta, FL. Dr. Valerie Barrett, MD offers Botox, fillers, Sculptra®, Ultherapy® and laser treatments near Jupiter.',
   applicationName: SITE_NAME,
   openGraph: {
     siteName: SITE_NAME,
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <main id="main-content">{children}</main>
         <ConditionalStickyBar />
         <Footer />
+        <SiteAnalytics />
       </body>
     </html>
   );

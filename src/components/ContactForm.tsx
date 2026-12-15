@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { SOURCES } from '@/data/site-data';
 import BookingLink from '@/components/BookingLink';
+import { trackRenuEvent } from '@/lib/analytics';
 
 const CONTACT_LOCATIONS = ['Stuart', 'Tequesta', 'Either'];
 
@@ -44,6 +45,7 @@ export default function ContactForm() {
         body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString()
       });
       if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
+      trackRenuEvent('generate_lead', { method: 'contact_form' });
       setSubmitted(true);
     } catch {
       setSendError(true);

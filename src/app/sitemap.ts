@@ -37,8 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${SITE_URL}/blog/${p.slug}/`,
-    lastModified: new Date(p.pubDate),
-    changeFrequency: 'yearly',
+    lastModified: new Date(p._updatedAt || p.pubDate),
+    changeFrequency: 'monthly',
     priority: 0.5
   }));
 

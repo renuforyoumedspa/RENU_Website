@@ -3,7 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getAllTreatments, getTreatmentBySlug, getGalleryTiles, getAgeInReverseSlides, getAboutPageMedia } from '@/sanity/lib/queries';
 import { imageSrc } from '@/sanity/lib/image';
-import { getCombinedReviews } from '@/data/site-data';
+import { REVIEWS } from '@/data/site-data';
 import BookingLink from '@/components/BookingLink';
 import GalleryMasonry from '@/components/GalleryMasonry';
 import AgeInReverseCarousel, { type CarouselSlide } from '@/components/AgeInReverseCarousel';
@@ -30,7 +30,7 @@ const FAVORITE_CTA_LABELS: Record<string, string> = {
 
 export default async function HomePage() {
   const allTreatments = await getAllTreatments();
-  const reviews = getCombinedReviews();
+  const reviewCount = REVIEWS.stuart.count + REVIEWS.tequesta.count;
   const favorites = (await Promise.all(FAVORITE_IDS.map((slug) => getTreatmentBySlug(slug)))).filter((t) => t !== null);
   const galleryTiles = await getGalleryTiles();
   const ageInReverseSlides = await getAgeInReverseSlides();
@@ -67,7 +67,9 @@ export default async function HomePage() {
             <BookingLink className="btn btn--on-band">Book a Consultation</BookingLink>
             <Link href="/treatments/" className="btn btn--ghost-on-band">Explore All {allTreatments.length} Treatments</Link>
           </div>
-          <p className="hero__trustline"><strong>{reviews.rating}</strong>★&nbsp;average from {reviews.count} verified patients</p>
+          <p className="hero__trustline">
+            <strong>{REVIEWS.stuart.rating.toFixed(1)}★ Stuart</strong> · {REVIEWS.tequesta.rating.toFixed(1)}★ Tequesta · {reviewCount} Google reviews
+          </p>
         </div>
       </section>
 
@@ -76,7 +78,7 @@ export default async function HomePage() {
           <div className="stat"><span className="stat__number">25+</span><span className="stat__label">Years of Expertise</span></div>
           <div className="stat"><span className="stat__number">10,000+</span><span className="stat__label">Procedures Performed</span></div>
           <div className="stat"><span className="stat__number">2</span><span className="stat__label">South Florida Locations</span></div>
-          <div className="stat"><span className="stat__number">{reviews.rating}★</span><span className="stat__label">{reviews.count}+ Five-Star Reviews</span></div>
+          <div className="stat"><span className="stat__number">{reviewCount}</span><span className="stat__label">Google Reviews Across Both Locations</span></div>
         </div>
       </section>
 
@@ -98,7 +100,7 @@ export default async function HomePage() {
             <div className="provider__credentials">
               <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>Board-Certified MD</span>
               <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>25+ Years of Expertise</span>
-              <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>Tens of Thousands of Procedures</span>
+              <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>10,000+ Procedures Performed</span>
               <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>Founder, RENU Medical Aesthetics</span>
             </div>
             <p className="provider__quote">
@@ -106,7 +108,7 @@ export default async function HomePage() {
               rested, confident version of yourself.&quot;
             </p>
             <p className="section-sub" style={{ marginBottom: 'var(--space-lg)' }}>
-              25 years, tens of thousands of procedures, two Florida practices —
+              More than 25 years, 10,000+ procedures and two Florida practices —
               every plan is personalized, never one-size-fits-all.
             </p>
             <div className="btn-group">

@@ -13,7 +13,10 @@ export default function StickyBookBar() {
   // means it won't reappear on other pages for the rest of this browser
   // tab's session, not forever.
   useEffect(() => {
-    if (sessionStorage.getItem(DISMISS_KEY) === 'true') setDismissed(true);
+    const timer = window.setTimeout(() => {
+      if (sessionStorage.getItem(DISMISS_KEY) === 'true') setDismissed(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (dismissed) return null;

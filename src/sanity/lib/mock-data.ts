@@ -31,8 +31,8 @@ function t(
 
 export const MOCK_TREATMENTS: Treatment[] = [
   t('botox', 'Botox®', ['Face'], ['Lines & wrinkles'], ['Injectable'], 'Erase fine lines', "Smooth forehead lines, elevens and crow's feet while your expression stays yours."),
-  t('dysport', 'Dysport®', ['Face'], ['Lines & wrinkles'], ['Injectable'], 'Soften my lines', 'A fast-onset neurotoxin that spreads a little wider — good for broad forehead lines.'),
-  t('xeomin', 'Xeomin®', ['Face'], ['Lines & wrinkles'], ['Injectable'], 'Try a purer toxin', "A protein-free formulation, often chosen by patients who've plateaued on other toxins."),
+  t('dysport', 'Dysport®', ['Face'], ['Lines & wrinkles'], ['Injectable'], 'Soften my lines', 'A prescription botulinum toxin type A option for glabellar frown lines.'),
+  t('xeomin', 'Xeomin®', ['Face'], ['Lines & wrinkles'], ['Injectable'], 'Explore Xeomin', 'A prescription botulinum toxin type A option for upper facial lines.'),
   t('restylane', 'Restylane®', ['Face'], ['Volume loss', 'Nasolabial folds / Marionette lines'], ['Injectable'], 'Rebuild structure', 'A flexible HA family with options for tear troughs, cheeks and jawline.'),
   t('lyft', 'Restylane® Lyft', ['Face'], ['Volume loss', 'Nasolabial folds / Marionette lines'], ['Injectable'], 'Lift my cheeks', 'A firmer gel used higher on the cheekbone where projection is needed.'),
   t('sculptra', 'Sculptra®', ['Face', 'Body'], ['Volume loss', 'Nasolabial folds / Marionette lines', 'Contour'], ['Injectable'], 'Build collagen', 'A biostimulating filler with natural results, for both face and body.'),

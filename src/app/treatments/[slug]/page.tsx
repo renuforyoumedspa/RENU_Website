@@ -58,6 +58,8 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const heroImageSrc = imageSrc(treatment.image);
   const contentImageSrc = imageSrc(treatment.contentImage);
   const summary = treatmentSummary(treatment);
+  const isInjectable = treatment.techs.includes('Injectable');
+  const isLaserTechnicianTreatment = ['coollaser', 'tightening', 'ultherapy'].includes(treatment.slug);
 
   // Structured data: the procedure itself, the breadcrumb trail, and the
   // Q&A that's visible on this page (the "What it treats" drop-downs plus
@@ -186,7 +188,13 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             <p className="detail-aside__note">
               <Link href="/locations/stuart/">Stuart</Link> (845 SE Osceola, 772-266-4450) or{' '}
               <Link href="/locations/tequesta/">Tequesta</Link> (304 Tequesta Dr, 561-406-6123).
-              {' '}Consults are with <Link href="/about/#dr-barrett">Dr. Barrett</Link> and include a full facial assessment.
+              {' '}{isInjectable ? (
+                <>Injectable consultations and treatments are with <Link href="/about/#dr-barrett">Dr. Barrett</Link> and include an individualized facial assessment.</>
+              ) : isLaserTechnicianTreatment ? (
+                <>This service is performed by a laser technician with over four years of experience who trained under <Link href="/about/#dr-barrett">Dr. Barrett</Link>. Your consultation includes a personalized assessment for this treatment.</>
+              ) : (
+                <>Your consultation includes a personalized assessment. The appropriate RENU provider depends on the service and treatment plan.</>
+              )}
               {' '}There&apos;s no obligation to treat that day.
             </p>
           </aside>

@@ -52,7 +52,7 @@ export default async function AboutPage() {
             <div className="provider__credentials">
               <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>Board-Certified MD</span>
               <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>25+ Years of Expertise</span>
-              <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>Tens of Thousands of Procedures</span>
+              <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>10,000+ Procedures Performed</span>
               <span className="provider__credential"><span className="icon-dot" aria-hidden="true"></span>Founder, RENU Medical Aesthetics</span>
             </div>
             <p className="provider__quote">
@@ -60,14 +60,14 @@ export default async function AboutPage() {
               rested, confident version of yourself.&quot;
             </p>
             <p className="section-sub" style={{ marginBottom: 'var(--space-md)' }}>
-              For more than 25 years, Dr. Barrett has practiced medical aesthetics with
+              For more than 25 years and across 10,000+ procedures, Dr. Barrett has practiced medical aesthetics with
               one guiding philosophy: the best results should look refreshed and natural,
               never overdone. She founded RENU Medical Aesthetics in 2002 and leads both
               the Stuart and Tequesta clinics.
             </p>
             <p className="section-sub" style={{ marginBottom: 'var(--space-md)' }}>
               Dr. Barrett personally performs injectable treatments such
-              as <Link href="/treatments/botox/" className="text-link">Botox®</Link>, <Link href="/treatments/sculptra/" className="text-link">Sculptra®</Link> and
+              as <Link href="/treatments/botox/" className="text-link">Botox®</Link>, <Link href="/treatments/sculptra/" className="text-link">Sculptra®</Link> and{' '}
               <Link href="/treatments/restylane/" className="text-link">Restylane®</Link>, along with the <Link href="/treatments/renulift/" className="text-link">RENUlift™</Link> thread lift, and designs each
               patient&apos;s plan around anatomy, goals, timing and comfort. RENU&apos;s clinical
               team provides other services under her leadership. <Link href="/treatments/coollaser/" className="text-link">RENU Cool Laser</Link>,{' '}
