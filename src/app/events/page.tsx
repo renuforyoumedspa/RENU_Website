@@ -169,8 +169,8 @@ export default function EventsPage() {
         <div className={styles.heroMedia}>
           <Image
             className={styles.heroImage}
-            src="/assets/dr-barrett-about-header.jpg"
-            alt="Dr. Valerie Barrett of RENU Medical Aesthetics"
+            src="/assets/dr-barrett-about-portrait.jpg"
+            alt="Dr. Valerie Barrett, MD, at RENU Medical Aesthetics"
             fill
             priority
             sizes="(min-width: 900px) 48vw, 100vw"
