@@ -363,23 +363,11 @@ export const EVENT_FAQS = [
     a: 'Dr. Valerie Barrett, MD, who leads RENU Medical Aesthetics, hosts our educational seminars.'
   },
   {
-    q: 'Can I attend virtually?',
-    a: 'Some seminars are livestreamed. The event listing will say if a virtual option is available.'
-  },
-  {
-    q: 'Can I bring a friend?',
-    a: 'Yes. Choose the bring-a-friend RSVP when you register, or have your friend RSVP separately.'
-  },
-  {
-    q: "What if I can't make it after I RSVP?",
-    a: 'Please cancel your RSVP on Eventbrite so we can offer your seat to someone else.'
-  },
-  {
-    q: 'Will I be pressured to buy a treatment?',
-    a: 'No. Our seminars are educational. If you would like a personal recommendation, you can book a consultation.'
+    q: 'Do RENU events feature treatment packages?',
+    a: 'Some events introduce curated treatment packages built around a shared goal. Package details are announced with the individual event, and treatment recommendations remain subject to consultation and candidacy.'
   },
   {
     q: 'How do I hear about the next seminar?',
-    a: 'Check this page or call the Tequesta office at 561-406-6123 to hear about the next seminar.'
+    a: 'Join the event invitation list on this page, check back for new dates or call the Tequesta office at 561-406-6123.'
   }
 ];
