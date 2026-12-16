@@ -27,6 +27,11 @@ export type FeaturedEvent = {
   title: string;
   summary: string;
   proof: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  accent: 'rose' | 'sage' | 'gold' | 'plum' | 'sky' | 'champagne';
   internalHref: string;
   internalLabel: string;
   eventbriteUrl: string;
@@ -42,44 +47,19 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [];
 // figures for an individual event.
 export const FEATURED_EVENTS: FeaturedEvent[] = [
   {
-    whenWhere: 'May 2025 · Tequesta, FL',
-    tag: 'Skin tightening and brightening',
-    title: "Sips & Insights: Love the Skin You're In",
-    summary: 'Dr. Valerie Barrett led an evening about nonsurgical options for skin laxity, rough texture, sun damage and wrinkles. Guests enjoyed light refreshments, asked questions and could join the talk by livestream.',
-    proof: 'One of our best-attended seminars.',
-    internalHref: '/treatments/tightening/',
-    internalLabel: 'Explore skin tightening',
-    eventbriteUrl: 'https://www.eventbrite.com/e/sips-insights-love-the-skin-youre-in-skin-tightening-brightening-tickets-1320305010829'
-  },
-  {
     whenWhere: 'November 2026 · Tequesta, FL',
     tag: 'Menopause, weight loss and skin',
     title: 'Menopause, Weight Loss & Your Skin',
     summary: 'This Sip & Talk explored how skin can change during perimenopause, menopause and weight loss, along with the options RENU discusses with patients. The relaxed evening included light bites and time for questions.',
     proof: 'A popular event for treatment consultations.',
+    image: '/images/events/menopause-weight-loss-skin.jpg',
+    imageAlt: 'RENU Sip & Talk event artwork for menopause, weight loss and skin with Dr. Valerie Barrett',
+    imageWidth: 940,
+    imageHeight: 470,
+    accent: 'rose',
     internalHref: '/find-my-treatment/',
     internalLabel: 'Find a treatment starting point',
     eventbriteUrl: 'https://www.eventbrite.com/e/menopause-weight-loss-your-skin-sip-talk-with-dr-barrett-tickets-2003666769244'
-  },
-  {
-    whenWhere: 'March 2026 · Tequesta, FL',
-    tag: 'Annual charity fashion night',
-    title: 'RENU Fashion Night: Grace in Motion',
-    summary: 'RENU welcomed the community for a runway show, music, food, cocktails, a silent auction and raffles. The evening supported a local charity serving children and adults with disabilities.',
-    proof: 'One of our biggest community nights of the year.',
-    internalHref: '/treatments/',
-    internalLabel: 'Explore RENU treatments',
-    eventbriteUrl: 'https://www.eventbrite.com/e/renu-fashion-night-grace-in-motion-tickets-1981587817505'
-  },
-  {
-    whenWhere: 'February 2025 · Stuart, FL',
-    tag: 'Facial rejuvenation and wellness',
-    title: 'Sips & Insights: Beautiful Faces & Healthy Hearts',
-    summary: 'A Stuart evening that paired Dr. Barrett’s educational discussion of facial rejuvenation with heart-health awareness, light refreshments and a welcoming setting for questions.',
-    proof: 'One of our most popular Stuart seminars.',
-    internalHref: '/locations/stuart/',
-    internalLabel: 'Visit RENU Stuart',
-    eventbriteUrl: 'https://www.eventbrite.com/e/sips-insights-beautiful-faces-healthy-hearts-tickets-1244918527829'
   },
   {
     whenWhere: 'October 2026 · Tequesta, FL',
@@ -87,6 +67,11 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     title: 'CoolPeel: What Your Laser Can Really Do',
     summary: 'Dr. Barrett explained how laser resurfacing is used for concerns such as texture, tone, fine lines and sun damage, what treatment can feel like and what to expect before and after. An online option was also offered.',
     proof: 'One of our best-attended laser education nights.',
+    image: '/images/events/coolpeel-sip-talk.jpg',
+    imageAlt: 'RENU CoolPeel laser resurfacing Sip & Talk event artwork',
+    imageWidth: 940,
+    imageHeight: 470,
+    accent: 'sage',
     internalHref: '/treatments/coollaser/',
     internalLabel: 'Learn about RENU Cool Laser',
     eventbriteUrl: 'https://www.eventbrite.com/e/renu-sip-talk-coolpeel-what-your-laser-can-really-do-tickets-2002560110197'
@@ -97,9 +82,59 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     title: 'Collagen Evolution: The Power of Ultherapy',
     summary: 'Dr. Valerie Barrett presented how collagen supports the skin, why laxity can become more visible with age and how Ultherapy uses focused ultrasound. Guests learned about candidacy and realistic expectations.',
     proof: 'A focused Ultherapy seminar with Dr. Barrett.',
+    image: '/images/events/ultherapy-collagen-evolution.jpg',
+    imageAlt: 'Dr. Valerie Barrett featured in the Collagen Evolution Ultherapy event artwork',
+    imageWidth: 940,
+    imageHeight: 1175,
+    accent: 'gold',
     internalHref: '/treatments/ultherapy/',
     internalLabel: 'Learn about Ultherapy',
     eventbriteUrl: 'https://www.eventbrite.com/e/collagen-evolution-the-power-of-ultherapy-tickets-1986545321533'
+  },
+  {
+    whenWhere: 'March 2026 · Tequesta, FL',
+    tag: 'Annual charity fashion night',
+    title: 'RENU Fashion Night: Grace in Motion',
+    summary: 'RENU welcomed the community for a runway show, music, food, cocktails, a silent auction and raffles. The evening supported a local charity serving children and adults with disabilities.',
+    proof: 'One of our biggest community nights of the year.',
+    image: '/images/events/fashion-night-grace-in-motion.jpg',
+    imageAlt: 'RENU Fashion Night Grace in Motion event artwork',
+    imageWidth: 940,
+    imageHeight: 1410,
+    accent: 'plum',
+    internalHref: '/treatments/',
+    internalLabel: 'Explore RENU treatments',
+    eventbriteUrl: 'https://www.eventbrite.com/e/renu-fashion-night-grace-in-motion-tickets-1981587817505'
+  },
+  {
+    whenWhere: 'May 2025 · Tequesta, FL',
+    tag: 'Skin tightening and brightening',
+    title: "Sips & Insights: Love the Skin You're In",
+    summary: 'Dr. Valerie Barrett led an evening about nonsurgical options for skin laxity, rough texture, sun damage and wrinkles. Guests enjoyed light refreshments, asked questions and could join the talk by livestream.',
+    proof: 'One of our best-attended seminars.',
+    image: '/images/events/love-the-skin-youre-in.jpg',
+    imageAlt: "Love the Skin You're In RENU seminar artwork for skin tightening and brightening",
+    imageWidth: 940,
+    imageHeight: 1217,
+    accent: 'champagne',
+    internalHref: '/treatments/tightening/',
+    internalLabel: 'Explore skin tightening',
+    eventbriteUrl: 'https://www.eventbrite.com/e/sips-insights-love-the-skin-youre-in-skin-tightening-brightening-tickets-1320305010829'
+  },
+  {
+    whenWhere: 'February 2025 · Stuart, FL',
+    tag: 'Facial rejuvenation and wellness',
+    title: 'Sips & Insights: Beautiful Faces & Healthy Hearts',
+    summary: 'A Stuart evening that paired Dr. Barrett’s educational discussion of facial rejuvenation with heart-health awareness, light refreshments and a welcoming setting for questions.',
+    proof: 'One of our most popular Stuart seminars.',
+    image: '/images/events/beautiful-faces-healthy-hearts.jpg',
+    imageAlt: 'Beautiful Faces and Healthy Hearts Stuart RENU seminar artwork',
+    imageWidth: 940,
+    imageHeight: 1217,
+    accent: 'sky',
+    internalHref: '/locations/stuart/',
+    internalLabel: 'Visit RENU Stuart',
+    eventbriteUrl: 'https://www.eventbrite.com/e/sips-insights-beautiful-faces-healthy-hearts-tickets-1244918527829'
   }
 ];
 

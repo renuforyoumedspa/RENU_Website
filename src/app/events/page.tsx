@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import BookingLink from '@/components/BookingLink';
+import EventSignupForm from '@/components/EventSignupForm';
 import Link from '@/components/Link';
 import { EVENT_FAQS, FEATURED_EVENTS, PAST_EVENTS, UPCOMING_EVENTS, type PastEvent, type UpcomingEvent } from '@/data/events';
 import { LOCATIONS, SITE_NAME, SITE_URL, abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
@@ -15,7 +17,21 @@ export const metadata: Metadata = {
   openGraph: {
     title: META_TITLE,
     description: META_DESCRIPTION,
-    url: '/events/'
+    url: '/events/',
+    siteName: SITE_NAME,
+    type: 'website',
+    images: [{
+      url: '/images/events/menopause-weight-loss-skin.jpg',
+      width: 940,
+      height: 470,
+      alt: 'RENU Medical Aesthetics Sip & Talk event'
+    }]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: META_TITLE,
+    description: META_DESCRIPTION,
+    images: ['/images/events/menopause-weight-loss-skin.jpg']
   }
 };
 
@@ -59,6 +75,13 @@ const FEATURED_TREATMENTS = [
     text: 'Understand how RENU evaluates nonsurgical options for laxity, contour and skin-quality concerns.'
   }
 ];
+
+const PAST_EVENTS_BY_YEAR = PAST_EVENTS.reduce<Record<string, PastEvent[]>>((years, event) => {
+  const year = event.date.slice(0, 4);
+  years[year] ??= [];
+  years[year].push(event);
+  return years;
+}, {});
 
 const TEQUESTA = LOCATIONS.find((location) => location.id === 'tequesta')!;
 const STUART = LOCATIONS.find((location) => location.id === 'stuart')!;
@@ -129,16 +152,18 @@ function eventJsonLd(event: UpcomingEvent) {
   };
 }
 
-function PastEventCard({ event }: { event: PastEvent }) {
+function PastEventListItem({ event }: { event: PastEvent }) {
   return (
-    <article className={styles.pastCard}>
-      <div className={styles.pastMeta}><time dateTime={event.date}>{event.dateLabel}</time> · {event.city}</div>
-      <h3 className={styles.pastTitle}>{event.title}</h3>
-      <p className={styles.pastCopy}>{event.summary}</p>
-      <a className={styles.externalLink} href={event.eventbriteUrl} target="_blank" rel="noopener noreferrer">
-        View on Eventbrite <span aria-hidden="true">↗</span>
+    <li className={styles.archiveItem}>
+      <div className={styles.archiveDate}>
+        <time dateTime={event.date}>{event.dateLabel}</time>
+        <span>{event.city}</span>
+      </div>
+      <h3 className={styles.archiveTitle}>{event.title}</h3>
+      <a className={styles.archiveLink} href={event.eventbriteUrl} target="_blank" rel="noopener noreferrer">
+        Original event <span aria-hidden="true">↗</span>
       </a>
-    </article>
+    </li>
   );
 }
 
@@ -147,9 +172,6 @@ export default function EventsPage() {
     { name: 'Home', path: '/' },
     { name: 'Events', path: '/events/' }
   ]);
-  const featuredPastEvents = PAST_EVENTS.slice(0, 6);
-  const archivedPastEvents = PAST_EVENTS.slice(6);
-
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
@@ -170,6 +192,10 @@ export default function EventsPage() {
           <p className="page-header__lead">
             Join Dr. Valerie Barrett, MD, for free, physician-led seminars at RENU Medical Aesthetics. At our Sip &amp; Talk evenings, you can learn how featured treatments work, ask questions and enjoy light bites with our team. A virtual option is available when the individual event listing says so.
           </p>
+          <div className={styles.heroActions}>
+            <Link className={styles.heroPrimary} href="#upcoming">See Upcoming Events</Link>
+            <Link className={styles.heroSecondary} href="#event-notifications">Get Event Invitations</Link>
+          </div>
         </div>
       </section>
 
@@ -214,6 +240,22 @@ export default function EventsPage() {
         </div>
       </section>
 
+      <section className={styles.notifySection} id="event-notifications" aria-labelledby="event-notifications-heading">
+        <div className={styles.notifyInner}>
+          <div className={styles.notifyCopy}>
+            <span className={styles.notifyEyebrow}>Be First to Know</span>
+            <h2 id="event-notifications-heading">Get the next RENU invitation in your inbox.</h2>
+            <p>Join the event list for new Sip &amp; Talk dates, featured topics and free RSVP links for our <Link href="/locations/tequesta/">Tequesta</Link> and <Link href="/locations/stuart/">Stuart</Link> clinics.</p>
+            <ul>
+              <li>Free physician-led treatment education</li>
+              <li>New-event and virtual-access announcements</li>
+              <li>Easy Eventbrite RSVP links when registration opens</li>
+            </ul>
+          </div>
+          <EventSignupForm />
+        </div>
+      </section>
+
       <section className={styles.expectSection} aria-labelledby="what-to-expect-heading">
         <div className={styles.inner}>
           <div className={styles.sectionHeader}>
@@ -254,7 +296,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section className={styles.pastSection} aria-labelledby="past-events-heading">
+      <section className={styles.pastSection} id="featured-events" aria-labelledby="past-events-heading">
         <div className={styles.inner}>
           <div className={styles.sectionHeader}>
             <span className={styles.eyebrow}>Featured Events</span>
@@ -263,15 +305,27 @@ export default function EventsPage() {
           </div>
           <div className={styles.featuredGrid}>
             {FEATURED_EVENTS.map((event) => (
-              <article className={styles.featuredCard} key={event.title}>
-                <div className={styles.featuredTopline}>{event.whenWhere}</div>
-                <span className={styles.featuredTag}>{event.tag}</span>
-                <h3 className={styles.featuredTitle}>{event.title}</h3>
-                <p className={styles.featuredCopy}>{event.summary}</p>
-                <p className={styles.featuredProof}>{event.proof}</p>
-                <div className={styles.featuredLinks}>
-                  <Link href={event.internalHref}>{event.internalLabel} <span aria-hidden="true">→</span></Link>
-                  <a href={event.eventbriteUrl} target="_blank" rel="noopener noreferrer">View on Eventbrite <span aria-hidden="true">↗</span></a>
+              <article className={`${styles.featuredCard} ${styles[`featuredCard_${event.accent}`]}`} key={event.title}>
+                <div className={styles.featuredMedia}>
+                  <Image
+                    className={styles.featuredImage}
+                    src={event.image}
+                    alt={event.imageAlt}
+                    width={event.imageWidth}
+                    height={event.imageHeight}
+                    sizes="(min-width: 1100px) 360px, (min-width: 720px) 45vw, 92vw"
+                  />
+                </div>
+                <div className={styles.featuredBody}>
+                  <div className={styles.featuredTopline}>{event.whenWhere}</div>
+                  <span className={styles.featuredTag}>{event.tag}</span>
+                  <h3 className={styles.featuredTitle}>{event.title}</h3>
+                  <p className={styles.featuredCopy}>{event.summary}</p>
+                  <p className={styles.featuredProof}>{event.proof}</p>
+                  <div className={styles.featuredLinks}>
+                    <Link href={event.internalHref}>{event.internalLabel} <span aria-hidden="true">→</span></Link>
+                    <a href={event.eventbriteUrl} target="_blank" rel="noopener noreferrer">View Original Event <span aria-hidden="true">↗</span></a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -282,21 +336,22 @@ export default function EventsPage() {
           <p className={styles.disclaimer}>Results vary. Consultation required.</p>
 
           <div className={styles.archiveHeader}>
-            <span className={styles.eyebrow}>Past Seminars</span>
-            <h2 className={styles.sectionTitle}>Earlier RENU events and educational evenings</h2>
-            <p className={styles.sectionLead}>Browse recent topics from Tequesta, Stuart and Jupiter. These are completed events; their Eventbrite pages remain available as an archive.</p>
+            <span className={styles.eyebrow}>Past Event List</span>
+            <h2 className={styles.sectionTitle}>Earlier RENU seminars and community events</h2>
+            <p className={styles.sectionLead}>A simple archive of completed RENU events in Tequesta, Stuart and Jupiter. The featured stories above show what our most popular event formats are like.</p>
           </div>
-          <div className={styles.pastGrid}>
-            {featuredPastEvents.map((event) => <PastEventCard event={event} key={`${event.date}-${event.title}`} />)}
+          <div className={styles.archiveYears}>
+            {Object.entries(PAST_EVENTS_BY_YEAR)
+              .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
+              .map(([year, events]) => (
+                <section className={styles.archiveYear} key={year} aria-labelledby={`events-${year}`}>
+                  <h3 id={`events-${year}`}>{year}</h3>
+                  <ul>
+                    {events.map((event) => <PastEventListItem event={event} key={`${event.date}-${event.title}`} />)}
+                  </ul>
+                </section>
+              ))}
           </div>
-          {archivedPastEvents.length > 0 && (
-            <details className={styles.archive}>
-              <summary>View {archivedPastEvents.length} more past RENU events</summary>
-              <div className={styles.pastGrid}>
-                {archivedPastEvents.map((event) => <PastEventCard event={event} key={`${event.date}-${event.title}`} />)}
-              </div>
-            </details>
-          )}
           <p className={styles.disclaimer}>Results vary. Consultation required.</p>
         </div>
       </section>
