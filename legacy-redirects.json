@@ -552,10 +552,6 @@
     "destination": "/treatments/tightening/"
   },
   {
-    "source": "/events",
-    "destination": "/"
-  },
-  {
     "source": "/eventspromoswhats-nu",
     "destination": "/"
   },

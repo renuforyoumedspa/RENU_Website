@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from '@/components/Link';
 import BookingLink from '@/components/BookingLink';
+import EventPromo from '@/components/EventPromo';
 import { REVIEWS } from '@/data/site-data';
 import { LOCATIONS, breadcrumbJsonLd, faqJsonLd, jsonLdScript, locationJsonLd } from '@/lib/seo';
 
@@ -192,6 +193,10 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
           </div>
         </div>
       </section>
+      <EventPromo
+        heading={`Free seminars near the ${location.city} clinic`}
+        copy={`See when RENU's next physician-led Sip & Talk is scheduled in ${location.city} or at our other South Florida clinic.`}
+      />
     </>
   );
 }

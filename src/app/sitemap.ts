@@ -13,6 +13,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'weekly'
   { path: '/locations/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/locations/stuart/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/locations/tequesta/', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/events/', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/gallery/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/find-my-treatment/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/financing/', priority: 0.5, changeFrequency: 'monthly' }

@@ -10,6 +10,7 @@ import { DEFAULT_VISIT_STEPS, DEFAULT_FAQS, getDefaultAccordions } from '@/data/
 import { treatmentSearchCopy, treatmentSummary } from '@/data/treatment-search-copy';
 import { EXOSOME_ADDON } from '@/data/add-ons';
 import BookingLink from '@/components/BookingLink';
+import EventPromo from '@/components/EventPromo';
 import { abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
 
 export async function generateStaticParams() {
@@ -60,6 +61,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const summary = treatmentSummary(treatment);
   const isInjectable = treatment.techs.includes('Injectable');
   const isLaserTechnicianTreatment = ['coollaser', 'tightening', 'ultherapy'].includes(treatment.slug);
+  const hasRelatedSeminars = ['coollaser', 'tightening', 'ultherapy'].includes(treatment.slug);
 
   // Structured data: the procedure itself, the breadcrumb trail, and the
   // Q&A that's visible on this page (the "What it treats" drop-downs plus
@@ -271,6 +273,13 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             </div>
           </div>
         </section>
+      )}
+
+      {hasRelatedSeminars && (
+        <EventPromo
+          heading={`Learn about ${treatment.name} at a RENU seminar`}
+          copy="See when our next physician-led Sip & Talk is scheduled in Tequesta or Stuart, and bring your questions for the RENU team."
+        />
       )}
 
       <section className="detail-faq">

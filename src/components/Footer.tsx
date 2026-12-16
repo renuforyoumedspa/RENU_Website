@@ -19,6 +19,7 @@ const FOOTER_COLS = [
       { label: 'About the Practice', href: '/about/' },
       { label: 'Locations', href: '/locations/' },
       { label: 'Gallery', href: '/gallery/' },
+      { label: 'Events', href: '/events/' },
       { label: 'Blog', href: '/blog/' },
       { label: 'Financing', href: '/financing/' },
       { label: 'Contact Us', href: '/contact/' },
