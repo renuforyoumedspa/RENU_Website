@@ -49,28 +49,39 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   if (!treatment) notFound();
 
   const visitSteps = treatment.visitSteps?.length ? treatment.visitSteps.map((s) => s.text) : DEFAULT_VISIT_STEPS.map((s) => s.text);
-  const faqs = treatment.faqs?.length ? treatment.faqs : DEFAULT_FAQS;
+  const isUltherapy = treatment.slug === 'ultherapy';
+  const baseFaqs = treatment.faqs?.length ? treatment.faqs : DEFAULT_FAQS;
+  const faqs = baseFaqs.map((faq) => isUltherapy && faq.q === 'What does it cost?'
+    ? { ...faq, a: 'Ultherapy is priced by treatment area, so we quote it at your consult. Financing is available.' }
+    : faq);
   // Before & after photos from Sanity (treatment → "Before & after photos").
   const realBeforeAfters = (treatment.beforeAfters || [])
     .map((entry) => ({ entry, resolved: resolveBeforeAfter(entry) }))
     .filter((b) => b.resolved.mode !== 'placeholder');
   const accordions = getDefaultAccordions(treatment);
-  const related = await getRelatedTreatments(treatment, 3);
+  const related = isUltherapy
+    ? (await Promise.all(['coollaser', 'necklift', 'sculptra'].map((relatedSlug) => getTreatmentBySlug(relatedSlug))))
+        .filter((candidate): candidate is NonNullable<typeof candidate> => candidate !== null)
+    : await getRelatedTreatments(treatment, 3);
   const heroImageSrc = imageSrc(treatment.image);
   const contentImageSrc = imageSrc(treatment.contentImage);
   const summary = treatmentSummary(treatment);
+  const procedureDescription = isUltherapy
+    ? 'Ultherapy® is a non-invasive ultrasound treatment that lifts and tightens skin on the brow, jawline, neck and chest. Offered at RENU in Stuart and Tequesta, FL.'
+    : summary;
   const isInjectable = treatment.techs.includes('Injectable');
   const isLaserTechnicianTreatment = ['coollaser', 'tightening', 'ultherapy'].includes(treatment.slug);
   const hasRelatedSeminars = ['coollaser', 'tightening', 'ultherapy'].includes(treatment.slug);
 
   // Structured data: the procedure itself, the breadcrumb trail, and the
-  // Q&A that's visible on this page (the "What it treats" drop-downs plus
-  // the FAQ section) — see src/lib/seo.ts.
+  // Q&A that's visible in the dedicated FAQ section. The explanatory
+  // "What it is / How it works" content is page copy, not FAQ content, so
+  // it must not be duplicated as questions in FAQPage structured data.
   const procedureJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'MedicalProcedure',
     name: treatment.name,
-    description: summary,
+    description: procedureDescription,
     url: abs(`/treatments/${treatment.slug}/`),
     image: heroImageSrc ? abs(heroImageSrc) : undefined,
     procedureType: procedureType(treatment.techs),
@@ -81,7 +92,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     { name: 'Treatments', path: '/treatments/' },
     { name: treatment.name, path: `/treatments/${treatment.slug}/` }
   ]);
-  const faqData = faqJsonLd([...accordions, ...faqs]);
+  const faqData = faqJsonLd(faqs);
 
   return (
     <>
@@ -150,18 +161,22 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
               )}
               <div className="detail-treats__info">
                 <div className="detail-treats__prose">
-                  {treatment.body ? <PortableText value={treatment.body as never} /> : <p>{summary}</p>}
+                  {treatment.body
+                    ? <PortableText value={treatment.body as never} />
+                    : !isUltherapy && <p>{summary}</p>}
                 </div>
-                {/* What it is / How it works / How it helps / Treatable areas —
-                    always shown (were click-to-open drop-downs). */}
-                <div className="detail-accordion">
-                  {accordions.map((a, i) => (
-                    <div className="detail-accordion__item" key={i}>
-                      <h3 className="detail-accordion__title">{a.q}</h3>
-                      <p>{a.a}</p>
-                    </div>
-                  ))}
-                </div>
+                {/* Botox has a complete, treatment-specific body and FAQ set,
+                    so the four template explainer sections would only repeat it. */}
+                {treatment.slug !== 'botox' && (
+                  <div className="detail-accordion">
+                    {accordions.map((a, i) => (
+                      <div className="detail-accordion__item" key={i}>
+                        <h3 className="detail-accordion__title">{a.q}</h3>
+                        <p>{a.a}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {treatment.signature?.text && (
                   <div className="detail-addon detail-addon--signature">
                     <span className="detail-addon__eyebrow">RENU signature</span>
@@ -289,7 +304,11 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             {faqs.map((f, i) => (
               <details key={i}>
                 <summary>{f.q}</summary>
-                <p>{f.a}</p>
+                <p>
+                  {isUltherapy && f.q === 'What does it cost?' ? (
+                    <>Ultherapy is priced by treatment area, so we quote it at your consult. <Link href="/financing/">Financing</Link> is available.</>
+                  ) : f.a}
+                </p>
               </details>
             ))}
           </div>

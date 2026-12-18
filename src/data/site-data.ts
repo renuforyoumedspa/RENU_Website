@@ -11,7 +11,7 @@ export const BOOKING_URL = 'https://app.decodahealth.com/renu/self-schedule';
 
 export const REVIEWS = {
   stuart: { location: "Stuart", count: 181, rating: 5.0 },
-  tequesta: { location: "Tequesta", count: 98, rating: 4.9 }
+  tequesta: { location: "Tequesta", count: 100, rating: 4.9 }
 };
 
 export function getCombinedReviews() {

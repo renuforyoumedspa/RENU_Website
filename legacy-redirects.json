@@ -717,7 +717,11 @@
   },
   {
     "source": "/jupiteresidents-wonder-botox-vs-dysport",
-    "destination": "/blog/jupiteresidents-wonder-botox-vs-dysport/"
+    "destination": "/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/"
+  },
+  {
+    "source": "/blog/jupiteresidents-wonder-botox-vs-dysport",
+    "destination": "/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/"
   },
   {
     "source": "/juvederm-jupiter",
@@ -793,7 +797,11 @@
   },
   {
     "source": "/lip-filler-how-it-creats-perfict-pout",
-    "destination": "/blog/lip-filler-how-it-creats-perfict-pout/"
+    "destination": "/treatments/lips/"
+  },
+  {
+    "source": "/blog/lip-filler-how-it-creats-perfict-pout",
+    "destination": "/treatments/lips/"
   },
   {
     "source": "/lip-fillers-before-and-after-pictures-in-jupiter-and-port-st-lucie-fl",

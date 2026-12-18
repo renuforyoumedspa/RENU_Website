@@ -144,15 +144,23 @@ export async function getQuizRecommendations(concern: string, noDowntime: boolea
 // need card fields, and bodies are the heavy part.
 const BLOG_LIST_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft }`;
 const BLOG_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft, body }`;
+const REDIRECTED_BLOG_SLUGS = new Set([
+  'jupiteresidents-wonder-botox-vs-dysport',
+  'lip-filler-how-it-creats-perfict-pout'
+]);
 
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
   if (!isSanityConfigured) {
-    return MOCK_BLOG_POSTS.filter((p) => !p.draft).sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
+    return MOCK_BLOG_POSTS
+      .filter((p) => !p.draft && !REDIRECTED_BLOG_SLUGS.has(p.slug))
+      .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
   }
-  return client.fetch(`*[_type == "blogPost" && draft != true] | order(pubDate desc) ${BLOG_LIST_PROJECTION}`);
+  const posts = await client.fetch<BlogPost[]>(`*[_type == "blogPost" && draft != true] | order(pubDate desc) ${BLOG_LIST_PROJECTION}`);
+  return posts.filter((post) => !REDIRECTED_BLOG_SLUGS.has(post.slug));
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  if (REDIRECTED_BLOG_SLUGS.has(slug)) return null;
   if (!isSanityConfigured) return MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
   return client.fetch(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug });
 }
