@@ -91,7 +91,6 @@ export function siteJsonLd() {
         slogan: 'RENU the beauty within you.',
         foundingDate: '2002',
         founder: { '@id': PHYSICIAN_ID },
-        priceRange: '$$$',
         areaServed: areaServedJsonLd(SERVICE_AREA),
         department: LOCATIONS.map((l) => ({ '@id': `${SITE_URL}/#${l.id}` })),
         sameAs: [
@@ -147,7 +146,6 @@ export function locationJsonLd(locationId: (typeof LOCATIONS)[number]['id']) {
     image: abs(location.image),
     telephone: location.phone,
     email: EMAIL,
-    priceRange: '$$$',
     hasMap: location.mapUrl,
     parentOrganization: { '@id': ORG_ID },
     address: {

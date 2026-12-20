@@ -51,16 +51,21 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const visitSteps = treatment.visitSteps?.length ? treatment.visitSteps.map((s) => s.text) : DEFAULT_VISIT_STEPS.map((s) => s.text);
   const isUltherapy = treatment.slug === 'ultherapy';
   const baseFaqs = treatment.faqs?.length ? treatment.faqs : DEFAULT_FAQS;
-  const faqs = baseFaqs.map((faq) => isUltherapy && faq.q === 'What does it cost?'
-    ? { ...faq, a: 'Ultherapy is priced by treatment area, so we quote it at your consult. Financing is available.' }
-    : faq);
+  // RENU does not publish treatment pricing or cost guidance online. Keep
+  // price questions out of both the visible FAQ and FAQPage structured data.
+  const faqs = baseFaqs.filter((faq) => !/(?:cost|price|pricing|how much)/i.test(faq.q));
   // Before & after photos from Sanity (treatment → "Before & after photos").
   const realBeforeAfters = (treatment.beforeAfters || [])
     .map((entry) => ({ entry, resolved: resolveBeforeAfter(entry) }))
     .filter((b) => b.resolved.mode !== 'placeholder');
   const accordions = getDefaultAccordions(treatment);
-  const related = isUltherapy
-    ? (await Promise.all(['coollaser', 'necklift', 'sculptra'].map((relatedSlug) => getTreatmentBySlug(relatedSlug))))
+  const relatedOverrides: Partial<Record<string, string[]>> = {
+    ultherapy: ['coollaser', 'necklift', 'sculptra'],
+    coollaser: ['microneedling', 'ultherapy', 'sculptra']
+  };
+  const relatedSlugs = relatedOverrides[treatment.slug];
+  const related = relatedSlugs
+    ? (await Promise.all(relatedSlugs.map((relatedSlug) => getTreatmentBySlug(relatedSlug))))
         .filter((candidate): candidate is NonNullable<typeof candidate> => candidate !== null)
     : await getRelatedTreatments(treatment, 3);
   const heroImageSrc = imageSrc(treatment.image);
@@ -72,6 +77,9 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const isInjectable = treatment.techs.includes('Injectable');
   const isLaserTechnicianTreatment = ['coollaser', 'tightening', 'ultherapy'].includes(treatment.slug);
   const hasRelatedSeminars = ['coollaser', 'tightening', 'ultherapy'].includes(treatment.slug);
+  const signatureTextParts = isUltherapy && treatment.signature?.text?.includes('RENU Cool Peel Laser')
+    ? treatment.signature.text.split('RENU Cool Peel Laser')
+    : null;
 
   // Structured data: the procedure itself, the breadcrumb trail, and the
   // Q&A that's visible in the dedicated FAQ section. The explanatory
@@ -181,7 +189,11 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                   <div className="detail-addon detail-addon--signature">
                     <span className="detail-addon__eyebrow">RENU signature</span>
                     {treatment.signature.title && <h3 className="detail-addon__title">{treatment.signature.title}</h3>}
-                    <p>{treatment.signature.text}</p>
+                    <p>
+                      {signatureTextParts ? (
+                        <>{signatureTextParts[0]}<Link href="/treatments/coollaser/">RENU Cool Peel Laser</Link>{signatureTextParts[1]}</>
+                      ) : treatment.signature.text}
+                    </p>
                   </div>
                 )}
                 {EXOSOME_ADDON.slugs.includes(treatment.slug) && (
@@ -304,11 +316,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             {faqs.map((f, i) => (
               <details key={i}>
                 <summary>{f.q}</summary>
-                <p>
-                  {isUltherapy && f.q === 'What does it cost?' ? (
-                    <>Ultherapy is priced by treatment area, so we quote it at your consult. <Link href="/financing/">Financing</Link> is available.</>
-                  ) : f.a}
-                </p>
+                <p>{f.a}</p>
               </details>
             ))}
           </div>

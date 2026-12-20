@@ -146,7 +146,9 @@ const BLOG_LIST_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, de
 const BLOG_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft, body }`;
 const REDIRECTED_BLOG_SLUGS = new Set([
   'jupiteresidents-wonder-botox-vs-dysport',
-  'lip-filler-how-it-creats-perfict-pout'
+  'lip-filler-how-it-creats-perfict-pout',
+  'choosing-an-aesthetic-practitioner-key-considerations',
+  'cool-peel-laser-slow-down-aging'
 ]);
 
 export async function getAllBlogPosts(): Promise<BlogPost[]> {

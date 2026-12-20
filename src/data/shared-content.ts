@@ -16,8 +16,7 @@ export const DEFAULT_VISIT_STEPS = [
 export const DEFAULT_FAQS = [
   { q: "Will my results look natural?", a: "RENU plans treatments around your anatomy, goals and comfort level. The aim is a balanced, natural-looking change, although individual results vary." },
   { q: "Does treatment hurt?", a: "Comfort varies by treatment and by patient. Your provider will explain what the treatment typically feels like and which comfort measures may be appropriate." },
-  { q: "How soon can I go back to work?", a: "Downtime depends on the treatment and your individual response. Review the downtime estimate above and discuss your schedule during the consultation." },
-  { q: "What does it cost?", a: "Pricing depends on units, syringes or sessions, so it's quoted at consultation. Financing is available." }
+  { q: "How soon can I go back to work?", a: "Downtime depends on the treatment and your individual response. Review the downtime estimate above and discuss your schedule during the consultation." }
 ];
 
 export const DEFAULT_BEFORE_AFTERS = [

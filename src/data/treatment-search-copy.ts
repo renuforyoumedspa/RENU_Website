@@ -7,7 +7,7 @@ type TreatmentInfo = Pick<Treatment, 'slug' | 'name' | 'blurb'>;
 const COPY: Partial<Record<string, { searchName: string; summary: string; technician?: true }>> = {
   botox: {
     searchName: 'Botox® for Facial Lines',
-    summary: 'Explore Botox® for forehead lines, frown lines and crow’s feet.'
+    summary: 'Botox® is a prescription injectable that softens forehead lines, frown lines and crow’s feet. Offered by Dr. Valerie Barrett, MD at RENU in Stuart and Tequesta, FL.'
   },
   browlift: {
     searchName: 'Nonsurgical Brow Lift',
@@ -19,7 +19,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; techni
   },
   coollaser: {
     searchName: 'Cool Laser Skin Resurfacing',
-    summary: 'Explore RENU Cool Laser resurfacing for uneven skin texture and tone.',
+    summary: 'RENU Cool Laser is a laser resurfacing treatment for uneven texture and tone, fine lines and sun damage, with about 3–5 days of downtime. Offered in Stuart and Tequesta, FL.',
     technician: true
   },
   dysport: {
