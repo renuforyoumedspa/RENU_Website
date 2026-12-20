@@ -116,15 +116,6 @@ function eventJsonLd(event: UpcomingEvent) {
     image: [abs(event.image)],
     url: abs('/events/'),
     location: places.length === 1 ? places[0] : places,
-    offers: {
-      '@type': 'Offer',
-      name: 'Free RSVP',
-      url: event.eventbriteUrl,
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      validFrom: event.publishedDate
-    },
     organizer: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     performer: { '@type': 'Person', name: 'Dr. Valerie Barrett, MD', jobTitle: 'Physician' },
     isAccessibleForFree: true

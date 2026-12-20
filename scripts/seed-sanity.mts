@@ -102,7 +102,6 @@ async function buildDocs() {
       slug: p.slug ? slug(p.slug) : undefined,
       // mock-data has one HTML entity left over from JSX; plain text here.
       note: p.note?.replace(/&apos;/g, "'"),
-      price: p.price,
       buyUrl: p.buyUrl
     });
   }

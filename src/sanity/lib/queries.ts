@@ -88,7 +88,6 @@ export interface Product {
   name: string;
   slug?: string;
   note?: string;
-  price?: string;
   image?: unknown;
   buyUrl?: string;
 }
@@ -167,7 +166,7 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> 
   return client.fetch(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug });
 }
 
-const PRODUCT_PROJECTION = `{ _id, brand, name, "slug": slug.current, note, price, image, buyUrl }`;
+const PRODUCT_PROJECTION = `{ _id, brand, name, "slug": slug.current, note, image, buyUrl }`;
 
 export async function getAllProducts(): Promise<Product[]> {
   if (!isSanityConfigured) {

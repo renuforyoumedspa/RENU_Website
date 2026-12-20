@@ -70,12 +70,12 @@ export const MOCK_BLOG_POSTS: BlogPost[] = [
 ];
 
 export const MOCK_PRODUCTS: Product[] = [
-  { _id: 'zo-daily-power-defense', slug: 'zo-daily-power-defense', brand: 'ZO Skin Health', name: 'Daily Power Defense', note: "A lightweight daily antioxidant serum that strengthens skin's barrier and softens the look of fine lines over time.", price: '$165' },
-  { _id: 'neocutis-bio-serum', slug: 'neocutis-bio-serum', brand: 'Neocutis', name: 'Bio-Serum', note: 'Growth-factor serum popular as a post-injectable and post-laser recovery step — calming, hydrating, fragrance-free.', price: '$150' },
-  { _id: 'alastin-restorative-skin-complex', slug: 'alastin-restorative-skin-complex', brand: 'Alastin', name: 'Restorative Skin Complex', note: 'Supports skin&apos;s natural renewal process — a common pairing with microneedling and laser resurfacing plans.', price: '$185' },
-  { _id: 'eltamd-uv-clear-spf46', slug: 'eltamd-uv-clear-spf46', brand: 'EltaMD', name: 'UV Clear Broad-Spectrum SPF 46', note: 'The daily sunscreen Dr. Barrett recommends for every patient, every day.', price: '$43' },
-  { _id: 'renu-post-care-balm', slug: 'renu-post-care-balm', brand: 'RENU Post-Care', name: 'Post-Treatment Recovery Balm', note: "RENU's own after-care balm, sent home with every laser, microneedling and thread-lift patient.", price: '$38' },
-  { _id: 'zo-exfoliating-polish', slug: 'zo-exfoliating-polish', brand: 'ZO Skin Health', name: 'Exfoliating Polish', note: 'A gentle at-home resurfacing scrub that keeps results from in-office treatments going between visits.', price: '$72' }
+  { _id: 'zo-daily-power-defense', slug: 'zo-daily-power-defense', brand: 'ZO Skin Health', name: 'Daily Power Defense', note: "A lightweight daily antioxidant serum that strengthens skin's barrier and softens the look of fine lines over time." },
+  { _id: 'neocutis-bio-serum', slug: 'neocutis-bio-serum', brand: 'Neocutis', name: 'Bio-Serum', note: 'Growth-factor serum popular as a post-injectable and post-laser recovery step — calming, hydrating, fragrance-free.' },
+  { _id: 'alastin-restorative-skin-complex', slug: 'alastin-restorative-skin-complex', brand: 'Alastin', name: 'Restorative Skin Complex', note: 'Supports skin&apos;s natural renewal process — a common pairing with microneedling and laser resurfacing plans.' },
+  { _id: 'eltamd-uv-clear-spf46', slug: 'eltamd-uv-clear-spf46', brand: 'EltaMD', name: 'UV Clear Broad-Spectrum SPF 46', note: 'The daily sunscreen Dr. Barrett recommends for every patient, every day.' },
+  { _id: 'renu-post-care-balm', slug: 'renu-post-care-balm', brand: 'RENU Post-Care', name: 'Post-Treatment Recovery Balm', note: "RENU's own after-care balm, sent home with every laser, microneedling and thread-lift patient." },
+  { _id: 'zo-exfoliating-polish', slug: 'zo-exfoliating-polish', brand: 'ZO Skin Health', name: 'Exfoliating Polish', note: 'A gentle at-home resurfacing scrub that keeps results from in-office treatments going between visits.' }
 ];
 
 // Same 3-placeholder set the About page rendered inline before team
