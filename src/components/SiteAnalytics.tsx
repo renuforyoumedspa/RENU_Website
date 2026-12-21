@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from '@/components/Link';
 import { BOOKING_URL } from '@/data/site-data';
 import {
@@ -28,7 +28,7 @@ export default function SiteAnalytics() {
   const pathname = usePathname();
   const pageGroup = useMemo(() => getRenuPageGroup(pathname), [pathname]);
   const [consent, setConsent] = useState<Consent>('unknown');
-  const [analyticsReady, setAnalyticsReady] = useState(false);
+  const analyticsReady = useRef(false);
 
   useEffect(() => {
     if (!measurementId) return;
@@ -46,9 +46,38 @@ export default function SiteAnalytics() {
   }, []);
 
   useEffect(() => {
-    if (!measurementId || consent !== 'granted' || !analyticsReady || isSensitiveAftercarePath(pathname)) return;
+    if (!measurementId || consent !== 'granted' || !analyticsReady.current || isSensitiveAftercarePath(pathname)) return;
     trackRenuPageView(pageGroup);
-  }, [analyticsReady, consent, pageGroup, pathname]);
+  }, [consent, pageGroup, pathname]);
+
+  useEffect(() => {
+    if (!measurementId || consent !== 'granted') {
+      analyticsReady.current = false;
+      return;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag(...args: Parameters<NonNullable<Window['gtag']>>) {
+      window.dataLayer?.push(args);
+    };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      anonymize_ip: true
+    });
+    analyticsReady.current = true;
+    if (!isSensitiveAftercarePath(window.location.pathname)) {
+      trackRenuPageView(getRenuPageGroup(window.location.pathname));
+    }
+  }, [consent]);
 
   useEffect(() => {
     if (!measurementId || consent !== 'granted' || isSensitiveAftercarePath(pathname)) return;
@@ -89,19 +118,10 @@ export default function SiteAnalytics() {
   return (
     <>
       {consent === 'granted' && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`}
-            strategy="afterInteractive"
-          />
-          <Script
-            id="renu-google-analytics"
-            strategy="afterInteractive"
-            onReady={() => setAnalyticsReady(true)}
-          >
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${measurementId}',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,anonymize_ip:true});`}
-          </Script>
-        </>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`}
+          strategy="afterInteractive"
+        />
       )}
 
       {consent === 'unknown' && (
