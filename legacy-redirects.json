@@ -45,7 +45,7 @@
   },
   {
     "source": "/5-surprising-long-term-effects-of-botox-jupiter-and-stuart-need-to-know",
-    "destination": "/blog/5-surprising-long-term-effects-of-botox-jupiter-and-stuart-need-to-know/"
+    "destination": "/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/"
   },
   {
     "source": "/50-years-old-8-point-face-lift-cost",
@@ -53,7 +53,7 @@
   },
   {
     "source": "/6-surprising-facts-about-botox-in-jupiter-and-stuart",
-    "destination": "/blog/6-surprising-facts-about-botox-in-jupiter-and-stuart/"
+    "destination": "/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/"
   },
   {
     "source": "/about-us",
@@ -189,7 +189,7 @@
   },
   {
     "source": "/best-botox",
-    "destination": "/blog/best-botox/"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/best-butt-lift-with-no-down-time",
@@ -517,7 +517,7 @@
   },
   {
     "source": "/discover-botox-in-stuart",
-    "destination": "/blog/discover-botox-in-stuart/"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/dot-fractional-co2-laser",
@@ -685,11 +685,11 @@
   },
   {
     "source": "/jupiter-millennials-over-doing-it-botox",
-    "destination": "/blog/jupiter-millennials-over-doing-it-botox/"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/jupiter-millennials-using-botox-for-anti-aging",
-    "destination": "/blog/jupiter-millennials-using-botox-for-anti-aging/"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/jupiter-residents-ask-are-prp-injections-painful",
@@ -1377,7 +1377,7 @@
   },
   {
     "source": "/why-should-i-get-botox",
-    "destination": "/blog/why-should-i-get-botox/"
+    "destination": "/treatments/botox/"
   },
   {
     "source": "/wrinkle-treatment-palm-beach",
@@ -1466,5 +1466,33 @@
   {
     "source": "/blog/tequesta-residents-ask-what-does-juvederm-cost-and-how-long-does-it-last",
     "destination": "/treatments/restylane/"
+  },
+  {
+    "source": "/blog/best-botox",
+    "destination": "/treatments/botox/"
+  },
+  {
+    "source": "/blog/why-should-i-get-botox",
+    "destination": "/treatments/botox/"
+  },
+  {
+    "source": "/blog/discover-botox-in-stuart",
+    "destination": "/treatments/botox/"
+  },
+  {
+    "source": "/blog/jupiter-millennials-over-doing-it-botox",
+    "destination": "/treatments/botox/"
+  },
+  {
+    "source": "/blog/jupiter-millennials-using-botox-for-anti-aging",
+    "destination": "/treatments/botox/"
+  },
+  {
+    "source": "/blog/6-surprising-facts-about-botox-in-jupiter-and-stuart",
+    "destination": "/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/"
+  },
+  {
+    "source": "/blog/5-surprising-long-term-effects-of-botox-jupiter-and-stuart-need-to-know",
+    "destination": "/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/"
   }
 ]
