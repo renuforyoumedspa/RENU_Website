@@ -59,7 +59,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   necklift: {
     searchName: 'Non-Surgical Neck Lift',
     summary: 'A combined protocol for banding, laxity and the beginnings of a jowl.',
-    metaDescription: 'RENU’s non-surgical neck lift combines treatments for loose skin, neck bands and early jowls. Planned by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
+    metaDescription: 'RENU’s non-surgical neck lift consultation addresses loose skin, neck bands and early jowls in Stuart and Tequesta, FL.'
   },
   plasmapen: {
     searchName: 'Plasma Pen',
@@ -68,7 +68,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   radiesse: {
     searchName: 'Radiesse® for Jawline, Lower Face & Hands',
-    summary: 'Learn about Radiesse®, a calcium-based filler used for facial contouring.',
+    summary: 'Calcium-based biostimulator that tightens as it fills — jawline and lower face.',
     metaDescription: 'Radiesse® is a calcium-based biostimulating filler for jawline, lower-face contour and hand rejuvenation, performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   renulift: {
