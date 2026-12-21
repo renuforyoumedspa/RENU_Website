@@ -8,6 +8,7 @@ import { imageSrc } from '@/sanity/lib/image';
 import { resolveBeforeAfter } from '@/lib/before-after';
 import { DEFAULT_VISIT_STEPS, getDefaultAccordions, getDefaultFaqs } from '@/data/shared-content';
 import { treatmentSearchCopy, treatmentSummary } from '@/data/treatment-search-copy';
+import { TREATMENT_PAGE_OVERRIDES } from '@/data/treatment-page-overrides';
 import { EXOSOME_ADDON } from '@/data/add-ons';
 import BookingLink from '@/components/BookingLink';
 import EventPromo from '@/components/EventPromo';
@@ -70,9 +71,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const treatment = await getTreatmentBySlug(slug);
   if (!treatment) notFound();
 
+  const pageOverride = TREATMENT_PAGE_OVERRIDES[treatment.slug];
   const visitSteps = treatment.visitSteps?.length ? treatment.visitSteps.map((s) => s.text) : DEFAULT_VISIT_STEPS.map((s) => s.text);
   const isUltherapy = treatment.slug === 'ultherapy';
-  const authoredFaqs = treatment.faqs || [];
+  const authoredFaqs = pageOverride?.faqs || treatment.faqs || [];
   const baseFaqs = authoredFaqs.length >= 4
     ? authoredFaqs
     : [...authoredFaqs, ...getDefaultFaqs(treatment).slice(0, 5 - authoredFaqs.length)];
@@ -86,23 +88,23 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const accordions = getDefaultAccordions(treatment);
   const relatedOverrides: Partial<Record<string, string[]>> = {
     botox: ['xeomin', 'dysport', 'lips'],
-    browlift: ['renulift', 'botox', 'ultherapy'],
+    browlift: ['botox', 'ultherapy', 'dysport'],
     buttlift: ['sculptra', 'radiesse', 'tightening'],
     ultherapy: ['coollaser', 'necklift', 'sculptra'],
     coollaser: ['microneedling', 'ultherapy', 'sculptra'],
-    dysport: ['botox', 'xeomin', 'lips'],
+    dysport: ['botox', 'xeomin'],
     kybella: ['necklift', 'ultherapy', 'radiesse'],
     lips: ['restylane', 'lyft', 'botox'],
     lyft: ['restylane', 'lips', 'sculptra'],
     microneedling: ['coollaser', 'plasmapen', 'ultherapy'],
-    necklift: ['ultherapy', 'renulift', 'radiesse'],
+    necklift: ['ultherapy', 'kybella', 'radiesse'],
     plasmapen: ['coollaser', 'ultherapy', 'microneedling'],
     radiesse: ['sculptra', 'necklift', 'kybella'],
     renulift: ['browlift', 'necklift', 'ultherapy'],
     restylane: ['lyft', 'lips', 'radiesse'],
     sculptra: ['radiesse', 'ultherapy', 'coollaser'],
     tightening: ['ultherapy', 'coollaser', 'sculptra'],
-    xeomin: ['botox', 'dysport', 'lips']
+    xeomin: ['botox', 'dysport']
   };
   const relatedSlugs = relatedOverrides[treatment.slug];
   const related = relatedSlugs
@@ -112,6 +114,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const heroImageSrc = imageSrc(treatment.image);
   const contentImageSrc = imageSrc(treatment.contentImage);
   const summary = treatmentSummary(treatment);
+  const facts = { ...treatment.facts, ...pageOverride?.facts };
   const procedureDescription = isUltherapy
     ? 'Ultherapy® is a non-invasive ultrasound treatment that lifts and tightens skin on the brow, jawline, neck and chest. Offered at RENU in Stuart and Tequesta, FL.'
     : summary;
@@ -211,10 +214,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       </section>
 
       <section className="detail-facts">
-        <div className="detail-facts__cell"><div className="detail-facts__key">Visit length</div><div className="detail-facts__value">{treatment.facts?.visitLength}</div></div>
-        <div className="detail-facts__cell"><div className="detail-facts__key">Downtime</div><div className="detail-facts__value">{treatment.facts?.downtime}</div></div>
-        <div className="detail-facts__cell"><div className="detail-facts__key">Results show</div><div className="detail-facts__value">{treatment.facts?.resultsShow}</div></div>
-        <div className="detail-facts__cell"><div className="detail-facts__key">Lasts</div><div className="detail-facts__value">{treatment.facts?.lasts}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Visit length</div><div className="detail-facts__value">{facts?.visitLength}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Downtime</div><div className="detail-facts__value">{facts?.downtime}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Results show</div><div className="detail-facts__value">{facts?.resultsShow}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Lasts</div><div className="detail-facts__value">{facts?.lasts}</div></div>
       </section>
 
       <section className="detail-body">
@@ -246,14 +249,25 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
               )}
               <div className="detail-treats__info">
                 <div className="detail-treats__prose">
-                  {treatment.body
+                  {pageOverride?.body ? pageOverride.body.map((section) => (
+                    <section key={section.heading}>
+                      <h3>{section.heading}</h3>
+                      {section.paragraphs.map((paragraph, paragraphIndex) => (
+                        <p key={`${section.heading}-${paragraphIndex}`}>
+                          {paragraph.map((part, partIndex) => part.href
+                            ? <Link href={part.href} key={`${part.text}-${partIndex}`}>{part.text}</Link>
+                            : <span key={`${part.text}-${partIndex}`}>{part.text}</span>)}
+                        </p>
+                      ))}
+                    </section>
+                  )) : treatment.body
                     ? <PortableText value={treatment.body as never} />
                     : !isUltherapy && <p>{summary}</p>}
                 </div>
                 {/* A complete treatment-specific body replaces the four short
                     template explainers so patients do not have to read the same
                     information twice. */}
-                {!treatment.body && (
+                {!pageOverride?.body && !treatment.body && (
                   <div className="detail-accordion">
                     {accordions.map((a, i) => (
                       <div className="detail-accordion__item" key={i}>
@@ -279,6 +293,15 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                     <span className="detail-addon__eyebrow">Optional add-on</span>
                     <h3 className="detail-addon__title">{EXOSOME_ADDON.title}</h3>
                     <p>{EXOSOME_ADDON.text}</p>
+                  </div>
+                )}
+                {['dysport', 'xeomin'].includes(treatment.slug) && (
+                  <div className="detail-addon">
+                    <span className="detail-addon__eyebrow">Compare your options</span>
+                    <h3 className="detail-addon__title">Botox, Dysport or Xeomin?</h3>
+                    <p>
+                      Read RENU’s <Link href="/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/">wrinkle-relaxer comparison</Link>, then use your consultation with Dr. Barrett to choose the option that fits your assessment and goals.
+                    </p>
                   </div>
                 )}
               </div>

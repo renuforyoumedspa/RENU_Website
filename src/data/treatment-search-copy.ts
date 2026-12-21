@@ -11,9 +11,9 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
     metaDescription: 'Botox® for forehead lines, frown lines and crow’s feet, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
   },
   browlift: {
-    searchName: 'Nonsurgical Brow Lift',
-    summary: 'Learn about RENU’s thread-based brow lift and what to ask during a consultation.',
-    metaDescription: 'Explore a thread-based brow lift at RENU in Stuart and Tequesta, FL, with a personalized consultation for brow position and facial balance.'
+    searchName: 'Non-Surgical Thread Brow Lift',
+    summary: 'A few millimetres of brow lift changes how awake your whole face reads.',
+    metaDescription: 'A thread-based, non-surgical brow lift at RENU to lift a heavy or low brow for a more rested look. Stuart and Tequesta, FL.'
   },
   buttlift: {
     searchName: 'Nonsurgical Butt Lift',
@@ -28,8 +28,8 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   dysport: {
     searchName: 'Dysport® Injections',
-    summary: 'Explore Dysport® for expression lines and see what to expect at a RENU visit.',
-    metaDescription: 'Dysport® for glabellar frown lines, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
+    summary: 'Dysport® is a prescription injectable for frown lines between the brows. Offered by Dr. Valerie Barrett, MD at RENU in Stuart and Tequesta, FL.',
+    metaDescription: 'Dysport® for frown lines between the brows, personally performed by Dr. Valerie Barrett at RENU in Stuart and Tequesta, FL.'
   },
   hair: {
     searchName: 'Hair Restoration',
@@ -57,9 +57,9 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
     metaDescription: 'Microneedling at RENU to improve the appearance of acne scars, enlarged pores and uneven texture, with optional exosomes. Stuart and Tequesta, FL.'
   },
   necklift: {
-    searchName: 'Nonsurgical Neck Lift',
-    summary: 'Learn about RENU’s nonsurgical options for neck banding and loose skin.',
-    metaDescription: 'Explore nonsurgical neck lift options for banding, laxity and early jowls at RENU in Stuart and Tequesta, FL.'
+    searchName: 'Non-Surgical Neck Lift',
+    summary: 'A combined protocol for banding, laxity and the beginnings of a jowl.',
+    metaDescription: 'RENU’s non-surgical neck lift combines treatments for loose skin, neck bands and early jowls. Planned by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
   },
   plasmapen: {
     searchName: 'Plasma Pen',
@@ -100,8 +100,8 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   xeomin: {
     searchName: 'Xeomin® for Facial Lines',
-    summary: 'Learn about Xeomin®, an injectable treatment for upper facial lines.',
-    metaDescription: 'Xeomin® for upper facial lines, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
+    summary: 'Xeomin® is a prescription injectable for frown lines, forehead lines and crow’s feet. Offered by Dr. Valerie Barrett, MD at RENU in Stuart and Tequesta, FL.',
+    metaDescription: 'Xeomin® for frown lines, forehead lines and crow’s feet, personally performed by Dr. Valerie Barrett at RENU in Stuart and Tequesta, FL.'
   }
 };
 

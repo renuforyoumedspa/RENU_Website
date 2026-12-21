@@ -5,6 +5,7 @@
 // Order matters: rules naming a specific treatment come before the broad
 // concern rules, so a post about e.g. microneedling leads with microneedling.
 const RULES: [RegExp, string[]][] = [
+  [/benefits-of-a-non-surgical-facelift-in-stuart-fl/, ['browlift', 'renulift', 'ultherapy']],
   [/kybella/, ['kybella']],
   [/microneedling/, ['microneedling']],
   [/ultherapy/, ['ultherapy']],
