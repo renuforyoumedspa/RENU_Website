@@ -31,6 +31,35 @@ const COOL_LASER_GUIDES = [
   }
 ] as const;
 
+const CONSERVATIVE_FACT_OVERRIDES: Partial<Record<string, { resultsShow: string; lasts: string }>> = {
+  renulift: { resultsShow: 'Discussed at consult', lasts: 'Varies by patient' },
+  tightening: { resultsShow: 'Discussed at consult', lasts: 'Varies by patient' }
+};
+
+const RENU_LIFT_FAQS = [
+  {
+    q: 'What is a thread lift?',
+    a: 'A thread lift uses threads placed beneath the skin to create physical lift and support without incisions. A consultation determines whether this approach fits your anatomy and goals.'
+  },
+  {
+    q: 'What concerns does RENUlift address?',
+    a: 'RENUlift is listed at RENU for sagging skin, jowls and midface concerns. Your consultation determines whether it is appropriate for the areas you want to address.'
+  },
+  {
+    q: 'Is RENUlift the same as a surgical facelift?',
+    a: 'No. RENUlift is a non-surgical thread lift and does not replace a surgical facelift. Your consultation helps determine which type of evaluation fits your concerns.'
+  },
+  {
+    q: 'Where can I book a thread lift consultation?',
+    a: 'RENU offers consultations at its Stuart and Tequesta, Florida locations.'
+  }
+] as const;
+
+const FILLER_OPTIONS_FAQ = {
+  q: 'How do RENU’s filler options differ?',
+  a: 'Different fillers are selected for different areas and goals. RENU’s current treatment information describes a flexible option for facial volume and folds and a firmer option used higher on the cheekbone for projection. Dr. Barrett confirms the appropriate product and placement after an individualized facial assessment.'
+};
+
 export async function generateStaticParams() {
   const treatments = await getAllTreatments();
   return treatments.map((t) => ({ slug: t.slug }));
@@ -72,7 +101,12 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
 
   const visitSteps = treatment.visitSteps?.length ? treatment.visitSteps.map((s) => s.text) : DEFAULT_VISIT_STEPS.map((s) => s.text);
   const isUltherapy = treatment.slug === 'ultherapy';
-  const authoredFaqs = treatment.faqs || [];
+  const sourceFaqs = treatment.faqs || [];
+  const authoredFaqs = treatment.slug === 'renulift'
+    ? [...RENU_LIFT_FAQS]
+    : treatment.slug === 'restylane'
+      ? [...sourceFaqs.filter((faq) => !/^What concerns can Restylane/i.test(faq.q)), FILLER_OPTIONS_FAQ]
+      : sourceFaqs;
   const baseFaqs = authoredFaqs.length >= 4
     ? authoredFaqs
     : [...authoredFaqs, ...getDefaultFaqs(treatment).slice(0, 5 - authoredFaqs.length)];
@@ -112,6 +146,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const heroImageSrc = imageSrc(treatment.image);
   const contentImageSrc = imageSrc(treatment.contentImage);
   const summary = treatmentSummary(treatment);
+  const facts = { ...treatment.facts, ...CONSERVATIVE_FACT_OVERRIDES[treatment.slug] };
   const procedureDescription = isUltherapy
     ? 'Ultherapy® is a non-invasive ultrasound treatment that lifts and tightens skin on the brow, jawline, neck and chest. Offered at RENU in Stuart and Tequesta, FL.'
     : summary;
@@ -211,10 +246,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       </section>
 
       <section className="detail-facts">
-        <div className="detail-facts__cell"><div className="detail-facts__key">Visit length</div><div className="detail-facts__value">{treatment.facts?.visitLength}</div></div>
-        <div className="detail-facts__cell"><div className="detail-facts__key">Downtime</div><div className="detail-facts__value">{treatment.facts?.downtime}</div></div>
-        <div className="detail-facts__cell"><div className="detail-facts__key">Results show</div><div className="detail-facts__value">{treatment.facts?.resultsShow}</div></div>
-        <div className="detail-facts__cell"><div className="detail-facts__key">Lasts</div><div className="detail-facts__value">{treatment.facts?.lasts}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Visit length</div><div className="detail-facts__value">{facts?.visitLength}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Downtime</div><div className="detail-facts__value">{facts?.downtime}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Results show</div><div className="detail-facts__value">{facts?.resultsShow}</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Lasts</div><div className="detail-facts__value">{facts?.lasts}</div></div>
       </section>
 
       <section className="detail-body">
@@ -246,14 +281,41 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
               )}
               <div className="detail-treats__info">
                 <div className="detail-treats__prose">
-                  {treatment.body
+                  {treatment.slug === 'renulift' ? (
+                    <>
+                      <section>
+                        <h3>What a thread lift is</h3>
+                        <p>A thread lift places threads beneath the skin to create physical lift and support without incisions. The plan is individualized during consultation rather than based on a standard placement pattern.</p>
+                      </section>
+                      <section>
+                        <h3>What RENUlift addresses</h3>
+                        <p>RENUlift is intended for sagging skin, jowls and midface concerns. Your anatomy, goals and treatment history are reviewed before any recommendation is made.</p>
+                      </section>
+                      <section>
+                        <h3>Thread lift or surgery?</h3>
+                        <p>A non-surgical thread lift is not the same as a surgical facelift. If your concerns fall outside what a thread lift can reasonably address, the appropriate next step may be an evaluation with a qualified surgeon.</p>
+                      </section>
+                      <section>
+                        <h3>Plan a consultation</h3>
+                        <p>RENU offers thread lift consultations at its <Link href="/locations/stuart/">Stuart</Link> and <Link href="/locations/tequesta/">Tequesta</Link> locations. The consultation confirms the appropriate plan before any treatment decision.</p>
+                      </section>
+                    </>
+                  ) : treatment.body
                     ? <PortableText value={treatment.body as never} />
                     : !isUltherapy && <p>{summary}</p>}
+                  {treatment.slug === 'restylane' && (
+                    <section>
+                      <h3>Fillers for the jawline and jowls</h3>
+                      <p>
+                        RENU uses different fillers for different areas and goals. Review the <Link href="/treatments/radiesse/">jawline and lower-face option</Link> and the <Link href="/treatments/lyft/">firmer cheek-volume option</Link>, then let Dr. Barrett confirm the appropriate product and placement after your facial assessment.
+                      </p>
+                    </section>
+                  )}
                 </div>
                 {/* A complete treatment-specific body replaces the four short
                     template explainers so patients do not have to read the same
                     information twice. */}
-                {!treatment.body && (
+                {treatment.slug !== 'renulift' && !treatment.body && (
                   <div className="detail-accordion">
                     {accordions.map((a, i) => (
                       <div className="detail-accordion__item" key={i}>

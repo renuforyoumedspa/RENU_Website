@@ -2,6 +2,7 @@ import { client } from './client';
 import type { Area, Tech } from '@/data/taxonomy';
 import { isSanityConfigured } from '../env';
 import { MOCK_TREATMENTS, MOCK_BLOG_POSTS, MOCK_PRODUCTS, MOCK_TEAM_MEMBERS, MOCK_GALLERY_TILES, MOCK_HOMEPAGE_FEATURED_BEFORE_AFTERS } from './mock-data';
+import { STATIC_BLOG_POSTS } from '@/data/static-blog-posts';
 
 // Shared by treatment.beforeAfters and the homepage's featured picks — see
 // beforeAfterEntry.ts in renu-studio for why `layout` exists: some of
@@ -165,31 +166,42 @@ export function blogPostPath(slug: string): string {
 }
 
 const REDIRECTED_BLOG_SLUGS = new Set([
-  'jupiteresidents-wonder-botox-vs-dysport',
-  'lip-filler-how-it-creats-perfict-pout',
-  'choosing-an-aesthetic-practitioner-key-considerations',
-  'cool-peel-laser-slow-down-aging',
   'best-botox',
   'why-should-i-get-botox',
   'discover-botox-in-stuart',
   'jupiter-millennials-over-doing-it-botox',
   'jupiter-millennials-using-botox-for-anti-aging',
   '6-surprising-facts-about-botox-in-jupiter-and-stuart',
-  '5-surprising-long-term-effects-of-botox-jupiter-and-stuart-need-to-know'
+  '5-surprising-long-term-effects-of-botox-jupiter-and-stuart-need-to-know',
+  'jupiteresidents-wonder-botox-vs-dysport',
+  'lip-filler-how-it-creats-perfict-pout',
+  'choosing-an-aesthetic-practitioner-key-considerations',
+  'cool-peel-laser-slow-down-aging'
 ]);
+
+const STATIC_BLOG_POST_BY_SLUG = new Map(STATIC_BLOG_POSTS.map((post) => [post.slug, post]));
+
+function withStaticBlogPosts(posts: BlogPost[]): BlogPost[] {
+  return [
+    ...STATIC_BLOG_POSTS,
+    ...posts.filter((post) => !STATIC_BLOG_POST_BY_SLUG.has(post.slug))
+  ].sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
+}
 
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
   if (!isSanityConfigured) {
-    return MOCK_BLOG_POSTS
+    return withStaticBlogPosts(MOCK_BLOG_POSTS
       .filter((p) => !p.draft && !REDIRECTED_BLOG_SLUGS.has(p.slug))
-      .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
+    );
   }
   const posts = await client.fetch<BlogPost[]>(`*[_type == "blogPost" && draft != true] | order(pubDate desc) ${BLOG_LIST_PROJECTION}`);
-  return posts.filter((post) => !REDIRECTED_BLOG_SLUGS.has(post.slug));
+  return withStaticBlogPosts(posts.filter((post) => !REDIRECTED_BLOG_SLUGS.has(post.slug)));
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   if (REDIRECTED_BLOG_SLUGS.has(slug) || isRootBlogSlug(slug)) return null;
+  const staticPost = STATIC_BLOG_POST_BY_SLUG.get(slug);
+  if (staticPost) return staticPost;
   if (!isSanityConfigured) return MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
   return client.fetch(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug });
 }

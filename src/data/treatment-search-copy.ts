@@ -72,9 +72,9 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
     metaDescription: 'Radiesse® is a calcium-based biostimulating filler for jawline, lower-face contour and hand rejuvenation, performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   renulift: {
-    searchName: 'RENUlift™ Nonsurgical Lift',
-    summary: 'Explore RENU’s signature nonsurgical lift for midface concerns.',
-    metaDescription: 'Explore RENUlift™, RENU’s signature thread-based nonsurgical lift, with personalized consultations in Stuart and Tequesta, FL.'
+    searchName: 'RENUlift™ Thread Lift',
+    summary: 'A non-surgical thread lift that repositions the midface and jawline, with no incisions.',
+    metaDescription: 'RENUlift™ is RENU’s non-surgical thread lift for sagging skin and jowls, with no incisions. Consultations in Stuart and Tequesta, FL.'
   },
   restylane: {
     searchName: 'Restylane® Dermal Fillers',
