@@ -3,6 +3,7 @@ import type { Area, Tech } from '@/data/taxonomy';
 import { isSanityConfigured } from '../env';
 import { MOCK_TREATMENTS, MOCK_BLOG_POSTS, MOCK_PRODUCTS, MOCK_TEAM_MEMBERS, MOCK_GALLERY_TILES, MOCK_HOMEPAGE_FEATURED_BEFORE_AFTERS } from './mock-data';
 import { STATIC_BLOG_POSTS } from '@/data/static-blog-posts';
+import type { MedicalReviewRecord } from '@/lib/medical-review';
 
 // Shared by treatment.beforeAfters and the homepage's featured picks — see
 // beforeAfterEntry.ts in renu-studio for why `layout` exists: some of
@@ -46,6 +47,7 @@ export interface Treatment {
   visitSteps?: { text: string }[];
   faqs?: { q: string; a: string }[];
   body?: unknown;
+  medicalReview?: MedicalReviewRecord;
 }
 
 export interface TeamMember {
@@ -81,6 +83,7 @@ export interface BlogPost {
   _updatedAt?: string;
   draft: boolean;
   body?: unknown;
+  medicalReview?: MedicalReviewRecord;
 }
 
 export interface Product {
@@ -100,7 +103,7 @@ const TREATMENT_PROJECTION = `{
   _id, _updatedAt, name, "slug": slug.current, legacyUrls, areas, concerns, techs, cta, blurb, image, contentImage,
   "contentImageDims": contentImage.asset->metadata.dimensions{ width, height }, "contentImageAlt": contentImage.alt,
   whatItIs, howItWorks, howItHelps, treatableAreas, signature,
-  facts, beforeAfters, visitSteps, faqs, body
+  facts, beforeAfters, visitSteps, faqs, body, medicalReview
 }`;
 
 // Every function below checks isSanityConfigured first and serves
@@ -142,8 +145,8 @@ export async function getQuizRecommendations(concern: string, noDowntime: boolea
 
 // List view skips `body` — the blog index, sitemap and static params only
 // need card fields, and bodies are the heavy part.
-const BLOG_LIST_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft }`;
-const BLOG_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft, body }`;
+const BLOG_LIST_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft, medicalReview }`;
+const BLOG_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft, body, medicalReview }`;
 export const ROOT_BLOG_SLUGS = [
   'ultherapy-ruined-my-face',
   'microneedling-ruined-my-skin',

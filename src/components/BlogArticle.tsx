@@ -7,6 +7,8 @@ import { resolveBeforeAfter } from '@/lib/before-after';
 import { SITE_NAME, abs, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import { imageSrc } from '@/sanity/lib/image';
 import { getAllTreatments, type BeforeAfterEntry, type BlogPost } from '@/sanity/lib/queries';
+import MedicalReview from '@/components/MedicalReview';
+import { medicalReviewWebPageJsonLd } from '@/lib/medical-review';
 
 const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
@@ -95,6 +97,7 @@ export function blogArticleMetadata(post: BlogPost, pagePath: string): Metadata 
 
 export default async function BlogArticle({ post, pagePath }: { post: BlogPost; pagePath: string }) {
   const heroSrc = imageSrc(post.heroImage);
+  const articleId = `${abs(pagePath)}#article`;
   const allTreatments = await getAllTreatments();
   const coolLaser = allTreatments.find((treatment) => treatment.slug === 'coollaser');
   const showCoolLaserResults = post.slug === 'cool-peel-before-after';
@@ -150,6 +153,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': articleId,
     headline: post.title,
     description: post.description,
     datePublished: post.pubDate,
@@ -161,6 +165,13 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
     author: { '@type': 'Organization', name: SITE_NAME, url: abs('/') },
     publisher: { '@id': abs('/#organization') }
   };
+  const medicalReviewData = medicalReviewWebPageJsonLd({
+    review: post.medicalReview,
+    pagePath,
+    name: post.title,
+    description: post.description,
+    mainEntityId: articleId
+  });
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Blog', path: '/blog/' },
@@ -171,6 +182,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleJsonLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
+      {medicalReviewData && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(medicalReviewData)} />}
 
       <nav className="detail-breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link> <span className="detail-breadcrumb__sep">/</span>
@@ -181,6 +193,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
       <article className="blog-post">
         <span className="blog-post__date">Updated {dateFmt.format(new Date(post._updatedAt || post.pubDate))}</span>
         <h1 className="blog-post__title">{post.title}</h1>
+        <MedicalReview review={post.medicalReview} />
         {heroSrc && (
           <figure className="blog-post__figure blog-post__figure--hero">
             <Image src={heroSrc} alt={post.title} width={1200} height={675} priority sizes="(min-width: 760px) 720px, 100vw" style={{ width: '100%', height: 'auto' }} />

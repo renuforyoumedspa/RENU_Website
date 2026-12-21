@@ -2274,3 +2274,74 @@ input { font-family: inherit; }
 }
 .blog-post__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
 .blog-post__tags li { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--renu-champagne); color: var(--renu-espresso); }
+
+/* Medical review is deliberately absent until Sanity contains both a
+   reviewed status and a real review date. The same record powers the
+   visible trust panel and MedicalWebPage structured data. */
+.medical-review {
+  width: min(1180px, calc(100% - 40px));
+  margin: 22px auto;
+  padding: 17px 20px;
+  border: 1px solid var(--renu-border);
+  border-left: 4px solid var(--renu-bronze);
+  border-radius: 14px;
+  background: var(--renu-ivory);
+  color: var(--renu-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.blog-post .medical-review { width: 100%; margin: 18px 0 28px; }
+.medical-review__eyebrow { color: var(--renu-bronze); font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+.medical-review strong { color: var(--renu-espresso); }
+.medical-review a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.analytics-consent {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  width: min(680px, calc(100vw - 40px));
+  padding: 20px;
+  border: 1px solid var(--renu-border);
+  border-radius: 18px;
+  background: var(--renu-white);
+  box-shadow: 0 18px 55px rgba(42, 33, 28, 0.22);
+  color: var(--renu-ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.analytics-consent strong { display: block; margin-bottom: 5px; color: var(--renu-espresso); }
+.analytics-consent p { margin: 0; font-size: 13px; line-height: 1.55; }
+.analytics-consent a { color: var(--renu-bronze-deep); text-decoration: underline; text-underline-offset: 2px; }
+.analytics-consent__actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.analytics-consent__actions .btn { white-space: nowrap; padding: 10px 14px; font-size: 11px; }
+.chrome-footer__analytics {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--renu-footer-text);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chrome-footer__analytics:hover { color: var(--renu-white); }
+
+@media (max-width: 720px) {
+  .analytics-consent {
+    right: 12px;
+    bottom: 88px;
+    width: calc(100vw - 24px);
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .analytics-consent__actions { width: 100%; }
+  .analytics-consent__actions .btn { flex: 1; }
+  .medical-review { width: calc(100% - 28px); }
+}

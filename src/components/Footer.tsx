@@ -1,6 +1,7 @@
 import Link from '@/components/Link';
 import Image from 'next/image';
 import { getAllTreatments } from '@/sanity/lib/queries';
+import AnalyticsPreferencesButton from '@/components/AnalyticsPreferencesButton';
 
 const FOOTER_COLS = [
   {
@@ -62,6 +63,7 @@ export default async function Footer() {
       <div className="chrome-footer__bottom">
         <span>© 2026 RENU Medical Aesthetics</span>
         <span>{treatmentCount} treatments, one template — powered by Next.js + Sanity</span>
+        <AnalyticsPreferencesButton />
       </div>
     </footer>
   );

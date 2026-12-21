@@ -11,7 +11,9 @@ import { treatmentSearchCopy, treatmentSummary } from '@/data/treatment-search-c
 import { EXOSOME_ADDON } from '@/data/add-ons';
 import BookingLink from '@/components/BookingLink';
 import EventPromo from '@/components/EventPromo';
+import MedicalReview from '@/components/MedicalReview';
 import { abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
+import { medicalReviewWebPageJsonLd } from '@/lib/medical-review';
 
 const COOL_LASER_GUIDES = [
   {
@@ -146,6 +148,8 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const heroImageSrc = imageSrc(treatment.image);
   const contentImageSrc = imageSrc(treatment.contentImage);
   const summary = treatmentSummary(treatment);
+  const pagePath = `/treatments/${treatment.slug}/`;
+  const procedureId = `${abs(pagePath)}#procedure`;
   const facts = { ...treatment.facts, ...CONSERVATIVE_FACT_OVERRIDES[treatment.slug] };
   const procedureDescription = isUltherapy
     ? 'Ultherapy® is a non-invasive ultrasound treatment that lifts and tightens skin on the brow, jawline, neck and chest. Offered at RENU in Stuart and Tequesta, FL.'
@@ -200,9 +204,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const procedureJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'MedicalProcedure',
+    '@id': procedureId,
     name: treatment.name,
     description: procedureDescription,
-    url: abs(`/treatments/${treatment.slug}/`),
+    url: abs(pagePath),
     image: procedureImages.length ? procedureImages : undefined,
     procedureType: procedureType(treatment.techs),
     bodyLocation: treatment.areas.join(', ')
@@ -213,12 +218,20 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     { name: treatment.name, path: `/treatments/${treatment.slug}/` }
   ]);
   const faqData = faqJsonLd(faqs);
+  const medicalReviewData = medicalReviewWebPageJsonLd({
+    review: treatment.medicalReview,
+    pagePath,
+    name: treatment.name,
+    description: procedureDescription,
+    mainEntityId: procedureId
+  });
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(procedureJsonLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqData)} />
+      {medicalReviewData && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(medicalReviewData)} />}
 
       <nav className="detail-breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link> <span className="detail-breadcrumb__sep">/</span>
@@ -244,6 +257,8 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
           )}
         </div>
       </section>
+
+      <MedicalReview review={treatment.medicalReview} />
 
       <section className="detail-facts">
         <div className="detail-facts__cell"><div className="detail-facts__key">Visit length</div><div className="detail-facts__value">{facts?.visitLength}</div></div>
