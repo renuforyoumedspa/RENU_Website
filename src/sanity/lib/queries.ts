@@ -168,7 +168,14 @@ const REDIRECTED_BLOG_SLUGS = new Set([
   'jupiteresidents-wonder-botox-vs-dysport',
   'lip-filler-how-it-creats-perfict-pout',
   'choosing-an-aesthetic-practitioner-key-considerations',
-  'cool-peel-laser-slow-down-aging'
+  'cool-peel-laser-slow-down-aging',
+  'best-botox',
+  'why-should-i-get-botox',
+  'discover-botox-in-stuart',
+  'jupiter-millennials-over-doing-it-botox',
+  'jupiter-millennials-using-botox-for-anti-aging',
+  '6-surprising-facts-about-botox-in-jupiter-and-stuart',
+  '5-surprising-long-term-effects-of-botox-jupiter-and-stuart-need-to-know'
 ]);
 
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
