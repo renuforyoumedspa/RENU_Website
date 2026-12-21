@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getAllTreatments, getAllBlogPosts } from '@/sanity/lib/queries';
+import { blogPostPath, getAllTreatments, getAllBlogPosts } from '@/sanity/lib/queries';
 import { SITE_URL } from '@/lib/seo';
 
 // Every URL here ends in "/" — the form the site serves (trailingSlash in
@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((p) => ({
-    url: `${SITE_URL}/blog/${p.slug}/`,
+    url: `${SITE_URL}${blogPostPath(p.slug)}`,
     lastModified: new Date(p._updatedAt || p.pubDate),
     changeFrequency: 'monthly',
     priority: 0.5

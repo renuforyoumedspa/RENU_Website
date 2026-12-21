@@ -143,6 +143,27 @@ export async function getQuizRecommendations(concern: string, noDowntime: boolea
 // need card fields, and bodies are the heavy part.
 const BLOG_LIST_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft }`;
 const BLOG_PROJECTION = `{ _id, _updatedAt, title, "slug": slug.current, description, pubDate, heroImage, tags, draft, body }`;
+export const ROOT_BLOG_SLUGS = [
+  'ultherapy-ruined-my-face',
+  'microneedling-ruined-my-skin',
+  'co2-laser-recovery-photos',
+  'cool-peel-recovery-day-by-day',
+  'treat-cystic-acne-after-microneedling',
+  'cool-peel-before-after',
+  'best-non-surgical-treatment-sagging-neck-jowls',
+  'botox-double-chin-guide'
+] as const;
+
+const ROOT_BLOG_SLUG_SET = new Set<string>(ROOT_BLOG_SLUGS);
+
+export function isRootBlogSlug(slug: string): boolean {
+  return ROOT_BLOG_SLUG_SET.has(slug);
+}
+
+export function blogPostPath(slug: string): string {
+  return isRootBlogSlug(slug) ? `/${slug}/` : `/blog/${slug}/`;
+}
+
 const REDIRECTED_BLOG_SLUGS = new Set([
   'jupiteresidents-wonder-botox-vs-dysport',
   'lip-filler-how-it-creats-perfict-pout',
@@ -161,7 +182,13 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  if (REDIRECTED_BLOG_SLUGS.has(slug)) return null;
+  if (REDIRECTED_BLOG_SLUGS.has(slug) || isRootBlogSlug(slug)) return null;
+  if (!isSanityConfigured) return MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
+  return client.fetch(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug });
+}
+
+export async function getRootBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  if (!isRootBlogSlug(slug)) return null;
   if (!isSanityConfigured) return MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
   return client.fetch(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug });
 }

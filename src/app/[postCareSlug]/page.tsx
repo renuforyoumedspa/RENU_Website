@@ -1,21 +1,30 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import BlogArticle, { blogArticleMetadata } from '@/components/BlogArticle';
 import Link from '@/components/Link';
 import { getPostCarePage, POST_CARE_PAGES } from '@/data/post-care';
 import { abs, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
+import { getRootBlogPostBySlug, ROOT_BLOG_SLUGS } from '@/sanity/lib/queries';
 import styles from './post-care.module.css';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return POST_CARE_PAGES.map((page) => ({ postCareSlug: page.slug }));
+  return [
+    ...POST_CARE_PAGES.map((page) => ({ postCareSlug: page.slug })),
+    ...ROOT_BLOG_SLUGS.map((postCareSlug) => ({ postCareSlug }))
+  ];
 }
 
 export async function generateMetadata({ params }: PageProps<'/[postCareSlug]'>): Promise<Metadata> {
   const { postCareSlug } = await params;
   const page = getPostCarePage(postCareSlug);
 
-  if (!page) notFound();
+  if (!page) {
+    const post = await getRootBlogPostBySlug(postCareSlug);
+    if (!post) notFound();
+    return blogArticleMetadata(post, `/${post.slug}/`);
+  }
 
   return {
     title: page.shortTitle,
@@ -40,7 +49,11 @@ export default async function PostCarePage({ params }: PageProps<'/[postCareSlug
   const { postCareSlug } = await params;
   const page = getPostCarePage(postCareSlug);
 
-  if (!page) notFound();
+  if (!page) {
+    const post = await getRootBlogPostBySlug(postCareSlug);
+    if (!post) notFound();
+    return <BlogArticle post={post} pagePath={`/${post.slug}/`} />;
+  }
 
   const pagePath = `/${page.slug}/`;
   const medicalPageJsonLd = {
