@@ -6,7 +6,7 @@ import { PortableText } from '@portabletext/react';
 import { getAllTreatments, getTreatmentBySlug, getRelatedTreatments } from '@/sanity/lib/queries';
 import { imageSrc } from '@/sanity/lib/image';
 import { resolveBeforeAfter } from '@/lib/before-after';
-import { DEFAULT_VISIT_STEPS, DEFAULT_FAQS, getDefaultAccordions } from '@/data/shared-content';
+import { DEFAULT_VISIT_STEPS, getDefaultAccordions, getDefaultFaqs } from '@/data/shared-content';
 import { treatmentSearchCopy, treatmentSummary } from '@/data/treatment-search-copy';
 import { EXOSOME_ADDON } from '@/data/add-ons';
 import BookingLink from '@/components/BookingLink';
@@ -72,7 +72,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
 
   const visitSteps = treatment.visitSteps?.length ? treatment.visitSteps.map((s) => s.text) : DEFAULT_VISIT_STEPS.map((s) => s.text);
   const isUltherapy = treatment.slug === 'ultherapy';
-  const baseFaqs = treatment.faqs?.length ? treatment.faqs : DEFAULT_FAQS;
+  const authoredFaqs = treatment.faqs || [];
+  const baseFaqs = authoredFaqs.length >= 4
+    ? authoredFaqs
+    : [...authoredFaqs, ...getDefaultFaqs(treatment).slice(0, 5 - authoredFaqs.length)];
   // RENU does not publish treatment pricing or cost guidance online. Keep
   // price questions out of both the visible FAQ and FAQPage structured data.
   const faqs = baseFaqs.filter((faq) => !isPriceQuestion(faq.q));
@@ -82,9 +85,24 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     .filter((b) => b.resolved.mode !== 'placeholder');
   const accordions = getDefaultAccordions(treatment);
   const relatedOverrides: Partial<Record<string, string[]>> = {
+    botox: ['xeomin', 'dysport', 'lips'],
+    browlift: ['renulift', 'botox', 'ultherapy'],
+    buttlift: ['sculptra', 'radiesse', 'tightening'],
     ultherapy: ['coollaser', 'necklift', 'sculptra'],
     coollaser: ['microneedling', 'ultherapy', 'sculptra'],
-    lips: ['restylane', 'lyft', 'botox']
+    dysport: ['botox', 'xeomin', 'lips'],
+    kybella: ['necklift', 'ultherapy', 'radiesse'],
+    lips: ['restylane', 'lyft', 'botox'],
+    lyft: ['restylane', 'lips', 'sculptra'],
+    microneedling: ['coollaser', 'plasmapen', 'ultherapy'],
+    necklift: ['ultherapy', 'renulift', 'radiesse'],
+    plasmapen: ['coollaser', 'ultherapy', 'microneedling'],
+    radiesse: ['sculptra', 'restylane', 'renulift'],
+    renulift: ['browlift', 'necklift', 'ultherapy'],
+    restylane: ['lyft', 'lips', 'radiesse'],
+    sculptra: ['radiesse', 'buttlift', 'renulift'],
+    tightening: ['ultherapy', 'coollaser', 'sculptra'],
+    xeomin: ['botox', 'dysport', 'lips']
   };
   const relatedSlugs = relatedOverrides[treatment.slug];
   const related = relatedSlugs

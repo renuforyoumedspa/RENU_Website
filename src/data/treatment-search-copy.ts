@@ -12,11 +12,13 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   browlift: {
     searchName: 'Nonsurgical Brow Lift',
-    summary: 'Learn about RENU’s thread-based brow lift and what to ask during a consultation.'
+    summary: 'Learn about RENU’s thread-based brow lift and what to ask during a consultation.',
+    metaDescription: 'Explore a thread-based brow lift at RENU in Stuart and Tequesta, FL, with a personalized consultation for brow position and facial balance.'
   },
   buttlift: {
     searchName: 'Nonsurgical Butt Lift',
-    summary: 'Discuss your shape and contour goals at a nonsurgical butt lift consultation.'
+    summary: 'Discuss your shape and contour goals at a nonsurgical butt lift consultation.',
+    metaDescription: 'Explore a nonsurgical butt lift consultation at RENU in Stuart and Tequesta, FL, with a plan tailored to your shape and contour goals.'
   },
   coollaser: {
     searchName: 'Cool Laser Skin Resurfacing',
@@ -26,11 +28,13 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   dysport: {
     searchName: 'Dysport® Injections',
-    summary: 'Explore Dysport® for expression lines and see what to expect at a RENU visit.'
+    summary: 'Explore Dysport® for expression lines and see what to expect at a RENU visit.',
+    metaDescription: 'Dysport® for glabellar frown lines, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
   },
   hair: {
     searchName: 'Hair Restoration',
-    summary: 'Discuss hair restoration options for thinning at the part or temples.'
+    summary: 'Discuss hair restoration options for thinning at the part or temples.',
+    metaDescription: 'Explore hair restoration options for thinning at the part or temples at RENU in Stuart and Tequesta, FL. Start with a personalized consultation.'
   },
   kybella: {
     searchName: 'Kybella® for Under-Chin Fat',
@@ -44,15 +48,18 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   lyft: {
     searchName: 'Restylane® Lyft Filler',
-    summary: 'Learn about Restylane® Lyft for cheek volume and definition.'
+    summary: 'Learn about Restylane® Lyft for cheek volume and definition.',
+    metaDescription: 'Restylane® Lyft consultations for cheek volume and facial definition, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   microneedling: {
     searchName: 'Microneedling',
-    summary: 'Explore microneedling for uneven skin texture and the appearance of acne scars.'
+    summary: 'Explore microneedling for uneven skin texture and the appearance of acne scars.',
+    metaDescription: 'Microneedling for uneven texture and the appearance of acne scars at RENU in Stuart and Tequesta, FL. Book a personalized consultation.'
   },
   necklift: {
     searchName: 'Nonsurgical Neck Lift',
-    summary: 'Learn about RENU’s nonsurgical options for neck banding and loose skin.'
+    summary: 'Learn about RENU’s nonsurgical options for neck banding and loose skin.',
+    metaDescription: 'Explore nonsurgical neck lift options for banding, laxity and early jowls at RENU in Stuart and Tequesta, FL.'
   },
   plasmapen: {
     searchName: 'Plasma Pen',
@@ -61,23 +68,28 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   radiesse: {
     searchName: 'Radiesse® Filler',
-    summary: 'Learn about Radiesse®, a calcium-based filler used for facial contouring.'
+    summary: 'Learn about Radiesse®, a calcium-based filler used for facial contouring.',
+    metaDescription: 'Radiesse® consultations for facial contour and lower-face support, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   renulift: {
     searchName: 'RENUlift™ Nonsurgical Lift',
-    summary: 'Explore RENU’s signature nonsurgical lift for midface concerns.'
+    summary: 'Explore RENU’s signature nonsurgical lift for midface concerns.',
+    metaDescription: 'Explore RENUlift™, RENU’s signature thread-based nonsurgical lift, with personalized consultations in Stuart and Tequesta, FL.'
   },
   restylane: {
     searchName: 'Restylane® Dermal Fillers',
-    summary: 'Compare Restylane® filler options for facial volume and definition.'
+    summary: 'Compare Restylane® filler options for facial volume and definition.',
+    metaDescription: 'Restylane® dermal filler consultations for facial volume and definition, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   sculptra: {
     searchName: 'Sculptra®',
-    summary: 'Explore Sculptra®, a biostimulating filler, and discuss your goals at a consultation.'
+    summary: 'Explore Sculptra®, a biostimulating filler, and discuss your goals at a consultation.',
+    metaDescription: 'Sculptra® consultations for face and body contour goals, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   tightening: {
     searchName: 'Body Skin Tightening',
     summary: 'Explore energy-based skin tightening for loose skin after weight changes.',
+    metaDescription: 'Body skin tightening in Stuart and Tequesta, performed by a laser technician with over four years of experience who trained under Dr. Barrett.',
     technician: true
   },
   ultherapy: {
@@ -88,7 +100,8 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   xeomin: {
     searchName: 'Xeomin® for Facial Lines',
-    summary: 'Learn about Xeomin®, an injectable treatment for upper facial lines.'
+    summary: 'Learn about Xeomin®, an injectable treatment for upper facial lines.',
+    metaDescription: 'Xeomin® for upper facial lines, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
   }
 };
 
