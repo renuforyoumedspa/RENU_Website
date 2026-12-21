@@ -73,7 +73,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   renulift: {
     searchName: 'RENUlift™ Thread Lift',
-    summary: 'A non-surgical thread lift that repositions the midface and jawline, with no incisions.',
+    summary: 'A non-surgical thread lift that repositions the midface, with no incisions.',
     metaDescription: 'RENUlift™ is RENU’s non-surgical thread lift for sagging skin and jowls, with no incisions. Consultations in Stuart and Tequesta, FL.'
   },
   restylane: {
