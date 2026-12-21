@@ -924,10 +924,6 @@
     "destination": "/treatments/microneedling/"
   },
   {
-    "source": "/microneedling-ruined-my-skin",
-    "destination": "/treatments/microneedling/"
-  },
-  {
     "source": "/microneedling",
     "destination": "/treatments/microneedling/"
   },
