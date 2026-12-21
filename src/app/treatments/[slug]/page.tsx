@@ -13,6 +13,24 @@ import BookingLink from '@/components/BookingLink';
 import EventPromo from '@/components/EventPromo';
 import { abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
 
+const COOL_LASER_GUIDES = [
+  {
+    href: '/cool-peel-before-after/',
+    title: 'CoolPeel before and after',
+    text: 'See existing RENU Cool Laser patient results and learn what makes a useful comparison.'
+  },
+  {
+    href: '/cool-peel-recovery-day-by-day/',
+    title: 'CoolPeel recovery day by day',
+    text: 'Review a practical healing timeline while keeping your technician’s personalized instructions first.'
+  },
+  {
+    href: '/co2-laser-recovery-photos/',
+    title: 'CO2 laser recovery photos',
+    text: 'Understand what recovery photographs can show and why settings, treatment depth and healing matter.'
+  }
+] as const;
+
 export async function generateStaticParams() {
   const treatments = await getAllTreatments();
   return treatments.map((t) => ({ slug: t.slug }));
@@ -43,6 +61,10 @@ const procedureType = (techs: string[]) =>
     ? 'https://schema.org/PercutaneousProcedure'
     : 'https://schema.org/NoninvasiveProcedure';
 
+const isPriceQuestion = (question: string) =>
+  /\b(?:cost|price|pricing)\b/i.test(question) ||
+  /\bhow much\s+(?:is|are|does|do|will|would|can)\b/i.test(question);
+
 export default async function TreatmentDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const treatment = await getTreatmentBySlug(slug);
@@ -53,7 +75,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const baseFaqs = treatment.faqs?.length ? treatment.faqs : DEFAULT_FAQS;
   // RENU does not publish treatment pricing or cost guidance online. Keep
   // price questions out of both the visible FAQ and FAQPage structured data.
-  const faqs = baseFaqs.filter((faq) => !/(?:cost|price|pricing|how much)/i.test(faq.q));
+  const faqs = baseFaqs.filter((faq) => !isPriceQuestion(faq.q));
   // Before & after photos from Sanity (treatment → "Before & after photos").
   const realBeforeAfters = (treatment.beforeAfters || [])
     .map((entry) => ({ entry, resolved: resolveBeforeAfter(entry) }))
@@ -80,6 +102,42 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const signatureTextParts = isUltherapy && treatment.signature?.text?.includes('RENU Cool Peel Laser')
     ? treatment.signature.text.split('RENU Cool Peel Laser')
     : null;
+  const procedureImages = [
+    ...(heroImageSrc ? [{
+      '@type': 'ImageObject',
+      contentUrl: abs(heroImageSrc),
+      name: treatment.name,
+      caption: treatment.name
+    }] : []),
+    ...realBeforeAfters.flatMap(({ entry, resolved }, index) => {
+      const timeframe = entry.timeframe ? ` — ${entry.timeframe}` : '';
+      if (resolved.mode === 'paired') {
+        return [{
+          '@type': 'ImageObject',
+          contentUrl: abs(resolved.src),
+          name: `${treatment.name} before and after result ${index + 1}`,
+          caption: `${treatment.name} patient result${timeframe}`
+        }];
+      }
+      if (resolved.mode === 'separate') {
+        return [
+          {
+            '@type': 'ImageObject',
+            contentUrl: abs(resolved.beforeSrc),
+            name: `${treatment.name} before result ${index + 1}`,
+            caption: `${treatment.name} patient before${timeframe}`
+          },
+          {
+            '@type': 'ImageObject',
+            contentUrl: abs(resolved.afterSrc),
+            name: `${treatment.name} after result ${index + 1}`,
+            caption: `${treatment.name} patient after${timeframe}`
+          }
+        ];
+      }
+      return [];
+    })
+  ];
 
   // Structured data: the procedure itself, the breadcrumb trail, and the
   // Q&A that's visible in the dedicated FAQ section. The explanatory
@@ -91,7 +149,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     name: treatment.name,
     description: procedureDescription,
     url: abs(`/treatments/${treatment.slug}/`),
-    image: heroImageSrc ? abs(heroImageSrc) : undefined,
+    image: procedureImages.length ? procedureImages : undefined,
     procedureType: procedureType(treatment.techs),
     bodyLocation: treatment.areas.join(', ')
   };
@@ -285,6 +343,27 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       </section>
       )}
 
+      {treatment.slug === 'coollaser' && (
+        <section className="detail-guides" aria-labelledby="cool-laser-guides-heading">
+          <div className="detail-guides__inner">
+            <span className="eyebrow">Results and recovery</span>
+            <h2 id="cool-laser-guides-heading" className="detail-guides__title">See real results and plan with clearer information</h2>
+            <p className="detail-guides__lead">
+              Review RENU patient photography, understand a general recovery timeline and learn what CO2 laser photos can—and cannot—tell you before a consultation.
+            </p>
+            <div className="detail-guides__grid">
+              {COOL_LASER_GUIDES.map((guide) => (
+                <Link className="detail-guides__card" href={guide.href} key={guide.href}>
+                  <strong>{guide.title}</strong>
+                  <span>{guide.text}</span>
+                  <span className="detail-guides__action">Read the guide <span aria-hidden="true">→</span></span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {related.length > 0 && (
         <section className="detail-related">
           <div className="detail-related__inner">
@@ -316,7 +395,11 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             {faqs.map((f, i) => (
               <details key={i}>
                 <summary>{f.q}</summary>
-                <p>{f.a}</p>
+                <p>
+                  {treatment.slug === 'coollaser' && f.q === 'Can I combine it with Ultherapy?' && f.a.includes('Ultherapy') ? (
+                    <>{f.a.split('Ultherapy')[0]}<Link href="/treatments/ultherapy/">Ultherapy</Link>{f.a.split('Ultherapy')[1]}</>
+                  ) : f.a}
+                </p>
               </details>
             ))}
           </div>

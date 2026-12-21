@@ -3,11 +3,50 @@ import Image from 'next/image';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import Link from '@/components/Link';
 import { relatedTreatmentSlugs } from '@/data/blog-related';
+import { resolveBeforeAfter } from '@/lib/before-after';
 import { SITE_NAME, abs, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import { imageSrc } from '@/sanity/lib/image';
-import { getAllTreatments, type BlogPost } from '@/sanity/lib/queries';
+import { getAllTreatments, type BeforeAfterEntry, type BlogPost } from '@/sanity/lib/queries';
 
 const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+const LASER_ARTICLE_SLUGS = new Set([
+  'co2-laser-recovery-photos',
+  'cool-peel-recovery-day-by-day',
+  'cool-peel-before-after'
+]);
+
+const LASER_RESOURCES = [
+  {
+    href: '/treatments/coollaser/',
+    title: 'RENU Cool Laser',
+    text: 'Treatment information, provider details, treated areas and consultation options in Stuart and Tequesta.'
+  },
+  {
+    href: '/cool-peel-before-after/',
+    title: 'CoolPeel before and after',
+    text: 'See existing RENU Cool Laser patient results and learn how to compare photographs responsibly.'
+  },
+  {
+    href: '/cool-peel-recovery-day-by-day/',
+    title: 'CoolPeel recovery day by day',
+    text: 'A practical healing guide that supports—not replaces—the personalized plan from your technician.'
+  },
+  {
+    href: '/co2-laser-recovery-photos/',
+    title: 'CO2 laser recovery photos',
+    text: 'Learn what recovery photographs can and cannot show when treatment depth, settings and healing differ.'
+  }
+] as const;
+
+function publicResultLabel(entry: BeforeAfterEntry) {
+  const recordedLabel = entry.patient
+    ?.replace(/\bpackage of \d+\b/gi, '')
+    .replace(/^\d+\s+laser\b/i, 'Laser')
+    .replace(/\s*[—-]\s*$/, '')
+    .trim();
+  return [recordedLabel || 'RENU Cool Laser', entry.timeframe].filter(Boolean).join(' — ');
+}
 
 const components: PortableTextComponents = {
   types: {
@@ -57,9 +96,56 @@ export function blogArticleMetadata(post: BlogPost, pagePath: string): Metadata 
 export default async function BlogArticle({ post, pagePath }: { post: BlogPost; pagePath: string }) {
   const heroSrc = imageSrc(post.heroImage);
   const allTreatments = await getAllTreatments();
+  const coolLaser = allTreatments.find((treatment) => treatment.slug === 'coollaser');
+  const showCoolLaserResults = post.slug === 'cool-peel-before-after';
+  const coolLaserResults = showCoolLaserResults
+    ? (coolLaser?.beforeAfters || [])
+        .map((entry) => ({ entry, resolved: resolveBeforeAfter(entry) }))
+        .filter((result) => result.resolved.mode !== 'placeholder')
+    : [];
   const related = relatedTreatmentSlugs(post)
     .map((slug) => allTreatments.find((treatment) => treatment.slug === slug))
     .filter((treatment): treatment is NonNullable<typeof treatment> => Boolean(treatment));
+  const laserResources = LASER_ARTICLE_SLUGS.has(post.slug)
+    ? LASER_RESOURCES.filter((resource) => resource.href !== pagePath)
+    : [];
+  const bodyBlocks = Array.isArray(post.body) ? post.body : [];
+  const structuredImages = [
+    ...(heroSrc ? [{
+      '@type': 'ImageObject',
+      contentUrl: abs(heroSrc),
+      name: post.title,
+      caption: post.title
+    }] : []),
+    ...coolLaserResults.flatMap(({ entry, resolved }, index) => {
+      const label = publicResultLabel(entry);
+      if (resolved.mode === 'paired') {
+        return [{
+          '@type': 'ImageObject',
+          contentUrl: abs(resolved.src),
+          name: `RENU Cool Laser before and after result ${index + 1}`,
+          caption: label
+        }];
+      }
+      if (resolved.mode === 'separate') {
+        return [
+          {
+            '@type': 'ImageObject',
+            contentUrl: abs(resolved.beforeSrc),
+            name: `RENU Cool Laser before result ${index + 1}`,
+            caption: `${label} — before`
+          },
+          {
+            '@type': 'ImageObject',
+            contentUrl: abs(resolved.afterSrc),
+            name: `RENU Cool Laser after result ${index + 1}`,
+            caption: `${label} — after`
+          }
+        ];
+      }
+      return [];
+    })
+  ];
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -68,7 +154,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
     description: post.description,
     datePublished: post.pubDate,
     dateModified: post._updatedAt || post.pubDate,
-    image: heroSrc ? abs(heroSrc) : undefined,
+    image: structuredImages.length ? structuredImages : undefined,
     keywords: post.tags?.join(', '),
     url: abs(pagePath),
     mainEntityOfPage: abs(pagePath),
@@ -93,7 +179,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
       </nav>
 
       <article className="blog-post">
-        <span className="blog-post__date">Updated {dateFmt.format(new Date(post.pubDate))}</span>
+        <span className="blog-post__date">Updated {dateFmt.format(new Date(post._updatedAt || post.pubDate))}</span>
         <h1 className="blog-post__title">{post.title}</h1>
         {heroSrc && (
           <figure className="blog-post__figure blog-post__figure--hero">
@@ -101,12 +187,69 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
           </figure>
         )}
         <div className="detail-treats__prose blog-post__body">
-          {post.body ? <PortableText value={post.body as never} components={components} /> : null}
+          {coolLaserResults.length > 0 ? (
+            <>
+              <PortableText value={bodyBlocks.slice(0, 2) as never} components={components} />
+              <section className="blog-results" aria-labelledby="cool-laser-results-heading">
+                <span className="blog-results__eyebrow">Real RENU patient photography</span>
+                <h2 id="cool-laser-results-heading">RENU Cool Laser before-and-after results</h2>
+                <p className="blog-results__intro">
+                  These are existing patient results from RENU&apos;s Cool Laser gallery. Captions include only the treatment details recorded by RENU. Individual results vary.
+                </p>
+                <div className="blog-results__grid">
+                  {coolLaserResults.map(({ entry, resolved }, index) => {
+                    const label = publicResultLabel(entry);
+                    const altSuffix = entry.timeframe ? `, photographed ${entry.timeframe} later` : '';
+                    return (
+                      <figure className="blog-results__item" key={`${label}-${index}`}>
+                        {resolved.mode === 'paired' ? (
+                          <div className="blog-results__pair blog-results__pair--paired">
+                            <Image
+                              src={resolved.src}
+                              alt={`RENU Cool Laser before and after result${altSuffix}`}
+                              fill
+                              sizes="(min-width: 680px) 340px, 92vw"
+                            />
+                          </div>
+                        ) : resolved.mode === 'separate' ? (
+                          <div className="blog-results__pair">
+                            <div className="blog-results__half">
+                              <Image src={resolved.beforeSrc} alt={`RENU Cool Laser before treatment${altSuffix}`} fill sizes="(min-width: 680px) 170px, 46vw" />
+                            </div>
+                            <div className="blog-results__half">
+                              <Image src={resolved.afterSrc} alt={`RENU Cool Laser after treatment${altSuffix}`} fill sizes="(min-width: 680px) 170px, 46vw" />
+                            </div>
+                          </div>
+                        ) : null}
+                        <figcaption>{label}</figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+                <p className="blog-results__note">Photographs are not a guarantee of outcome. Treatment settings, baseline skin, aftercare and healing differ by patient.</p>
+              </section>
+              <PortableText value={bodyBlocks.slice(2) as never} components={components} />
+            </>
+          ) : post.body ? <PortableText value={post.body as never} components={components} /> : null}
         </div>
         {post.tags && post.tags.length > 0 && (
           <ul className="blog-post__tags" aria-label="Tags">
             {post.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
+        )}
+        {laserResources.length > 0 && (
+          <aside className="blog-laser-guides" aria-labelledby="laser-guides-heading">
+            <span className="blog-laser-guides__eyebrow">Choose the guide that matches your question</span>
+            <h2 id="laser-guides-heading">CoolPeel and CO2 laser resources</h2>
+            <div className="blog-laser-guides__grid">
+              {laserResources.map((resource) => (
+                <Link href={resource.href} key={resource.href}>
+                  <strong>{resource.title}</strong>
+                  <span>{resource.text}</span>
+                </Link>
+              ))}
+            </div>
+          </aside>
         )}
         {related.length > 0 && (
           <aside className="blog-post__related" aria-labelledby="blog-related-heading">
