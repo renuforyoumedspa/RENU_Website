@@ -27,7 +27,12 @@ export const LOCATIONS = [
     phone: '+1-772-266-4450',
     path: '/locations/stuart/',
     image: '/assets/location-stuart.jpg',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=845+Southeast+Osceola+Street%2C+Stuart%2C+FL+34994',
+    mapUrl: 'https://www.google.com/maps?cid=18323830145247005799',
+    reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJ62jOpd3n3ogRZ8wK7G5SS_4',
+    placeId: 'ChIJ62jOpd3n3ogRZ8wK7G5SS_4',
+    cid: '18323830145247005799',
+    latitude: 27.1986882,
+    longitude: -80.2387252,
     serviceAreas: ['Stuart', 'Palm City', 'Jensen Beach', 'Port St. Lucie', 'Hobe Sound', 'Martin County']
   },
   {
@@ -39,7 +44,12 @@ export const LOCATIONS = [
     phone: '+1-561-406-6123',
     path: '/locations/tequesta/',
     image: '/assets/location-tequesta.jpg',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=304+Tequesta+Drive+Suite+300%2C+Tequesta%2C+FL+33469',
+    mapUrl: 'https://www.google.com/maps?cid=221544828306673121',
+    reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJR8lUl9Ep34gR4U0L-dgVEwM',
+    placeId: 'ChIJR8lUl9Ep34gR4U0L-dgVEwM',
+    cid: '221544828306673121',
+    latitude: 26.9581652,
+    longitude: -80.089033,
     serviceAreas: ['Tequesta', 'Jupiter', 'Palm Beach Gardens', 'Hobe Sound']
   }
 ] as const;
@@ -106,6 +116,7 @@ export function siteJsonLd() {
         name: l.name,
         url: abs(l.path),
         hasMap: l.mapUrl,
+        sameAs: [l.mapUrl],
         telephone: l.phone,
         image: abs(DEFAULT_OG_IMAGE),
         parentOrganization: { '@id': ORG_ID },
@@ -116,6 +127,11 @@ export function siteJsonLd() {
           addressRegion: 'FL',
           postalCode: l.zip,
           addressCountry: 'US'
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: l.latitude,
+          longitude: l.longitude
         },
         openingHoursSpecification: OPENING_HOURS,
         areaServed: areaServedJsonLd(l.serviceAreas),
@@ -147,6 +163,7 @@ export function locationJsonLd(locationId: (typeof LOCATIONS)[number]['id']) {
     telephone: location.phone,
     email: EMAIL,
     hasMap: location.mapUrl,
+    sameAs: [location.mapUrl],
     parentOrganization: { '@id': ORG_ID },
     address: {
       '@type': 'PostalAddress',
@@ -155,6 +172,11 @@ export function locationJsonLd(locationId: (typeof LOCATIONS)[number]['id']) {
       addressRegion: 'FL',
       postalCode: location.zip,
       addressCountry: 'US'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: location.latitude,
+      longitude: location.longitude
     },
     areaServed: areaServedJsonLd(location.serviceAreas),
     openingHoursSpecification: OPENING_HOURS,

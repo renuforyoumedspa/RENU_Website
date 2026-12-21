@@ -6,8 +6,8 @@ import { LOCATIONS, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
 import { REVIEWS } from '@/data/site-data';
 
 export const metadata: Metadata = {
-  title: 'Med Spa Locations in Stuart & Tequesta, FL',
-  description: 'Visit physician-led RENU Medical Aesthetics in Stuart or Tequesta, Florida. View addresses, phone numbers, directions and online booking for both clinics.',
+  title: { absolute: 'Med Spa Locations: Stuart & Tequesta, FL | RENU' },
+  description: 'Visit physician-led RENU Medical Aesthetics in Stuart or Tequesta, FL. Compare clinic details, directions, treatment links and online booking.',
   alternates: { canonical: '/locations/' }
 };
 
@@ -24,7 +24,7 @@ export default function LocationsPage() {
       <section className="page-header page-header--dark">
         <div className="page-header__inner">
           <span className="page-header__eyebrow">RENU Locations</span>
-          <h1 className="page-header__title">Medical aesthetics in Stuart and Tequesta.</h1>
+          <h1 className="page-header__title">Med spa locations in Stuart and Tequesta, FL.</h1>
           <p className="page-header__lead">Two physician-led South Florida clinics, one experienced team and personalized nonsurgical treatment plans under the leadership of Dr. Valerie Barrett, MD.</p>
         </div>
       </section>

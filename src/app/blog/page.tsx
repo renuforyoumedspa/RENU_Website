@@ -5,7 +5,7 @@ import { blogPostPath, getAllBlogPosts } from '@/sanity/lib/queries';
 import { imageSrc } from '@/sanity/lib/image';
 
 export const metadata: Metadata = {
-  title: 'Med Spa Blog: Treatment Guides & Skin Care Tips',
+  title: { absolute: 'Med Spa Treatment Guides & Skin Care | RENU' },
   description: 'Treatment guides, skincare tips, and news from Dr. Barrett and the RENU team.',
   alternates: { canonical: '/blog/' }
 };
@@ -33,7 +33,7 @@ export default async function BlogIndexPage() {
             </Link>
             <div className="blog-card__body">
               <span className="blog-card__date">{dateFmt.format(new Date(post.pubDate))}</span>
-              <h3 className="blog-card__title"><Link href={blogPostPath(post.slug)} style={{ color: 'inherit' }}>{post.title}</Link></h3>
+              <h2 className="blog-card__title"><Link href={blogPostPath(post.slug)} style={{ color: 'inherit' }}>{post.title}</Link></h2>
               <p className="blog-card__desc">{post.description}</p>
             </div>
           </article>

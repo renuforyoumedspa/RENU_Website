@@ -3,8 +3,8 @@ import Link from '@/components/Link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Med Spa Financing with CareCredit®',
-  description: 'Finance Botox®, fillers, laser and other aesthetic treatments with CareCredit® at RENU Medical Aesthetics in Stuart and Tequesta, FL. Plans of 6, 12, 18 or 24 months.',
+  title: { absolute: 'CareCredit® Financing at RENU' },
+  description: 'Learn about CareCredit® financing for eligible aesthetic treatments at RENU Medical Aesthetics in Stuart and Tequesta, FL.',
   alternates: { canonical: '/financing/' }
 };
 
@@ -34,7 +34,6 @@ export default function FinancingPage() {
 
           <p className="detail-treats__p" style={{ marginTop: 28 }}>Dr. Valerie Barrett offers CareCredit® financing to patients in Jupiter, Port St. Lucie, Stuart, Tequesta, Palm Beach Gardens, and nearby Florida areas. <Link href="/contact/" style={{ color: 'var(--renu-bronze)' }}>Contact us</Link> to schedule a consultation.</p>
 
-          <p className="financing-disclaimer">&quot;Apply Now&quot; currently links to CareCredit&apos;s general application — confirm and swap in RENU&apos;s own practice-specific CareCredit application link before this ships, so applications are credited to the correct provider.</p>
         </div>
 
         <div className="split-body__aside">

@@ -71,7 +71,7 @@ const components: PortableTextComponents = {
 export function blogArticleMetadata(post: BlogPost, pagePath: string): Metadata {
   const image = imageSrc(post.heroImage);
   return {
-    title: post.title,
+    title: { absolute: `${post.title} | RENU` },
     description: post.description,
     alternates: { canonical: pagePath },
     robots: {

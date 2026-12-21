@@ -21,9 +21,9 @@ const LOCATION_CONTENT: Record<LocationId, {
 }> = {
   stuart: {
     metaTitle: 'Med Spa in Stuart, FL',
-    metaDescription: 'Visit RENU Medical Aesthetics at 845 SE Osceola Street in Stuart, FL. Physician-led nonsurgical treatments, 181 Google reviews and online booking.',
+    metaDescription: 'Visit physician-led RENU Medical Aesthetics in Stuart, FL for personalized injectables, skin rejuvenation and nonsurgical treatments. Book online.',
     eyebrow: 'Stuart Medical Spa',
-    heading: 'Physician-led medical aesthetics in Stuart, Florida.',
+    heading: 'Med spa in Stuart, FL, with physician-led care.',
     lead: 'Personalized, nonsurgical care for Stuart, Palm City, Jensen Beach, Port St. Lucie, Hobe Sound and communities throughout Martin County.',
     localHeading: 'A long-standing Stuart med spa led by Dr. Valerie Barrett',
     paragraphs: [
@@ -35,9 +35,9 @@ const LOCATION_CONTENT: Record<LocationId, {
   },
   tequesta: {
     metaTitle: 'Med Spa in Tequesta, FL',
-    metaDescription: 'Visit RENU Medical Aesthetics at 304 Tequesta Drive, Suite 300 in Tequesta, FL. Physician-led nonsurgical treatments and online booking near Jupiter.',
+    metaDescription: 'Visit physician-led RENU Medical Aesthetics in Tequesta, FL for personalized injectables, skin rejuvenation and nonsurgical treatments near Jupiter.',
     eyebrow: 'Tequesta Medical Spa',
-    heading: 'Physician-led medical aesthetics in Tequesta, Florida.',
+    heading: 'Med spa in Tequesta, FL, with physician-led care.',
     lead: 'Personalized, nonsurgical care for Tequesta, Jupiter, Palm Beach Gardens, Hobe Sound and surrounding northern Palm Beach County communities.',
     localHeading: 'Natural-looking aesthetic care near Jupiter',
     paragraphs: [
@@ -51,9 +51,13 @@ const LOCATION_CONTENT: Record<LocationId, {
 
 const FEATURED_TREATMENTS = [
   { name: 'Botox®', href: '/treatments/botox/', text: 'A personalized neurotoxin plan for expression lines and a refreshed, natural-looking result.' },
+  { name: 'Sculptra®', href: '/treatments/sculptra/', text: 'A biostimulating injectable used to support gradual, natural-looking volume in the face and body.' },
+  { name: 'Restylane®', href: '/treatments/restylane/', text: 'A family of injectable fillers used in individualized plans for facial volume, contour and definition.' },
   { name: 'Ultherapy®', href: '/treatments/ultherapy/', text: 'Noninvasive focused ultrasound treatment designed to support gradual lifting and tightening.' },
   { name: 'RENU Cool Laser', href: '/treatments/coollaser/', text: 'Laser skin resurfacing for texture, tone, fine lines and visible sun damage with limited downtime.' },
-  { name: 'Microneedling', href: '/treatments/microneedling/', text: 'A collagen-supporting treatment for smoother-looking texture, pores and acne scarring.' }
+  { name: 'Microneedling', href: '/treatments/microneedling/', text: 'A collagen-supporting treatment for smoother-looking texture, pores and acne scarring.' },
+  { name: 'RENUlift™', href: '/treatments/renulift/', text: 'A nonsurgical thread lift designed to reposition the midface with no incisions.' },
+  { name: 'Body Tightening', href: '/treatments/tightening/', text: 'Personalized body sculpting and skin-tightening options reviewed during consultation.' }
 ];
 
 export function generateStaticParams() {
@@ -89,6 +93,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
   const faqs = [
     { q: `Does RENU offer the same treatments in ${location.city}?`, a: 'RENU offers its nonsurgical treatment menu at both clinics. Appointment availability and provider schedules can vary, so confirm your preferred location when booking.' },
     { q: 'Who performs laser and skin-tightening treatments?', a: 'RENU Cool Laser, Ultherapy® and Body Sculpting & Tightening are performed by a laser technician with over four years of experience who trained under Dr. Barrett.' },
+    { q: `Which communities does the ${location.city} clinic serve?`, a: `Patients commonly visit this clinic from ${location.serviceAreas.join(', ')} and nearby South Florida communities.` },
     { q: `How do I book the ${location.city} location?`, a: `Book online at any time or call the ${location.city} clinic at ${location.phone.replace('+1-', '')}.` }
   ];
   const breadcrumbs = breadcrumbJsonLd([
@@ -148,8 +153,9 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
 
       <section className="detail-related">
         <div className="detail-related__inner">
-          <span className="eyebrow">Popular Services</span>
-          <h2 className="detail-related__title">Treatments at the {location.city} clinic</h2>
+          <span className="eyebrow">Explore Your Options</span>
+          <h2 className="detail-related__title">Popular treatments at our {location.city} med spa</h2>
+          <p className="location-treatment-intro">Start with the concern or treatment you are researching. A consultation is used to review candidacy and determine which option, if any, fits your goals.</p>
           <div className="detail-related__grid">
             {FEATURED_TREATMENTS.map((treatment) => (
               <Link className="detail-related__card" href={treatment.href} key={treatment.href}>
@@ -168,6 +174,14 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
           <h2 className="section-title">Visit RENU in {location.city}</h2>
           <p className="section-sub">{content.directions}</p>
           <p className="section-sub">This location commonly serves patients from {location.serviceAreas.join(', ')} and nearby South Florida communities.</p>
+          <div className="location-map">
+            <iframe
+              title={`Map to RENU Medical Aesthetics in ${location.city}`}
+              src={`https://www.google.com/maps?q=${encodeURIComponent(`${location.street}, ${location.city}, FL ${location.zip}`)}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
         <aside className="split-body__aside">
           <div className="contact-panel">
@@ -175,7 +189,10 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
             <div className="contact-panel__row"><strong>Address</strong><span>{location.street}<br />{location.city}, FL {location.zip}</span></div>
             <div className="contact-panel__row"><strong>Phone</strong><a href={`tel:${location.phone}`}>{location.phone.replace('+1-', '')}</a></div>
             <div className="contact-panel__row"><strong>Hours</strong><span>Mon–Fri 9:00–5:00</span></div>
-            <div className="contact-panel__row"><a href={location.mapUrl} target="_blank" rel="noopener" className="contact-panel__link">Open in Google Maps →</a></div>
+            <div className="contact-panel__row contact-panel__row--links">
+              <a href={location.mapUrl} target="_blank" rel="noopener" className="contact-panel__link">Open this clinic in Google Maps →</a>
+              <Link href="/gallery/" className="contact-panel__link">See RENU patient reviews →</Link>
+            </div>
           </div>
         </aside>
       </section>

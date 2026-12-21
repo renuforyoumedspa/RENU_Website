@@ -484,6 +484,10 @@
     "destination": "/treatments/coollaser/"
   },
   {
+    "source": "/cool-peel-laser-under-eyes/blog",
+    "destination": "/cool-peel-before-after/"
+  },
+  {
     "source": "/cool-peel-laser-skin-rejuvenation",
     "destination": "/blog/cool-peel-laser-skin-rejuvenation/"
   },
@@ -1121,6 +1125,10 @@
   },
   {
     "source": "/sculptra-jupiter",
+    "destination": "/treatments/sculptra/"
+  },
+  {
+    "source": "/sculptra-butt-lift-guide",
     "destination": "/treatments/sculptra/"
   },
   {

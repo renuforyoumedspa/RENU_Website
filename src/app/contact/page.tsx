@@ -4,10 +4,11 @@ import ContactForm from '@/components/ContactForm';
 import { REVIEWS } from '@/data/site-data';
 import BookingLink from '@/components/BookingLink';
 import Link from '@/components/Link';
+import { LOCATIONS } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Contact & Locations: Stuart and Tequesta, FL',
-  description: 'Visit RENU Medical Aesthetics at 845 SE Osceola Street, Stuart, FL 34994 or 304 Tequesta Drive, Suite 300, Tequesta, FL 33469. Stuart 772-266-4450, Tequesta 561-406-6123.',
+  title: { absolute: 'Contact RENU: Stuart & Tequesta, FL' },
+  description: 'Contact RENU in Stuart or Tequesta, FL. Find clinic addresses, phone numbers, directions and online booking.',
   alternates: { canonical: '/contact/' }
 };
 
@@ -16,13 +17,16 @@ function formatReviewLine(review: { count: number; rating: number }) {
 }
 
 export default function ContactPage() {
+  const stuart = LOCATIONS.find((location) => location.id === 'stuart')!;
+  const tequesta = LOCATIONS.find((location) => location.id === 'tequesta')!;
+
   return (
     <>
       <section className="page-header page-header--dark">
         <div className="page-header__inner">
           <span className="page-header__eyebrow">Contact Us</span>
-          <h1 className="page-header__title">Two clinics, twenty minutes apart.</h1>
-          <p className="page-header__lead">Same team, same physician, same treatments at both locations. Call or text <a href="tel:5614066123">561-406-6123</a>, or send a message below.</p>
+          <h1 className="page-header__title">Visit RENU in Stuart or Tequesta.</h1>
+          <p className="page-header__lead">Choose the South Florida clinic that is most convenient for you. Call or text <a href="tel:5614066123">561-406-6123</a>, or send a message below.</p>
         </div>
       </section>
 
@@ -39,7 +43,7 @@ export default function ContactPage() {
             <div className="location-card__actions">
               <BookingLink className="btn btn--primary">Book Online</BookingLink>
               <Link href="/locations/stuart/" className="btn btn--secondary">Stuart Clinic</Link>
-              <a href="https://www.google.com/maps/search/?api=1&query=845+Southeast+Osceola+Street%2C+Stuart%2C+FL+34994" target="_blank" rel="noopener" className="btn btn--secondary">Directions</a>
+              <a href={stuart.mapUrl} target="_blank" rel="noopener" className="btn btn--secondary">Directions</a>
             </div>
           </div>
         </article>
@@ -56,7 +60,7 @@ export default function ContactPage() {
             <div className="location-card__actions">
               <BookingLink className="btn btn--primary">Book Online</BookingLink>
               <Link href="/locations/tequesta/" className="btn btn--secondary">Tequesta Clinic</Link>
-              <a href="https://www.google.com/maps/search/?api=1&query=304+Tequesta+Drive+Suite+300%2C+Tequesta%2C+FL+33469" target="_blank" rel="noopener" className="btn btn--secondary">Directions</a>
+              <a href={tequesta.mapUrl} target="_blank" rel="noopener" className="btn btn--secondary">Directions</a>
             </div>
           </div>
         </article>
