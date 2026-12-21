@@ -32,7 +32,7 @@ export const STATIC_BLOG_POSTS: BlogPost[] = [{
   title: 'Best Med Spa Treatments to Book Before Season in Palm Beach & Martin County',
   description: 'A practical, consultation-first guide to planning skin, injectable and facial treatments before a busy social season in Palm Beach and Martin County.',
   pubDate: '2026-12-21T18:45:00.000Z',
-  _updatedAt: '2026-12-21T18:45:00.000Z',
+  _updatedAt: '2026-12-21T19:05:00.000Z',
   tags: ['Seasonal treatment planning', 'Palm Beach County', 'Martin County', 'Medical aesthetics'],
   draft: false,
   body: [
@@ -41,6 +41,19 @@ export const STATIC_BLOG_POSTS: BlogPost[] = [{
     ]),
     p('intro-2', [
       'At RENU, the consultation comes before the treatment choice. Your provider reviews your goals, treatment history, relevant health information and the areas you want to address. That conversation helps separate options that may fit your priorities from treatments that are unlikely to be useful for you. It also gives you a chance to discuss aftercare, sun exposure, travel and any important dates before you book.'
+    ]),
+
+    h2('timing-heading', 'How far ahead to book'),
+    p('timing-1', [
+      'Use RENU’s current treatment-page timing as a planning starting point: ',
+      { text: 'Ultherapy', href: '/treatments/ultherapy/' },
+      ' results build over about 4–12 weeks; ',
+      { text: 'RENU Cool Laser', href: '/treatments/coollaser/' },
+      ' involves about 3–5 days of downtime while results continue over 4–12 weeks; ',
+      { text: 'lip filler', href: '/treatments/lips/' },
+      ' settles over about 3–14 days; and the ',
+      { text: 'Brow Lift', href: '/treatments/browlift/' },
+      ' page lists about 2–3 days of downtime. For every other treatment—or if you are combining services—ask at your consultation. These are planning ranges, not guarantees; your provider should confirm timing for your health, treatment plan and event date.'
     ]),
 
     h2('goal-heading', 'Start with the result you want—not a treatment trend'),
