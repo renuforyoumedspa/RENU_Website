@@ -33,6 +33,11 @@ export const LOCATIONS = [
     cid: '18323830145247005799',
     latitude: 27.1986882,
     longitude: -80.2387252,
+    socialProfiles: [
+      'https://www.facebook.com/RENUMedicalAestheticsStuart/',
+      'https://www.instagram.com/renumedicalaesthetics/',
+      'https://x.com/renumedical1'
+    ],
     serviceAreas: ['Stuart', 'Palm City', 'Jensen Beach', 'Port St. Lucie', 'Hobe Sound', 'Martin County']
   },
   {
@@ -50,6 +55,13 @@ export const LOCATIONS = [
     cid: '221544828306673121',
     latitude: 26.9581652,
     longitude: -80.089033,
+    socialProfiles: [
+      'https://www.facebook.com/RENUMedicalAestheticsTequesta/',
+      'https://www.instagram.com/renumedicalaesthetics/',
+      'https://www.linkedin.com/company/renu-medical-aesthetics',
+      'https://www.tiktok.com/@renumedicalaesthetics',
+      'https://x.com/renumedical1'
+    ],
     serviceAreas: ['Tequesta', 'Jupiter', 'Palm Beach Gardens', 'Hobe Sound']
   }
 ] as const;
@@ -104,8 +116,12 @@ export function siteJsonLd() {
         areaServed: areaServedJsonLd(SERVICE_AREA),
         department: LOCATIONS.map((l) => ({ '@id': `${SITE_URL}/#${l.id}` })),
         sameAs: [
-          'https://www.facebook.com/RENUMedical/',
-          'https://www.instagram.com/renutequesta/',
+          'https://www.facebook.com/RENUMedicalAestheticsStuart/',
+          'https://www.facebook.com/RENUMedicalAestheticsTequesta/',
+          'https://www.instagram.com/renumedicalaesthetics/',
+          'https://www.linkedin.com/company/renu-medical-aesthetics',
+          'https://www.tiktok.com/@renumedicalaesthetics',
+          'https://x.com/renumedical1',
           'https://www.yelp.com/biz/renu-medical-aesthetics-stuart',
           'https://www.threads.com/@renutequesta'
         ]
@@ -116,7 +132,7 @@ export function siteJsonLd() {
         name: l.name,
         url: abs(l.path),
         hasMap: l.mapUrl,
-        sameAs: [l.mapUrl],
+        sameAs: [l.mapUrl, ...l.socialProfiles],
         telephone: l.phone,
         image: abs(DEFAULT_OG_IMAGE),
         parentOrganization: { '@id': ORG_ID },
@@ -163,7 +179,7 @@ export function locationJsonLd(locationId: (typeof LOCATIONS)[number]['id']) {
     telephone: location.phone,
     email: EMAIL,
     hasMap: location.mapUrl,
-    sameAs: [location.mapUrl],
+    sameAs: [location.mapUrl, ...location.socialProfiles],
     parentOrganization: { '@id': ORG_ID },
     address: {
       '@type': 'PostalAddress',
