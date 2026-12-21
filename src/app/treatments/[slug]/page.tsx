@@ -97,10 +97,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     microneedling: ['coollaser', 'plasmapen', 'ultherapy'],
     necklift: ['ultherapy', 'renulift', 'radiesse'],
     plasmapen: ['coollaser', 'ultherapy', 'microneedling'],
-    radiesse: ['sculptra', 'restylane', 'renulift'],
+    radiesse: ['sculptra', 'necklift', 'kybella'],
     renulift: ['browlift', 'necklift', 'ultherapy'],
     restylane: ['lyft', 'lips', 'radiesse'],
-    sculptra: ['radiesse', 'buttlift', 'renulift'],
+    sculptra: ['radiesse', 'ultherapy', 'coollaser'],
     tightening: ['ultherapy', 'coollaser', 'sculptra'],
     xeomin: ['botox', 'dysport', 'lips']
   };

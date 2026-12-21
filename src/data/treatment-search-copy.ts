@@ -52,9 +52,9 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
     metaDescription: 'Restylane® Lyft consultations for cheek volume and facial definition, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   microneedling: {
-    searchName: 'Microneedling',
-    summary: 'Explore microneedling for uneven skin texture and the appearance of acne scars.',
-    metaDescription: 'Microneedling for uneven texture and the appearance of acne scars at RENU in Stuart and Tequesta, FL. Book a personalized consultation.'
+    searchName: 'Microneedling for Acne Scars & Texture',
+    summary: 'Microneedling supports collagen rebuilding to improve the appearance of acne scars, pores and uneven texture. Optional exosomes. Offered in Stuart and Tequesta, FL.',
+    metaDescription: 'Microneedling at RENU to improve the appearance of acne scars, enlarged pores and uneven texture, with optional exosomes. Stuart and Tequesta, FL.'
   },
   necklift: {
     searchName: 'Nonsurgical Neck Lift',
@@ -67,9 +67,9 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
     metaDescription: 'Explore Plasma Pen for thin, crepey skin and learn what to expect during consultation and recovery at RENU in Stuart and Tequesta, FL.'
   },
   radiesse: {
-    searchName: 'Radiesse® Filler',
+    searchName: 'Radiesse® for Jawline, Lower Face & Hands',
     summary: 'Learn about Radiesse®, a calcium-based filler used for facial contouring.',
-    metaDescription: 'Radiesse® consultations for facial contour and lower-face support, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
+    metaDescription: 'Radiesse® is a calcium-based biostimulating filler for jawline, lower-face contour and hand rejuvenation, performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   renulift: {
     searchName: 'RENUlift™ Nonsurgical Lift',
@@ -82,9 +82,9 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
     metaDescription: 'Restylane® dermal filler consultations for facial volume and definition, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   sculptra: {
-    searchName: 'Sculptra®',
-    summary: 'Explore Sculptra®, a biostimulating filler, and discuss your goals at a consultation.',
-    metaDescription: 'Sculptra® consultations for face and body contour goals, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
+    searchName: 'Sculptra® Collagen Stimulator',
+    summary: 'Sculptra® supports collagen rebuilding for gradual, natural-looking volume in the face and body. Offered in Stuart and Tequesta, FL.',
+    metaDescription: 'Sculptra® is a biostimulating injectable for gradual, natural-looking volume, performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   tightening: {
     searchName: 'Body Skin Tightening',
