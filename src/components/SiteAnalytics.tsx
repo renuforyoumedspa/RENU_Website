@@ -9,8 +9,10 @@ import {
   ANALYTICS_CONSENT_KEY,
   ANALYTICS_PREFERENCES_EVENT,
   getRenuPageGroup,
+  getRenuPageStage,
   trackRenuEvent,
-  trackRenuPageView
+  trackRenuPageView,
+  type RenuClickArea
 } from '@/lib/analytics';
 
 type Consent = 'unknown' | 'granted' | 'denied';
@@ -23,10 +25,18 @@ const measurementId = rawMeasurementId && /^G-[A-Z0-9]+$/.test(rawMeasurementId)
 function isSensitiveAftercarePath(pathname: string) {
   return pathname.includes('post-care-instructions');
 }
+function getClickArea(element: Element): RenuClickArea {
+  if (element.closest('.chrome-header')) return 'header';
+  if (element.closest('.chrome-sticky-bar')) return 'sticky_bar';
+  if (element.closest('.chrome-footer')) return 'footer';
+  if (element.closest('main')) return 'main';
+  return 'other';
+}
 
 export default function SiteAnalytics() {
   const pathname = usePathname();
   const pageGroup = useMemo(() => getRenuPageGroup(pathname), [pathname]);
+  const pageStage = useMemo(() => getRenuPageStage(pathname), [pathname]);
   const [consent, setConsent] = useState<Consent>('unknown');
   const analyticsReady = useRef(false);
 
@@ -47,8 +57,8 @@ export default function SiteAnalytics() {
 
   useEffect(() => {
     if (!measurementId || consent !== 'granted' || !analyticsReady.current || isSensitiveAftercarePath(pathname)) return;
-    trackRenuPageView(pageGroup);
-  }, [consent, pageGroup, pathname]);
+    trackRenuPageView(pageGroup, pageStage);
+  }, [consent, pageGroup, pageStage, pathname]);
 
   useEffect(() => {
     if (!measurementId || consent !== 'granted') {
@@ -75,7 +85,10 @@ export default function SiteAnalytics() {
     });
     analyticsReady.current = true;
     if (!isSensitiveAftercarePath(window.location.pathname)) {
-      trackRenuPageView(getRenuPageGroup(window.location.pathname));
+      trackRenuPageView(
+        getRenuPageGroup(window.location.pathname),
+        getRenuPageStage(window.location.pathname)
+      );
     }
   }, [consent]);
 
@@ -88,16 +101,48 @@ export default function SiteAnalytics() {
       const link = target.closest('a');
       if (!link) return;
 
+      const clickArea = getClickArea(link);
+
       if (link.href.startsWith('tel:')) {
         if (link.href.includes('7729191370')) return;
-        trackRenuEvent('phone_click');
+        trackRenuEvent('phone_click', { click_area: clickArea });
       } else if (link.href.startsWith(BOOKING_URL)) {
-        trackRenuEvent('booking_click');
+        trackRenuEvent('booking_click', { click_area: clickArea });
+      } else {
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin !== window.location.origin || isSensitiveAftercarePath(destination.pathname)) return;
+        trackRenuEvent('navigation_click', {
+          click_area: clickArea,
+          target_group: getRenuPageGroup(destination.pathname),
+          target_stage: getRenuPageStage(destination.pathname)
+        });
       }
     }
 
     document.addEventListener('click', recordConversion, { capture: true });
     return () => document.removeEventListener('click', recordConversion, { capture: true });
+  }, [consent, pathname]);
+
+  useEffect(() => {
+    if (!measurementId || consent !== 'granted' || isSensitiveAftercarePath(pathname)) return;
+
+    const reached = new Set<number>();
+    const thresholds = [25, 50, 75, 90] as const;
+    const recordScrollDepth = () => {
+      const total = document.documentElement.scrollHeight;
+      if (total <= 0) return;
+      const percent = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / total) * 100));
+      thresholds.forEach((threshold) => {
+        if (percent >= threshold && !reached.has(threshold)) {
+          reached.add(threshold);
+          trackRenuEvent('scroll_depth', { scroll_percent: threshold });
+        }
+      });
+    };
+
+    window.addEventListener('scroll', recordScrollDepth, { passive: true });
+    recordScrollDepth();
+    return () => window.removeEventListener('scroll', recordScrollDepth);
   }, [consent, pathname]);
 
   function chooseConsent(nextConsent: Exclude<Consent, 'unknown'>) {
@@ -142,4 +187,3 @@ export default function SiteAnalytics() {
     </>
   );
 }
-
