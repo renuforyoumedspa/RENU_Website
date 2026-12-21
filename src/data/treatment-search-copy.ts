@@ -4,10 +4,11 @@ type TreatmentInfo = Pick<Treatment, 'slug' | 'name' | 'blurb'>;
 
 // Short summaries for treatment cards and search results. The clinical
 // details on each treatment page are managed separately in Sanity.
-const COPY: Partial<Record<string, { searchName: string; summary: string; technician?: true }>> = {
+const COPY: Partial<Record<string, { searchName: string; summary: string; metaDescription?: string; technician?: true }>> = {
   botox: {
     searchName: 'Botox® for Facial Lines',
-    summary: 'Botox® is a prescription injectable that softens forehead lines, frown lines and crow’s feet. Offered by Dr. Valerie Barrett, MD at RENU in Stuart and Tequesta, FL.'
+    summary: 'Botox® is a prescription injectable that softens forehead lines, frown lines and crow’s feet. Offered by Dr. Valerie Barrett, MD at RENU in Stuart and Tequesta, FL.',
+    metaDescription: 'Botox® for forehead lines, frown lines and crow’s feet, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
   },
   browlift: {
     searchName: 'Nonsurgical Brow Lift',
@@ -20,6 +21,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; techni
   coollaser: {
     searchName: 'Cool Laser Skin Resurfacing',
     summary: 'RENU Cool Laser is a laser resurfacing treatment for uneven texture and tone, fine lines and sun damage, with about 3–5 days of downtime. Offered in Stuart and Tequesta, FL.',
+    metaDescription: 'Cool Laser resurfacing in Stuart and Tequesta, performed by a laser technician with over four years of experience who trained under Dr. Barrett.',
     technician: true
   },
   dysport: {
@@ -32,11 +34,13 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; techni
   },
   kybella: {
     searchName: 'Kybella® for Under-Chin Fat',
-    summary: 'Learn about Kybella® for fullness under the chin and what to discuss with your provider.'
+    summary: 'Learn about Kybella® for fullness under the chin and what to discuss with your provider.',
+    metaDescription: 'Kybella® for under-chin fullness, personally performed by Dr. Valerie Barrett at RENU in Stuart and Tequesta, FL.'
   },
   lips: {
     searchName: 'Lip Filler & Injections',
-    summary: 'Explore lip injections with a focus on lip shape, volume and definition.'
+    summary: 'Lip filler at RENU adds shape, volume and definition with a natural-looking result. Results show in 3–14 days and last about 3–12 months. Offered in Stuart and Tequesta, FL.',
+    metaDescription: 'Natural-looking lip filler for shape, volume and definition, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
   },
   lyft: {
     searchName: 'Restylane® Lyft Filler',
@@ -52,7 +56,8 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; techni
   },
   plasmapen: {
     searchName: 'Plasma Pen',
-    summary: 'Learn what to discuss at a Plasma Pen consultation, including skin concerns and recovery.'
+    summary: 'Learn what to discuss at a Plasma Pen consultation, including skin concerns and recovery.',
+    metaDescription: 'Explore Plasma Pen for thin, crepey skin and learn what to expect during consultation and recovery at RENU in Stuart and Tequesta, FL.'
   },
   radiesse: {
     searchName: 'Radiesse® Filler',
@@ -78,6 +83,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; techni
   ultherapy: {
     searchName: 'Ultherapy® Skin Tightening',
     summary: 'Learn about Ultherapy®, which uses focused ultrasound for skin tightening.',
+    metaDescription: 'Ultherapy® in Stuart and Tequesta, performed by a laser technician with over four years of experience who trained under Dr. Barrett.',
     technician: true
   },
   xeomin: {
@@ -97,8 +103,8 @@ export function treatmentSearchCopy(treatment: TreatmentInfo) {
   const name = copy?.searchName ?? treatment.name;
   return {
     title: `${name} in Stuart & Tequesta, FL | RENU`,
-    description: copy?.technician
+    description: copy?.metaDescription ?? (copy?.technician
       ? `${name} in Stuart and Tequesta, near Jupiter, FL, ${TECHNICIAN_CREDIT}.`
-      : `${treatmentSummary(treatment)} Visit RENU in Stuart or Tequesta, FL, near Jupiter and Palm Beach Gardens.`
+      : `${treatmentSummary(treatment)} Visit RENU in Stuart or Tequesta, FL, near Jupiter and Palm Beach Gardens.`)
   };
 }

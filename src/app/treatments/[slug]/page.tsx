@@ -83,7 +83,8 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const accordions = getDefaultAccordions(treatment);
   const relatedOverrides: Partial<Record<string, string[]>> = {
     ultherapy: ['coollaser', 'necklift', 'sculptra'],
-    coollaser: ['microneedling', 'ultherapy', 'sculptra']
+    coollaser: ['microneedling', 'ultherapy', 'sculptra'],
+    lips: ['restylane', 'lyft', 'botox']
   };
   const relatedSlugs = relatedOverrides[treatment.slug];
   const related = relatedSlugs
@@ -231,9 +232,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                     ? <PortableText value={treatment.body as never} />
                     : !isUltherapy && <p>{summary}</p>}
                 </div>
-                {/* Botox has a complete, treatment-specific body and FAQ set,
-                    so the four template explainer sections would only repeat it. */}
-                {treatment.slug !== 'botox' && (
+                {/* A complete treatment-specific body replaces the four short
+                    template explainers so patients do not have to read the same
+                    information twice. */}
+                {!treatment.body && (
                   <div className="detail-accordion">
                     {accordions.map((a, i) => (
                       <div className="detail-accordion__item" key={i}>
