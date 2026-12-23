@@ -242,7 +242,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       <section className="detail-hero">
         <div className="detail-hero__content">
           <span className="detail-hero__eyebrow">{treatment.areas.join(' / ')} · {treatment.techs.join(' / ')}</span>
-          <h1 className="detail-hero__title">{treatment.name}</h1>
+          <h1 className="detail-hero__title">{treatment.slug === 'botox' ? 'Botox® in Stuart & Tequesta, FL' : treatment.name}</h1>
           <p className="detail-hero__blurb">{treatment.blurb}</p>
           <div className="detail-hero__actions">
             <BookingLink className="btn btn--on-band">{treatment.cta}</BookingLink>

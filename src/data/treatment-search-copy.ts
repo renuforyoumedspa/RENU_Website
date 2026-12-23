@@ -6,7 +6,7 @@ type TreatmentInfo = Pick<Treatment, 'slug' | 'name' | 'blurb'>;
 // details on each treatment page are managed separately in Sanity.
 const COPY: Partial<Record<string, { searchName: string; summary: string; metaDescription?: string; technician?: true }>> = {
   botox: {
-    searchName: 'Botox® for Facial Lines',
+    searchName: 'Botox®',
     summary: 'Botox® is a prescription injectable that softens forehead lines, frown lines and crow’s feet. Offered by Dr. Valerie Barrett, MD at RENU in Stuart and Tequesta, FL.',
     metaDescription: 'Botox® for forehead lines, frown lines and crow’s feet, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.'
   },

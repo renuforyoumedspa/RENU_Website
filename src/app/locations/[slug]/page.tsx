@@ -156,6 +156,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
           <span className="eyebrow">Explore Your Options</span>
           <h2 className="detail-related__title">Popular treatments at our {location.city} med spa</h2>
           <p className="location-treatment-intro">Start with the concern or treatment you are researching. A consultation is used to review candidacy and determine which option, if any, fits your goals.</p>
+          <p className="location-treatment-intro">Looking for <Link href="/treatments/botox/">Botox in {location.city}</Link>? Dr. Barrett does injectable consults at this clinic.</p>
           <div className="detail-related__grid">
             {FEATURED_TREATMENTS.map((treatment) => (
               <Link className="detail-related__card" href={treatment.href} key={treatment.href}>
