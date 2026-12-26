@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const treatmentEntries: MetadataRoute.Sitemap = treatments.map((t) => ({
     url: `${SITE_URL}/treatments/${t.slug}/`,
-    lastModified: t.slug === 'botox' ? latestDate(['2026-12-23', t._updatedAt]) : t._updatedAt ? new Date(t._updatedAt) : undefined,
+    lastModified: ['lips', 'coollaser', 'ultherapy'].includes(t.slug) ? latestDate(['2026-12-26', t._updatedAt]) : t.slug === 'botox' ? latestDate(['2026-12-23', t._updatedAt]) : t._updatedAt ? new Date(t._updatedAt) : undefined,
     changeFrequency: 'monthly',
     priority: 0.8
   }));

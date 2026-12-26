@@ -103,6 +103,11 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
 
   const visitSteps = treatment.visitSteps?.length ? treatment.visitSteps.map((s) => s.text) : DEFAULT_VISIT_STEPS.map((s) => s.text);
   const isUltherapy = treatment.slug === 'ultherapy';
+  const localHeadings: Record<string, string> = {
+    botox: 'Botox® in Stuart & Tequesta, FL',
+    lips: 'Lip Filler in Stuart & Tequesta, FL',
+    coollaser: 'Cool Laser Skin Resurfacing in Stuart & Tequesta, FL',
+  };
   const sourceFaqs = treatment.faqs || [];
   const authoredFaqs = treatment.slug === 'renulift'
     ? [...RENU_LIFT_FAQS]
@@ -242,7 +247,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       <section className="detail-hero">
         <div className="detail-hero__content">
           <span className="detail-hero__eyebrow">{treatment.areas.join(' / ')} · {treatment.techs.join(' / ')}</span>
-          <h1 className="detail-hero__title">{treatment.slug === 'botox' ? 'Botox® in Stuart & Tequesta, FL' : treatment.name}</h1>
+          <h1 className="detail-hero__title">{localHeadings[treatment.slug] || treatment.name}</h1>
           <p className="detail-hero__blurb">{treatment.blurb}</p>
           <div className="detail-hero__actions">
             <BookingLink className="btn btn--on-band">{treatment.cta}</BookingLink>
@@ -318,6 +323,12 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                   ) : treatment.body
                     ? <PortableText value={treatment.body as never} />
                     : !isUltherapy && <p>{summary}</p>}
+                  {isUltherapy && (
+                    <section>
+                      <h3>Explore treatment and location guides</h3>
+                      <p>Read our <Link href="/blog/ultherapy-vs-facelift/">comparison of ultrasound skin tightening and surgical facelift</Link> or our <Link href="/blog/jupiter-residents-ask-where-can-ultherapy-be-performed/">guide for patients near Jupiter</Link>.</p>
+                    </section>
+                  )}
                   {treatment.slug === 'restylane' && (
                     <section>
                       <h3>Fillers for the jawline and jowls</h3>
@@ -390,6 +401,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
               )}
               {' '}There&apos;s no obligation to treat that day.
             </p>
+            {isUltherapy && <p className="detail-aside__note">Our Tequesta and Stuart clinics serve Jupiter, Palm Beach Gardens, Hobe Sound, Palm City and Jensen Beach.</p>}
           </aside>
         </div>
       </section>

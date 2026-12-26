@@ -4,7 +4,7 @@ import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import Link from '@/components/Link';
 import { relatedTreatmentSlugs } from '@/data/blog-related';
 import { resolveBeforeAfter } from '@/lib/before-after';
-import { SITE_NAME, abs, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo';
+import { SITE_NAME, abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
 import { imageSrc } from '@/sanity/lib/image';
 import { getAllTreatments, type BeforeAfterEntry, type BlogPost } from '@/sanity/lib/queries';
 import MedicalReview from '@/components/MedicalReview';
@@ -113,6 +113,19 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
     ? LASER_RESOURCES.filter((resource) => resource.href !== pagePath)
     : [];
   const bodyBlocks = Array.isArray(post.body) ? post.body : [];
+  const faqText = (key: string, style: string) => {
+    const block = bodyBlocks.find((item) => item?._key === key && item._type === 'block' && item.style === style);
+    return Array.isArray(block?.children)
+      ? block.children.map((span: { text?: string }) => span.text || '').join('')
+      : '';
+  };
+  const lipFaqs = post.slug === 'lip-filler-first-timers'
+    ? [0, 1, 2].map((i) => ({
+      q: faqText(`first-lip-faq-q${i}`, 'h3'),
+      a: faqText(`first-lip-faq-a${i}`, 'normal'),
+    })).filter(({ q, a }) => q && a)
+    : [];
+
   const structuredImages = [
     ...(heroSrc ? [{
       '@type': 'ImageObject',
@@ -182,6 +195,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleJsonLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
+      {lipFaqs.length === 3 && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(lipFaqs))} />}
       {medicalReviewData && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(medicalReviewData)} />}
 
       <nav className="detail-breadcrumb" aria-label="Breadcrumb">

@@ -94,7 +94,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   ultherapy: {
     searchName: 'Ultherapy® Skin Tightening',
-    summary: 'Learn about Ultherapy®, which uses focused ultrasound for skin tightening.',
+    summary: 'Focused ultrasound skin tightening for the face, chest and décolleté. Offered in Stuart and Tequesta, FL.',
     metaDescription: 'Ultherapy® in Stuart and Tequesta, performed by a laser technician with over four years of experience who trained under Dr. Barrett.',
     technician: true
   },
