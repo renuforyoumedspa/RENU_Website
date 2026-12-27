@@ -37,8 +37,8 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
     metaDescription: 'Explore hair restoration options for thinning at the part or temples at RENU in Stuart and Tequesta, FL. Start with a personalized consultation.'
   },
   kybella: {
-    searchName: 'Kybella® for Under-Chin Fat',
-    summary: 'Learn about Kybella® for fullness under the chin and what to discuss with your provider.',
+    searchName: 'Kybella® for Under-Chin Fullness',
+    summary: 'A prescription injectable for moderate to severe fullness under the chin in adults, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.',
     metaDescription: 'Kybella® for under-chin fullness, personally performed by Dr. Valerie Barrett at RENU in Stuart and Tequesta, FL.'
   },
   lips: {
@@ -48,7 +48,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   lyft: {
     searchName: 'Restylane® Lyft Filler',
-    summary: 'Learn about Restylane® Lyft for cheek volume and definition.',
+    summary: 'A firmer hyaluronic acid filler option for selected cheek-volume and definition goals. Consultations with Dr. Valerie Barrett in Stuart and Tequesta, FL.',
     metaDescription: 'Restylane® Lyft consultations for cheek volume and facial definition, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   microneedling: {
@@ -63,7 +63,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   plasmapen: {
     searchName: 'Plasma Pen',
-    summary: 'Learn what to discuss at a Plasma Pen consultation, including skin concerns and recovery.',
+    summary: 'Plasma energy is used to address thin, crepey skin on areas such as the eyelids, upper lip and neck. Consultations in Stuart and Tequesta, FL.',
     metaDescription: 'Explore Plasma Pen for thin, crepey skin and learn what to expect during consultation and recovery at RENU in Stuart and Tequesta, FL.'
   },
   radiesse: {
@@ -78,7 +78,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   restylane: {
     searchName: 'Restylane® Dermal Fillers',
-    summary: 'Compare Restylane® filler options for facial volume and definition.',
+    summary: 'Hyaluronic acid filler options for facial volume, folds and definition. Consultations with Dr. Valerie Barrett in Stuart and Tequesta, FL.',
     metaDescription: 'Restylane® dermal filler consultations for facial volume and definition, personally performed by Dr. Barrett in Stuart and Tequesta, FL.'
   },
   sculptra: {
@@ -88,7 +88,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   },
   tightening: {
     searchName: 'Body Skin Tightening',
-    summary: 'Explore energy-based skin tightening for loose skin after weight changes.',
+    summary: 'Energy-based skin tightening consultations for loose skin after weight changes in Stuart and Tequesta, FL.',
     metaDescription: 'Body skin tightening in Stuart and Tequesta, performed by a laser technician with over four years of experience who trained under Dr. Barrett.',
     technician: true
   },

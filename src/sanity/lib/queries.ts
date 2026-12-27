@@ -179,7 +179,8 @@ const REDIRECTED_BLOG_SLUGS = new Set([
   'jupiteresidents-wonder-botox-vs-dysport',
   'lip-filler-how-it-creats-perfict-pout',
   'choosing-an-aesthetic-practitioner-key-considerations',
-  'cool-peel-laser-slow-down-aging'
+  'cool-peel-laser-slow-down-aging',
+  'the-science-behind-ultherapy-tighten-your-skin'
 ]);
 
 const STATIC_BLOG_POST_BY_SLUG = new Map(STATIC_BLOG_POSTS.map((post) => [post.slug, post]));

@@ -34,7 +34,7 @@ const LOCATION_CONTENT: Record<LocationId, {
     directions: 'The Stuart clinic is located at 845 SE Osceola Street, Stuart, FL 34994. Use the directions link for the current route from your location.'
   },
   tequesta: {
-    metaTitle: 'Med Spa in Tequesta, FL',
+    metaTitle: 'Med Spa in Tequesta, FL, Near Jupiter',
     metaDescription: 'Visit physician-led RENU Medical Aesthetics in Tequesta, FL for personalized injectables, skin rejuvenation and nonsurgical treatments near Jupiter.',
     eyebrow: 'Tequesta Medical Spa',
     heading: 'Med spa in Tequesta, FL, with physician-led care.',

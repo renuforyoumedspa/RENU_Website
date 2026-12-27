@@ -107,6 +107,9 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     botox: 'Botox® in Stuart & Tequesta, FL',
     lips: 'Lip Filler in Stuart & Tequesta, FL',
     coollaser: 'Cool Laser Skin Resurfacing in Stuart & Tequesta, FL',
+    ultherapy: 'Ultherapy® Skin Tightening in Stuart & Tequesta, FL',
+    microneedling: 'Microneedling for Acne Scars & Texture in Stuart & Tequesta, FL',
+    kybella: 'Kybella® for Under-Chin Fullness in Stuart & Tequesta, FL',
   };
   const sourceFaqs = treatment.faqs || [];
   const authoredFaqs = treatment.slug === 'renulift'
@@ -215,7 +218,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     url: abs(pagePath),
     image: procedureImages.length ? procedureImages : undefined,
     procedureType: procedureType(treatment.techs),
-    bodyLocation: treatment.areas.join(', ')
+    bodyLocation: treatment.slug === 'kybella' ? 'Under the chin' : treatment.areas.join(', ')
   };
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -246,9 +249,9 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
 
       <section className="detail-hero">
         <div className="detail-hero__content">
-          <span className="detail-hero__eyebrow">{treatment.areas.join(' / ')} · {treatment.techs.join(' / ')}</span>
+          <span className="detail-hero__eyebrow">{treatment.slug === 'kybella' ? 'Face' : treatment.areas.join(' / ')} · {treatment.techs.join(' / ')}</span>
           <h1 className="detail-hero__title">{localHeadings[treatment.slug] || treatment.name}</h1>
-          <p className="detail-hero__blurb">{treatment.blurb}</p>
+          <p className="detail-hero__blurb">{treatment.slug === 'kybella' ? 'A prescription injectable for moderate to severe fullness under the chin in adults, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.' : treatment.blurb}</p>
           <div className="detail-hero__actions">
             <BookingLink className="btn btn--on-band">{treatment.cta}</BookingLink>
             <Link href="/find-my-treatment/" className="btn btn--ghost-on-band">Is this right for me?</Link>

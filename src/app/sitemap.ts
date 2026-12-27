@@ -7,12 +7,12 @@ import { SITE_URL } from '@/lib/seo';
 // URL that redirects is treated by Google as a mistake.
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly'; lastModified: string }[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly', lastModified: '2026-12-15' },
-  { path: '/treatments/', priority: 0.9, changeFrequency: 'weekly', lastModified: '2026-12-08' },
+  { path: '/treatments/', priority: 0.9, changeFrequency: 'weekly', lastModified: '2026-12-27' },
   { path: '/about/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-15' },
   { path: '/contact/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: '/locations/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: '/locations/stuart/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-23' },
-  { path: '/locations/tequesta/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-23' },
+  { path: '/locations/tequesta/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-27' },
   { path: '/events/', priority: 0.8, changeFrequency: 'weekly', lastModified: '2026-12-20' },
   { path: '/gallery/', priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-09-30' },
   { path: '/find-my-treatment/', priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-09-30' },
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const treatmentEntries: MetadataRoute.Sitemap = treatments.map((t) => ({
     url: `${SITE_URL}/treatments/${t.slug}/`,
-    lastModified: ['lips', 'coollaser', 'ultherapy'].includes(t.slug) ? latestDate(['2026-12-26', t._updatedAt]) : t.slug === 'botox' ? latestDate(['2026-12-23', t._updatedAt]) : t._updatedAt ? new Date(t._updatedAt) : undefined,
+    lastModified: ['ultherapy', 'microneedling', 'kybella', 'restylane', 'lyft', 'plasmapen', 'tightening', 'lips'].includes(t.slug) ? latestDate(['2026-12-27', t._updatedAt]) : t.slug === 'coollaser' ? latestDate(['2026-12-26', t._updatedAt]) : t.slug === 'botox' ? latestDate(['2026-12-23', t._updatedAt]) : t._updatedAt ? new Date(t._updatedAt) : undefined,
     changeFrequency: 'monthly',
     priority: 0.8
   }));
@@ -49,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // The blog index only goes in once there's something on it.
-  const blogIndexEntry: MetadataRoute.Sitemap = posts.length ? [{ url: `${SITE_URL}/blog/`, lastModified: latestDate(['2026-12-21', ...posts.map((p) => p._updatedAt || p.pubDate)]), changeFrequency: 'weekly', priority: 0.6 }] : [];
+  const blogIndexEntry: MetadataRoute.Sitemap = posts.length ? [{ url: `${SITE_URL}/blog/`, lastModified: latestDate(['2026-12-27', ...posts.map((p) => p._updatedAt || p.pubDate)]), changeFrequency: 'weekly', priority: 0.6 }] : [];
 
   return [...staticEntries, ...treatmentEntries, ...blogIndexEntry, ...blogEntries];
 }

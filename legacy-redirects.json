@@ -1301,7 +1301,7 @@
   },
   {
     "source": "/the-science-behind-ultherapy-tighten-your-skin",
-    "destination": "/blog/the-science-behind-ultherapy-tighten-your-skin/"
+    "destination": "/treatments/ultherapy/"
   },
   {
     "source": "/tighten-skin-jupiter-port-st-lucie",
@@ -1502,5 +1502,9 @@
   {
     "source": "/blog/5-surprising-long-term-effects-of-botox-jupiter-and-stuart-need-to-know",
     "destination": "/blog/jupiter-and-stuart-residents-wonder-botox-vs-dysport-vs-xeomin/"
+  },
+  {
+    "source": "/blog/the-science-behind-ultherapy-tighten-your-skin",
+    "destination": "/treatments/ultherapy/"
   }
 ]
