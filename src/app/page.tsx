@@ -8,6 +8,7 @@ import BookingLink from '@/components/BookingLink';
 import GalleryMasonry from '@/components/GalleryMasonry';
 import AgeInReverseCarousel, { type CarouselSlide } from '@/components/AgeInReverseCarousel';
 import { MOST_RECOMMENDED } from '@/data/recommended';
+import { LOCATIONS } from '@/lib/seo';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' }
@@ -38,7 +39,7 @@ export default async function HomePage() {
   // "2017–2025" → 8 years apart (only when the field holds two years).
   const yearsApart = (t?: string) => { const m = t?.match(/(\d{4})\D+(\d{4})/); return m ? Math.abs(+m[2] - +m[1]) || undefined : undefined; };
   const ageInReverse: CarouselSlide[] = ageInReverseSlides
-    .map((s) => ({ key: s.key, src: imageSrc(s.photo) || '', alt: s.alt || `Before and after photos of a RENU patient${s.timeframe ? `, ${s.timeframe}` : ''}`, timeframe: s.timeframe, yearsApart: yearsApart(s.timeframe), treatments: s.treatments }))
+    .map((s) => ({ key: s.key, src: imageSrc(s.photo) || '', alt: s.alt || `Before and after photos of a RENU patient${s.timeframe ? `, ${s.timeframe}` : ''}`, timeframe: s.timeframe, yearsApart: yearsApart(s.timeframe), treatments: s.treatments.map((t) => t.slug === 'kybella' ? { ...t, name: 'Kybella®', blurb: 'A prescription injectable for moderate to severe fullness under the chin in adults.' } : t) }))
     .filter((s) => s.src);
 
   return (
@@ -202,6 +203,24 @@ export default async function HomePage() {
 
           <div className="ba-footer">
             <Link href="/gallery/" className="btn btn--secondary">View the full gallery</Link>
+          </div>
+        </div>
+      </section>
+      <section className="section section--bg-surface" aria-labelledby="home-locations-heading">
+        <div className="container">
+          <div className="section-head section-head--center">
+            <span className="eyebrow">Visit us</span>
+            <h2 className="section-title" id="home-locations-heading">Two clinics: Stuart and Tequesta</h2>
+          </div>
+          <div className="home-location-grid">
+            {LOCATIONS.map((location) => (
+              <article key={location.id} className="contact-panel">
+                <h3><Link href={location.path}>{location.id === 'stuart' ? 'Med spa in Stuart, FL' : 'Med spa in Tequesta, FL, near Jupiter'}</Link></h3>
+                <p className="location-card__address">{location.street}, {location.city}, FL {location.zip}</p>
+                <p className="location-card__meta"><a href={`tel:${location.phone}`}>{location.phone.replace(/^\+1-(\d{3})-(\d{3})-(\d{4})$/, '($1) $2-$3')}</a></p>
+                <Link className="btn btn--secondary" href={location.path}>Visit the {location.city} clinic</Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>

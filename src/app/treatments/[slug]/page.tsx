@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description,
       url: `/treatments/${treatment.slug}/`,
-      images: image ? [{ url: image, width: 1536, height: 1024, alt: treatment.name }] : undefined
+      images: image ? [{ url: image, width: 1536, height: 1024, alt: treatment.slug === 'kybella' ? 'Kybella®' : treatment.name }] : undefined
     }
   };
 }
@@ -102,6 +102,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   if (!treatment) notFound();
 
   const visitSteps = treatment.visitSteps?.length ? treatment.visitSteps.map((s) => s.text) : DEFAULT_VISIT_STEPS.map((s) => s.text);
+  const displayName = treatment.slug === 'kybella' ? 'Kybella®' : treatment.name;
   const isUltherapy = treatment.slug === 'ultherapy';
   const localHeadings: Record<string, string> = {
     botox: 'Botox® in Stuart & Tequesta, FL',
@@ -110,6 +111,19 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     ultherapy: 'Ultherapy® Skin Tightening in Stuart & Tequesta, FL',
     microneedling: 'Microneedling for Acne Scars & Texture in Stuart & Tequesta, FL',
     kybella: 'Kybella® for Under-Chin Fullness in Stuart & Tequesta, FL',
+    dysport: 'Dysport® Injections in Stuart & Tequesta, FL',
+    xeomin: 'Xeomin® for Facial Lines in Stuart & Tequesta, FL',
+    sculptra: 'Sculptra® Collagen Stimulator in Stuart & Tequesta, FL',
+    radiesse: 'Radiesse® for Jawline, Lower Face & Hands in Stuart & Tequesta, FL',
+    necklift: 'Non-Surgical Neck Lift in Stuart & Tequesta, FL',
+    browlift: 'Non-Surgical Thread Brow Lift in Stuart & Tequesta, FL',
+    renulift: 'RENUlift™ Thread Lift in Stuart & Tequesta, FL',
+    restylane: 'Restylane® Dermal Fillers in Stuart & Tequesta, FL',
+    lyft: 'Restylane® Lyft Filler in Stuart & Tequesta, FL',
+    hair: 'Hair Restoration in Stuart & Tequesta, FL',
+    plasmapen: 'Plasma Pen in Stuart & Tequesta, FL',
+    tightening: 'Body Skin Tightening in Stuart & Tequesta, FL',
+    buttlift: 'Nonsurgical Butt Lift in Stuart & Tequesta, FL',
   };
   const sourceFaqs = treatment.faqs || [];
   const authoredFaqs = treatment.slug === 'renulift'
@@ -172,8 +186,8 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     ...(heroImageSrc ? [{
       '@type': 'ImageObject',
       contentUrl: abs(heroImageSrc),
-      name: treatment.name,
-      caption: treatment.name
+      name: displayName,
+      caption: displayName
     }] : []),
     ...realBeforeAfters.flatMap(({ entry, resolved }, index) => {
       const timeframe = entry.timeframe ? ` — ${entry.timeframe}` : '';
@@ -181,8 +195,8 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
         return [{
           '@type': 'ImageObject',
           contentUrl: abs(resolved.src),
-          name: `${treatment.name} before and after result ${index + 1}`,
-          caption: `${treatment.name} patient result${timeframe}`
+          name: `${displayName} before and after result ${index + 1}`,
+          caption: `${displayName} patient result${timeframe}`
         }];
       }
       if (resolved.mode === 'separate') {
@@ -190,14 +204,14 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
           {
             '@type': 'ImageObject',
             contentUrl: abs(resolved.beforeSrc),
-            name: `${treatment.name} before result ${index + 1}`,
-            caption: `${treatment.name} patient before${timeframe}`
+            name: `${displayName} before result ${index + 1}`,
+            caption: `${displayName} patient before${timeframe}`
           },
           {
             '@type': 'ImageObject',
             contentUrl: abs(resolved.afterSrc),
-            name: `${treatment.name} after result ${index + 1}`,
-            caption: `${treatment.name} patient after${timeframe}`
+            name: `${displayName} after result ${index + 1}`,
+            caption: `${displayName} patient after${timeframe}`
           }
         ];
       }
@@ -213,7 +227,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     '@context': 'https://schema.org',
     '@type': 'MedicalProcedure',
     '@id': procedureId,
-    name: treatment.name,
+    name: displayName,
     description: procedureDescription,
     url: abs(pagePath),
     image: procedureImages.length ? procedureImages : undefined,
@@ -223,13 +237,13 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Treatments', path: '/treatments/' },
-    { name: treatment.name, path: `/treatments/${treatment.slug}/` }
+    { name: displayName, path: `/treatments/${treatment.slug}/` }
   ]);
   const faqData = faqJsonLd(faqs);
   const medicalReviewData = medicalReviewWebPageJsonLd({
     review: treatment.medicalReview,
     pagePath,
-    name: treatment.name,
+    name: displayName,
     description: procedureDescription,
     mainEntityId: procedureId
   });
@@ -244,22 +258,22 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       <nav className="detail-breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link> <span className="detail-breadcrumb__sep">/</span>
         <Link href="/treatments/">Treatments</Link> <span className="detail-breadcrumb__sep">/</span>
-        <span className="detail-breadcrumb__current">{treatment.name}</span>
+        <span className="detail-breadcrumb__current">{displayName}</span>
       </nav>
 
       <section className="detail-hero">
         <div className="detail-hero__content">
           <span className="detail-hero__eyebrow">{treatment.slug === 'kybella' ? 'Face' : treatment.areas.join(' / ')} · {treatment.techs.join(' / ')}</span>
-          <h1 className="detail-hero__title">{localHeadings[treatment.slug] || treatment.name}</h1>
+          <h1 className="detail-hero__title">{localHeadings[treatment.slug] || displayName}</h1>
           <p className="detail-hero__blurb">{treatment.slug === 'kybella' ? 'A prescription injectable for moderate to severe fullness under the chin in adults, personally performed by Dr. Valerie Barrett in Stuart and Tequesta, FL.' : treatment.blurb}</p>
           <div className="detail-hero__actions">
-            <BookingLink className="btn btn--on-band">{treatment.cta}</BookingLink>
+            <BookingLink className="btn btn--on-band">{treatment.slug === 'dysport' ? 'Book a Dysport consult' : treatment.cta}</BookingLink>
             <Link href="/find-my-treatment/" className="btn btn--ghost-on-band">Is this right for me?</Link>
           </div>
         </div>
         <div className="detail-hero__media">
           {heroImageSrc ? (
-            <Image src={heroImageSrc} alt={treatment.name} fill sizes="(min-width: 780px) 50vw, 100vw" priority />
+            <Image src={heroImageSrc} alt={displayName} fill sizes="(min-width: 780px) 50vw, 100vw" priority />
           ) : (
             <span className="detail-placeholder-caption">treatment hero image</span>
           )}
@@ -288,13 +302,13 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                     className={`detail-treats__media${realBeforeAfters.length > 0 ? ' detail-treats__media--has-results' : ''}`}
                     style={treatment.contentImageDims ? { aspectRatio: `${treatment.contentImageDims.width} / ${treatment.contentImageDims.height}` } : undefined}
                   >
-                    <Image src={contentImageSrc} alt={treatment.contentImageAlt || treatment.name} fill sizes="(min-width: 780px) 480px, 90vw" />
+                    <Image src={contentImageSrc} alt={treatment.slug === 'kybella' ? 'Kybella® under-chin area, before and after' : treatment.contentImageAlt || displayName} fill sizes="(min-width: 780px) 480px, 90vw" />
                   </div>
                   {realBeforeAfters.length > 0 && (
                     <Link className="detail-results-card" href="#before-after-results">
                       <span className="detail-results-card__eyebrow">More Before &amp; After Photos</span>
                       <span className="detail-results-card__title">
-                        See {realBeforeAfters.length} more {treatment.name} {realBeforeAfters.length === 1 ? 'result' : 'results'}
+                        See {realBeforeAfters.length} more {displayName} {realBeforeAfters.length === 1 ? 'result' : 'results'}
                       </span>
                       <span className="detail-results-card__note">Tap to jump to the full gallery, or keep scrolling.</span>
                       <span className="detail-results-card__button">View Results <span aria-hidden="true">↓</span></span>
@@ -324,7 +338,18 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                       </section>
                     </>
                   ) : treatment.body
-                    ? <PortableText value={treatment.body as never} />
+                    ? <PortableText value={treatment.body as never} components={{
+                        block: {
+                          normal: ({ children, value }) => (
+                            <p>
+                              {children}
+                              {treatment.slug === 'microneedling' && value.children?.some((span) => typeof span.text === 'string' && span.text.startsWith('Microneedling creates controlled micro-injuries')) && (
+                                <> Read our <Link href="/blog/microneedling-vs-cool-laser/">microneedling vs. Cool Laser comparison</Link> to prepare for your consultation.</>
+                              )}
+                            </p>
+                          )
+                        }
+                      }} />
                     : !isUltherapy && <p>{summary}</p>}
                   {isUltherapy && (
                     <section>
@@ -386,7 +411,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
           </div>
 
           <aside className="detail-aside">
-            <span className="detail-aside__eyebrow">Book {treatment.name}</span>
+            <span className="detail-aside__eyebrow">Book {displayName}</span>
             <h2 className="detail-aside__title">Pick a time online</h2>
             <div className="detail-aside__actions">
               <BookingLink>Book Online</BookingLink>
@@ -433,7 +458,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
       <section className="detail-ba" id="before-after-results">
         <div className="detail-ba__inner">
           <div className="detail-ba__header">
-            <h2 className="detail-ba__title">{treatment.name} before &amp; after</h2>
+            <h2 className="detail-ba__title">{displayName} before &amp; after</h2>
           </div>
           <div className="detail-ba__grid">
             {realBeforeAfters.map(({ entry, resolved }, i) => {
@@ -443,15 +468,15 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                 <figure className="detail-ba__item" key={i}>
                   {resolved.mode === 'paired' ? (
                     <div className="detail-ba__pair detail-ba__pair--paired">
-                      <Image src={resolved.src} alt={`${treatment.name} before and after${altSuffix}`} fill sizes="(min-width: 1080px) 33vw, (min-width: 700px) 50vw, 100vw" />
+                      <Image src={resolved.src} alt={`${displayName} before and after${altSuffix}`} fill sizes="(min-width: 1080px) 33vw, (min-width: 700px) 50vw, 100vw" />
                     </div>
                   ) : resolved.mode === 'separate' ? (
                     <div className="detail-ba__pair">
                       <div className="detail-ba__half detail-ba__half--before">
-                        <Image src={resolved.beforeSrc} alt={`${treatment.name} before${altSuffix}`} fill sizes="(min-width: 1080px) 17vw, (min-width: 700px) 25vw, 50vw" />
+                        <Image src={resolved.beforeSrc} alt={`${displayName} before${altSuffix}`} fill sizes="(min-width: 1080px) 17vw, (min-width: 700px) 25vw, 50vw" />
                       </div>
                       <div className="detail-ba__half detail-ba__half--after">
-                        <Image src={resolved.afterSrc} alt={`${treatment.name} after${altSuffix}`} fill sizes="(min-width: 1080px) 17vw, (min-width: 700px) 25vw, 50vw" />
+                        <Image src={resolved.afterSrc} alt={`${displayName} after${altSuffix}`} fill sizes="(min-width: 1080px) 17vw, (min-width: 700px) 25vw, 50vw" />
                       </div>
                     </div>
                   ) : null}
@@ -504,7 +529,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
 
       {hasRelatedSeminars && (
         <EventPromo
-          heading={`Learn about ${treatment.name} at a RENU seminar`}
+          heading={`Learn about ${displayName} at a RENU seminar`}
           copy="See when our next physician-led Sip & Talk is scheduled in Tequesta or Stuart, and bring your questions for the RENU team."
         />
       )}
@@ -521,6 +546,9 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                     <>{f.a.split('Ultherapy')[0]}<Link href="/treatments/ultherapy/">Ultherapy</Link>{f.a.split('Ultherapy')[1]}</>
                   ) : f.a}
                 </p>
+                {treatment.slug === 'coollaser' && f.q === 'What can Cool Laser treat?' && (
+                  <p>Compare the two options in our <Link href="/blog/microneedling-vs-cool-laser/">microneedling vs. Cool Laser guide</Link>.</p>
+                )}
               </details>
             ))}
           </div>

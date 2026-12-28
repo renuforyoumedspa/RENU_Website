@@ -2190,6 +2190,7 @@ input { font-family: inherit; }
 .location-card__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .location-card__actions .btn { min-width: 0; }
 
+.home-location-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 26px; }
 .contact-panel { background: var(--renu-ivory); padding: 28px; display: flex; flex-direction: column; gap: 20px; border-radius: 22px; }
 .contact-panel h3 { font-family: var(--font-display); font-size: 20px; margin: 0; }
 .contact-panel__row strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--renu-taupe-deep); margin-bottom: 4px; }

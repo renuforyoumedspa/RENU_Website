@@ -141,4 +141,67 @@ export const STATIC_BLOG_POSTS: BlogPost[] = [{
       ' to create a patient-specific plan before making treatment decisions.'
     ])
   ]
+}, {
+  _id: 'static-microneedling-vs-cool-laser',
+  slug: 'microneedling-vs-cool-laser',
+  title: 'Microneedling vs. Cool Laser in Stuart & Tequesta, FL',
+  description: "Comparing microneedling and RENU Cool Laser resurfacing? Here's how they differ, what each focuses on, and how RENU helps you pick, in Stuart and Tequesta, FL.",
+  pubDate: '2026-12-28T12:46:00.000Z',
+  _updatedAt: '2026-12-28T12:46:00.000Z',
+  tags: ['Microneedling', 'Cool Laser', 'Stuart', 'Tequesta'],
+  draft: false,
+  body: [
+    p('compare-intro', [
+      'Microneedling and RENU Cool Laser both address the appearance of skin texture, but they use different approaches. If you are comparing them for acne scars, enlarged-looking pores, uneven tone or fine lines, start by identifying the concern you most want to address. The name of a treatment alone does not determine whether it suits your skin. At a RENU consultation, your provider can compare the options against your individual goals and skin condition.'
+    ]),
+    h2('compare-approach', 'How are the two treatments different?'),
+    p('compare-needling', [
+      { text: 'Microneedling', href: '/treatments/microneedling/' },
+      ' uses very fine needles to create controlled micro-injuries in the skin. This controlled response supports collagen rebuilding and may improve the appearance of texture concerns. The treatment plan is individualized to the area being treated, your skin condition and the goals you discuss during consultation.'
+    ]),
+    p('compare-laser', [
+      { text: 'RENU Cool Laser', href: '/treatments/coollaser/' },
+      ' is a laser resurfacing treatment. It delivers controlled laser energy to precise areas of the skin, encouraging cell turnover and the skin’s natural collagen response. The settings are customized to the patient’s skin, treatment area and goals. It is a different approach from microneedling, so the two should not be treated as interchangeable simply because both address texture.'
+    ]),
+    h2('compare-goals', 'Which skin concerns are you hoping to address?'),
+    p('compare-needling-goals', [
+      'RENU’s microneedling treatment information focuses on acne scars, enlarged-looking pores and uneven texture. If those concerns brought you to the site, look at which areas bother you most and how you would describe the changes you hope to see. A consultation helps determine whether microneedling is an appropriate option for the appearance of your skin. Individual results vary.'
+    ]),
+    p('compare-laser-goals', [
+      'The Cool Laser treatment information focuses on uneven texture and tone, fine lines, wrinkles, visible sun damage and the appearance of certain acne scars. It lists the face, chest and décolleté, as well as selected areas of the body, as possible treatment areas. Your consultation determines which areas and settings may be appropriate for you. If uneven tone and texture are both priorities, explain which concern matters more to you.'
+    ]),
+    p('compare-overlap', [
+      'There is an overlap in the concerns these treatments address. Acne scars or rough-looking texture alone do not tell you which one to choose. Bring a description of your main concern, any previous treatments you have had and the questions you want answered. Ask your provider what each option is intended to address and what it is not intended to change.'
+    ]),
+    h2('compare-recovery', 'What should you ask about recovery and aftercare?'),
+    p('compare-recovery-1', [
+      'Recovery considerations are part of choosing a treatment. Ask what to expect for your skin and what treatment-specific aftercare you would need to follow. RENU’s ',
+      { text: 'laser resurfacing recovery guide', href: '/cool-peel-recovery-day-by-day/' },
+      ' and ',
+      { text: 'microneedling healing and warning-sign guide', href: '/microneedling-ruined-my-skin/' },
+      ' offer context for the questions you can bring to your consultation. General reading does not replace the guidance given for your individual treatment.'
+    ]),
+    p('compare-recovery-2', [
+      'RENU reviews active breakouts or a suspected skin infection before microneedling. Be open about your treatment history and relevant health information. Tell your provider if your skin has reacted unexpectedly to a previous treatment, and ask whom to contact with concerns afterward. Your provider can explain the proposed plan, expected benefits, alternatives and possible risks before you decide whether to proceed.'
+    ]),
+    h2('compare-provider', 'How does RENU help you choose?'),
+    p('compare-provider-1', [
+      'RENU Cool Laser is performed by a laser technician with over four years of experience who trained under Dr. Barrett. RENU compares your primary concern, your skin condition and recovery considerations before recommending an approach. Rather than selecting a procedure based on a photograph or a treatment trend, use the consultation to understand the options for your particular goals.'
+    ]),
+    p('compare-provider-2', [
+      'Useful questions include: What concerns does this option address? How does the approach differ from the alternative? Is my skin an appropriate candidate? What risks and alternatives should I understand? Which aftercare instructions apply to my proposed plan? You do not have to make a treatment decision before your questions have been answered.'
+    ]),
+    h2('compare-local', 'Discuss your options in Stuart or Tequesta'),
+    p('compare-local-1', [
+      'RENU Medical Aesthetics offers consultations at its ',
+      { text: 'Stuart clinic', href: '/locations/stuart/' },
+      ' and ',
+      { text: 'Tequesta clinic near Jupiter', href: '/locations/tequesta/' },
+      '. Whether you are considering microneedling or laser resurfacing, you can bring the same list of concerns and questions to either location. Review the individual treatment pages to get familiar with the options, then discuss which approach fits your skin and goals.'
+    ]),
+    p('compare-local-2', [
+      { text: 'Book a consultation at RENU', href: '/book' },
+      ' to talk through your options, understand the proposed plan and make an informed choice about your skin.'
+    ])
+  ]
 }];

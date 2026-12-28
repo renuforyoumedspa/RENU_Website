@@ -206,7 +206,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
 
       <article className="blog-post">
         <span className="blog-post__date">Updated {dateFmt.format(new Date(post._updatedAt || post.pubDate))}</span>
-        <h1 className="blog-post__title">{post.title}</h1>
+        <h1 className="blog-post__title">{post.slug === 'microneedling-vs-cool-laser' ? 'Microneedling or Cool Laser: which one fits your skin?' : post.title}</h1>
         <MedicalReview review={post.medicalReview} />
         {heroSrc && (
           <figure className="blog-post__figure blog-post__figure--hero">
