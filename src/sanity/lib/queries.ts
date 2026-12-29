@@ -3,6 +3,7 @@ import type { Area, Tech } from '@/data/taxonomy';
 import { isSanityConfigured } from '../env';
 import { MOCK_TREATMENTS, MOCK_BLOG_POSTS, MOCK_PRODUCTS, MOCK_TEAM_MEMBERS, MOCK_GALLERY_TILES, MOCK_HOMEPAGE_FEATURED_BEFORE_AFTERS } from './mock-data';
 import { STATIC_BLOG_POSTS } from '@/data/static-blog-posts';
+import { applyBlogPublicEdits } from '@/data/blog-public-edits';
 import type { MedicalReviewRecord } from '@/lib/medical-review';
 
 // Shared by treatment.beforeAfters and the homepage's featured picks — see
@@ -113,26 +114,46 @@ const TREATMENT_PROJECTION = `{
 // NEXT_PUBLIC_SANITY_PROJECT_ID is set (.env.local), this branch is never
 // taken again; nothing needs to be undone by hand.
 
+// Normalize public treatment labels at the data boundary, including related
+// cards, alt fallback and structured data. Leave the original CMS record and
+// unrelated medical/aftercare terminology intact.
+function publicTreatment(treatment: Treatment): Treatment {
+  if (treatment.slug !== 'kybella') return treatment;
+  const contentImage = treatment.contentImage;
+  const normalizedAlt = treatment.contentImageAlt?.replace('Kybella / DCA', 'Kybella®');
+  return {
+    ...treatment,
+    name: 'Kybella®',
+    contentImageAlt: normalizedAlt,
+    contentImage: normalizedAlt && contentImage && typeof contentImage === 'object'
+      ? { ...contentImage, alt: normalizedAlt } : contentImage,
+    blurb: 'A prescription injectable for moderate to severe fullness under the chin in adults.'
+  };
+}
+
 export async function getAllTreatments(): Promise<Treatment[]> {
-  if (!isSanityConfigured) return [...MOCK_TREATMENTS].sort((a, b) => a.name.localeCompare(b.name));
-  return client.fetch(`*[_type == "treatment"] | order(name asc) ${TREATMENT_PROJECTION}`);
+  const treatments = isSanityConfigured
+    ? await client.fetch<Treatment[]>(`*[_type == "treatment"] | order(name asc) ${TREATMENT_PROJECTION}`)
+    : [...MOCK_TREATMENTS].sort((a, b) => a.name.localeCompare(b.name));
+  return treatments.map(publicTreatment);
 }
 
 export async function getTreatmentBySlug(slug: string): Promise<Treatment | null> {
-  if (!isSanityConfigured) return MOCK_TREATMENTS.find((t) => t.slug === slug) || null;
-  return client.fetch(`*[_type == "treatment" && slug.current == $slug][0] ${TREATMENT_PROJECTION}`, { slug });
+  const treatment = isSanityConfigured
+    ? await client.fetch<Treatment | null>(`*[_type == "treatment" && slug.current == $slug][0] ${TREATMENT_PROJECTION}`, { slug })
+    : MOCK_TREATMENTS.find((t) => t.slug === slug) || null;
+  return treatment ? publicTreatment(treatment) : null;
 }
 
 export async function getRelatedTreatments(treatment: Treatment, limit = 3): Promise<Treatment[]> {
-  if (!isSanityConfigured) {
-    return MOCK_TREATMENTS.filter((t) => t._id !== treatment._id && t.areas.some((a) => treatment.areas.includes(a)))
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .slice(0, limit);
-  }
-  return client.fetch(
-    `*[_type == "treatment" && count(areas[@ in $areas]) > 0 && _id != $id] | order(name asc) [0...$limit] ${TREATMENT_PROJECTION}`,
-    { areas: treatment.areas, id: treatment._id, limit }
-  );
+  const related = isSanityConfigured
+    ? await client.fetch<Treatment[]>(
+        `*[_type == "treatment" && count(areas[@ in $areas]) > 0 && _id != $id] | order(name asc) [0...$limit] ${TREATMENT_PROJECTION}`,
+        { areas: treatment.areas, id: treatment._id, limit }
+      )
+    : MOCK_TREATMENTS.filter((t) => t._id !== treatment._id && t.areas.some((a) => treatment.areas.includes(a)))
+      .sort((a, b) => a.name.localeCompare(b.name)).slice(0, limit);
+  return related.map(publicTreatment);
 }
 
 export async function getQuizRecommendations(concern: string, noDowntime: boolean, limit = 3): Promise<Treatment[]> {
@@ -140,7 +161,7 @@ export async function getQuizRecommendations(concern: string, noDowntime: boolea
     ? await client.fetch<Treatment[]>(`*[_type == "treatment" && $concern in concerns] ${TREATMENT_PROJECTION}`, { concern })
     : MOCK_TREATMENTS.filter((t) => t.concerns.includes(concern));
   const ordered = noDowntime ? [...all.filter((t) => !t.techs.includes('Laser')), ...all.filter((t) => t.techs.includes('Laser'))] : all;
-  return ordered.slice(0, limit);
+  return ordered.slice(0, limit).map(publicTreatment);
 }
 
 // List view skips `body` — the blog index, sitemap and static params only
@@ -188,7 +209,7 @@ const STATIC_BLOG_POST_BY_SLUG = new Map(STATIC_BLOG_POSTS.map((post) => [post.s
 function withStaticBlogPosts(posts: BlogPost[]): BlogPost[] {
   return [
     ...STATIC_BLOG_POSTS,
-    ...posts.filter((post) => !STATIC_BLOG_POST_BY_SLUG.has(post.slug))
+    ...posts.filter((post) => !STATIC_BLOG_POST_BY_SLUG.has(post.slug)).map(applyBlogPublicEdits)
   ].sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
 }
 
@@ -206,14 +227,18 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> 
   if (REDIRECTED_BLOG_SLUGS.has(slug) || isRootBlogSlug(slug)) return null;
   const staticPost = STATIC_BLOG_POST_BY_SLUG.get(slug);
   if (staticPost) return staticPost;
-  if (!isSanityConfigured) return MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
-  return client.fetch(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug });
+  const post = isSanityConfigured
+    ? await client.fetch<BlogPost | null>(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug })
+    : MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
+  return post ? applyBlogPublicEdits(post) : null;
 }
 
 export async function getRootBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   if (!isRootBlogSlug(slug)) return null;
-  if (!isSanityConfigured) return MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
-  return client.fetch(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug });
+  const post = isSanityConfigured
+    ? await client.fetch<BlogPost | null>(`*[_type == "blogPost" && slug.current == $slug && draft != true][0] ${BLOG_PROJECTION}`, { slug })
+    : MOCK_BLOG_POSTS.find((p) => p.slug === slug && !p.draft) || null;
+  return post ? applyBlogPublicEdits(post) : null;
 }
 
 const PRODUCT_PROJECTION = `{ _id, brand, name, "slug": slug.current, note, image, buyUrl }`;
@@ -295,6 +320,7 @@ export async function getAgeInReverseSlides(): Promise<AgeInReverseSlide[]> {
       alt: s.photo?.alt,
       timeframe: s.timeframe,
       treatments: (s.treatments || []).filter((t): t is { name: string; slug: string; blurb?: string } => Boolean(t?.slug))
+        .map((t) => t.slug === 'kybella' ? { ...t, name: 'Kybella®', blurb: 'A prescription injectable for moderate to severe fullness under the chin in adults.' } : t)
     }));
 }
 
@@ -311,7 +337,7 @@ export async function getHomepageFeaturedBeforeAfters(): Promise<FeaturedBeforeA
     .filter((f): f is typeof f & { entry: BeforeAfterEntry } => Boolean(f.entry))
     .map((f) => ({
       key: f._key,
-      label: f.label || f.treatment?.name,
+      label: f.treatment?.slug === 'kybella' ? 'Kybella®' : f.label || f.treatment?.name,
       treatmentSlug: f.treatment?.slug,
       entry: f.entry
     }));

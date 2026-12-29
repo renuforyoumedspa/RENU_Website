@@ -11,8 +11,8 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'weekly'
   { path: '/about/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-15' },
   { path: '/contact/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: '/locations/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
-  { path: '/locations/stuart/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-23' },
-  { path: '/locations/tequesta/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-27' },
+  { path: '/locations/stuart/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-29' },
+  { path: '/locations/tequesta/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-29' },
   { path: '/events/', priority: 0.8, changeFrequency: 'weekly', lastModified: '2026-12-20' },
   { path: '/gallery/', priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-09-30' },
   { path: '/find-my-treatment/', priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-09-30' },
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const treatmentEntries: MetadataRoute.Sitemap = treatments.map((t) => ({
     url: `${SITE_URL}/treatments/${t.slug}/`,
-    lastModified: ['microneedling', 'coollaser', 'kybella', 'dysport', 'xeomin', 'sculptra', 'radiesse', 'necklift', 'browlift', 'renulift', 'restylane', 'lyft', 'hair', 'plasmapen', 'tightening', 'buttlift'].includes(t.slug) ? latestDate(['2026-12-28', t._updatedAt]) : ['ultherapy', 'lips'].includes(t.slug) ? latestDate(['2026-12-27', t._updatedAt]) : t.slug === 'botox' ? latestDate(['2026-12-23', t._updatedAt]) : t._updatedAt ? new Date(t._updatedAt) : undefined,
+    lastModified: t.slug === 'necklift' ? latestDate(['2026-12-29', t._updatedAt]) : ['microneedling', 'coollaser', 'kybella', 'dysport', 'xeomin', 'sculptra', 'radiesse', 'browlift', 'renulift', 'restylane', 'lyft', 'hair', 'plasmapen', 'tightening', 'buttlift'].includes(t.slug) ? latestDate(['2026-12-28', t._updatedAt]) : ['ultherapy', 'lips'].includes(t.slug) ? latestDate(['2026-12-27', t._updatedAt]) : t.slug === 'botox' ? latestDate(['2026-12-23', t._updatedAt]) : t._updatedAt ? new Date(t._updatedAt) : undefined,
     changeFrequency: 'monthly',
     priority: 0.8
   }));
