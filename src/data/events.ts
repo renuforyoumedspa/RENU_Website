@@ -42,6 +42,28 @@ export type FeaturedEvent = {
 // same record so visitors and search engines always receive identical facts.
 export const UPCOMING_EVENTS: UpcomingEvent[] = [];
 
+// A confirmed date is separate from an announced ticketed event. No Event
+// structured data is emitted until the name, venue and ticket listing exist.
+const SAVE_THE_DATE = {
+  dateTime: '2027-02-03T17:30:00-05:00',
+  dateLabel: 'Wednesday, February 3, 2027',
+  shortLabel: 'February 3, 2027',
+  timeLabel: '5:30 PM ET',
+  announcementDate: '2027-01-20',
+  announcementLabel: 'January 20',
+  endOfDay: '2027-02-04T00:00:00-05:00'
+};
+
+export function getSaveTheDate(now = new Date()) {
+  if (now >= new Date(SAVE_THE_DATE.endOfDay) ||
+      UPCOMING_EVENTS.some((event) => event.startDate.slice(0, 10) === SAVE_THE_DATE.dateTime.slice(0, 10))) return null;
+  return {
+    ...SAVE_THE_DATE,
+    announcementPending: now < new Date(`${SAVE_THE_DATE.announcementDate}T00:00:00-05:00`)
+  };
+}
+
+
 // Selected from RENU's strongest Eventbrite seminars and community events.
 // These describe the experience without publishing registration or revenue
 // figures for an individual event.
@@ -351,8 +373,8 @@ export const PAST_EVENTS: PastEvent[] = [
 
 export const EVENT_FAQS = [
   {
-    q: 'Are RENU seminars free?',
-    a: 'Yes. Our Sip & Talk seminars are free to attend, and an RSVP is required because seating is limited.'
+    q: 'How do I register for a RENU event?',
+    a: 'Each announced event includes registration or ticket details. Join the invitation list to hear when the next event opens for registration.'
   },
   {
     q: 'Where are the seminars held?',

@@ -6,14 +6,14 @@ import { SITE_URL } from '@/lib/seo';
 // next.config.ts) and the form each page's canonical tag names. A sitemap
 // URL that redirects is treated by Google as a mistake.
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly'; lastModified: string }[] = [
-  { path: '/', priority: 1, changeFrequency: 'weekly', lastModified: '2026-12-28' },
+  { path: '/', priority: 1, changeFrequency: 'weekly', lastModified: '2026-12-30' },
   { path: '/treatments/', priority: 0.9, changeFrequency: 'weekly', lastModified: '2026-12-27' },
   { path: '/about/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-15' },
   { path: '/contact/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: '/locations/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: '/locations/stuart/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-30' },
   { path: '/locations/tequesta/', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-12-30' },
-  { path: '/events/', priority: 0.8, changeFrequency: 'weekly', lastModified: '2026-12-20' },
+  { path: '/events/', priority: 0.8, changeFrequency: 'weekly', lastModified: '2026-12-30' },
   { path: '/gallery/', priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-09-30' },
   { path: '/find-my-treatment/', priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-09-30' },
   { path: '/financing/', priority: 0.5, changeFrequency: 'monthly', lastModified: '2026-12-21' }

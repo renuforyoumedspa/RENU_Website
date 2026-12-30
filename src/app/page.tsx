@@ -5,6 +5,7 @@ import { getAllTreatments, getTreatmentBySlug, getGalleryTiles, getAgeInReverseS
 import { imageSrc } from '@/sanity/lib/image';
 import { REVIEWS } from '@/data/site-data';
 import BookingLink from '@/components/BookingLink';
+import EventPromo from '@/components/EventPromo';
 import GalleryMasonry from '@/components/GalleryMasonry';
 import AgeInReverseCarousel, { type CarouselSlide } from '@/components/AgeInReverseCarousel';
 import { MOST_RECOMMENDED } from '@/data/recommended';
@@ -73,6 +74,8 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+
+      <EventPromo onlyWhenSaveTheDate />
 
       <section className="stat-bar" aria-label="RENU by the numbers">
         <div className="container">

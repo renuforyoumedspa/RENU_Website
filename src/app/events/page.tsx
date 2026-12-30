@@ -3,7 +3,7 @@ import Image from 'next/image';
 import BookingLink from '@/components/BookingLink';
 import EventSignupForm from '@/components/EventSignupForm';
 import Link from '@/components/Link';
-import { EVENT_FAQS, FEATURED_EVENTS, PAST_EVENTS, UPCOMING_EVENTS, type PastEvent, type UpcomingEvent } from '@/data/events';
+import { EVENT_FAQS, FEATURED_EVENTS, PAST_EVENTS, UPCOMING_EVENTS, getSaveTheDate, type PastEvent, type UpcomingEvent } from '@/data/events';
 import { LOCATIONS, SITE_NAME, SITE_URL, abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
 import styles from './page.module.css';
 
@@ -138,6 +138,7 @@ function PastEventListItem({ event }: { event: PastEvent }) {
 }
 
 export default function EventsPage() {
+  const save = getSaveTheDate();
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Events', path: '/events/' }
@@ -170,10 +171,10 @@ export default function EventsPage() {
         <div className={styles.heroContent}>
           <span className={styles.heroEyebrow}>RENU Events &amp; Sip + Talks</span>
           <h1 id="events-page-title">Medical Spa Events in Stuart &amp; Tequesta</h1>
-          <p>Meet Dr. Valerie Barrett, MD, learn about featured treatments and ask questions in a relaxed setting. Every confirmed event will appear here with its date, location and RSVP link.</p>
+          <p>{save ? <>Save the date for our next RENU event: <strong><time dateTime={save.dateTime}>{save.dateLabel} at {save.timeLabel}</time></strong>. {save.announcementPending ? `The topic will be announced and tickets go on sale ${save.announcementLabel}.` : 'Join the invitation list for the topic and ticket details.'}</> : 'Meet Dr. Valerie Barrett, MD, learn about featured treatments and ask questions in a relaxed setting. Every confirmed event will appear here with its date, location and RSVP link.'}</p>
           <div className={styles.heroActions}>
-            <Link className={styles.heroPrimary} href="#upcoming">Upcoming Events</Link>
-            <Link className={styles.heroSecondary} href="#event-notifications">Get Event Invitations</Link>
+            <Link className={styles.heroPrimary} href={save ? "#event-notifications" : "#upcoming"}>{save ? "Join the Invitation List" : "Upcoming Events"}</Link>
+            <Link className={styles.heroSecondary} href={save ? "#upcoming" : "#event-notifications"}>{save ? "Event Details" : "Get Event Invitations"}</Link>
           </div>
           <p className={styles.heroTrust}>Physician-led education · Stuart &amp; Tequesta, Florida</p>
         </div>
@@ -210,6 +211,18 @@ export default function EventsPage() {
                 );
               })}
             </div>
+          ) : save ? (
+            <article className={styles.emptyCard}>
+              <div>
+                <span className={styles.emptyLabel}>Save the Date</span>
+                <h3 className={styles.emptyTitle}><time dateTime={save.dateTime}>{save.dateLabel} · {save.timeLabel}</time></h3>
+                <p className={styles.emptyCopy}>{save.announcementPending ? `The event topic will be announced and tickets go on sale ${save.announcementLabel}. Join the invitation list for the announcement and ticket link.` : 'Join the invitation list for the event topic and ticket details.'}</p>
+              </div>
+              <div className={styles.emptyActions}>
+                <Link href="#event-notifications" className="btn btn--primary">Join the Invitation List</Link>
+                <p className={styles.emptyCopy}>Signing up is for event updates; it does not reserve a ticket.</p>
+              </div>
+            </article>
           ) : (
             <div className={styles.emptyCard}>
               <div>
@@ -231,10 +244,10 @@ export default function EventsPage() {
         <div className={styles.notifyInner}>
           <div className={styles.notifyCopy}>
             <span className={styles.notifyEyebrow}>Be First to Know</span>
-            <h2 id="event-notifications-heading">Get the next invitation.</h2>
-            <p>Receive new RENU event dates, featured topics and RSVP links for our <Link href="/locations/tequesta/">Tequesta</Link> and <Link href="/locations/stuart/">Stuart</Link> clinics.</p>
+            <h2 id="event-notifications-heading">{save ? 'Be in the know for February 3.' : 'Get the next invitation.'}</h2>
+            {save ? <p>Join the RENU event invitation list to hear the topic and get the ticket link when registration opens. {save.announcementPending && <>Save <time dateTime={save.announcementDate}>{save.announcementLabel}</time> for the announcement.</>}</p> : <p>Receive new RENU event dates, featured topics and RSVP links for our <Link href="/locations/tequesta/">Tequesta</Link> and <Link href="/locations/stuart/">Stuart</Link> clinics.</p>}
           </div>
-          <EventSignupForm />
+          <EventSignupForm buttonLabel={save ? "Join the Event Invitation List" : undefined} />
         </div>
       </section>
 

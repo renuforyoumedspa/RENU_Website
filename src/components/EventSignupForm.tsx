@@ -6,7 +6,7 @@ import styles from './EventSignupForm.module.css';
 
 const NETLIFY_FORM_ENDPOINT = '/__forms.html';
 
-export default function EventSignupForm() {
+export default function EventSignupForm({ buttonLabel = 'Notify Me About New Events' }: { buttonLabel?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
@@ -97,7 +97,7 @@ export default function EventSignupForm() {
       )}
 
       <button className={styles.button} type="submit" disabled={sending}>
-        {sending ? 'Joining…' : 'Notify Me About New Events'}
+        {sending ? 'Joining…' : buttonLabel}
       </button>
     </form>
   );
