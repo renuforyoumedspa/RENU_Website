@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import Link from '@/components/Link';
 import { relatedTreatmentSlugs } from '@/data/blog-related';
+import { normalizePublicArticleLinks } from '@/data/public-blog-links';
+import { treatmentLinkName } from '@/data/treatment-search-copy';
 import { resolveBeforeAfter } from '@/lib/before-after';
 import { SITE_NAME, abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
 import { imageSrc } from '@/sanity/lib/image';
@@ -112,9 +114,9 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
   const laserResources = LASER_ARTICLE_SLUGS.has(post.slug)
     ? LASER_RESOURCES.filter((resource) => resource.href !== pagePath)
     : [];
-  const bodyBlocks = Array.isArray(post.body) ? post.body : [];
+  const bodyBlocks = Array.isArray(post.body) ? normalizePublicArticleLinks(post.body) : [];
   const faqText = (key: string, style: string) => {
-    const block = bodyBlocks.find((item) => item?._key === key && item._type === 'block' && item.style === style);
+    const block = (Array.isArray(post.body) ? post.body : []).find((item) => item?._key === key && item._type === 'block' && item.style === style);
     return Array.isArray(block?.children)
       ? block.children.map((span: { text?: string }) => span.text || '').join('')
       : '';
@@ -257,7 +259,7 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
               </section>
               <PortableText value={bodyBlocks.slice(2) as never} components={components} />
             </>
-          ) : post.body ? <PortableText value={post.body as never} components={components} /> : null}
+          ) : post.body ? <PortableText value={bodyBlocks as never} components={components} /> : null}
         </div>
         {post.tags && post.tags.length > 0 && (
           <ul className="blog-post__tags" aria-label="Tags">
@@ -280,13 +282,12 @@ export default async function BlogArticle({ post, pagePath }: { post: BlogPost; 
         )}
         {related.length > 0 && (
           <aside className="blog-post__related" aria-labelledby="blog-related-heading">
-            <h2 id="blog-related-heading" className="blog-post__related-title">Related treatments at RENU</h2>
+            <h2 id="blog-related-heading" className="blog-post__related-title">Related treatment information</h2>
             <ul>
               {related.map((treatment) => (
                 <li key={treatment.slug}>
                   <Link href={`/treatments/${treatment.slug}/`}>
-                    <strong>{treatment.name}</strong>
-                    <span>{treatment.blurb}</span>
+                    <strong>{treatmentLinkName(treatment)}</strong>
                   </Link>
                 </li>
               ))}

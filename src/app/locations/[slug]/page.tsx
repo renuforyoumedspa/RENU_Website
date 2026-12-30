@@ -56,7 +56,9 @@ const FEATURED_TREATMENTS = [
   { name: 'Ultherapy®', href: '/treatments/ultherapy/', text: 'Noninvasive focused ultrasound treatment designed to support gradual lifting and tightening.' },
   { name: 'RENU Cool Laser', href: '/treatments/coollaser/', text: 'Laser skin resurfacing for texture, tone, fine lines and visible sun damage with limited downtime.' },
   { name: 'Microneedling', href: '/treatments/microneedling/', text: 'A collagen-supporting treatment for smoother-looking texture, pores and acne scarring.' },
-  { name: 'RENUlift™', href: '/treatments/renulift/', text: 'A nonsurgical thread lift designed to reposition the midface with no incisions.' },
+  { name: 'Nonsurgical Thread Lift', href: '/treatments/renulift/', text: 'Explore the thread lift treatment information and discuss your facial goals at a consultation.' },
+  { name: 'Lip Filler', href: '/treatments/lips/', text: 'Consultation for lip shape, volume and definition.' },
+  { name: 'Nonsurgical Neck Lift', href: '/treatments/necklift/', text: 'Explore consultation options for the neck and jawline.' },
   { name: 'Body Tightening', href: '/treatments/tightening/', text: 'Personalized body sculpting and skin-tightening options reviewed during consultation.' }
 ];
 

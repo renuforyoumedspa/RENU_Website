@@ -111,9 +111,13 @@ export function treatmentSummary(treatment: TreatmentInfo) {
   return COPY[treatment.slug]?.summary ?? treatment.blurb;
 }
 
+export function treatmentLinkName(treatment: TreatmentInfo) {
+  return COPY[treatment.slug]?.searchName ?? treatment.name;
+}
+
 export function treatmentSearchCopy(treatment: TreatmentInfo) {
   const copy = COPY[treatment.slug];
-  const name = copy?.searchName ?? treatment.name;
+  const name = treatmentLinkName(treatment);
   return {
     title: `${name} in Stuart & Tequesta, FL | RENU`,
     description: copy?.metaDescription ?? (copy?.technician

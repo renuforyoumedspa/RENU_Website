@@ -26,9 +26,24 @@ const RULES: [RegExp, string[]][] = [
   [/skin-care|facial|aging|life-stages|trends/, ['coollaser', 'ultherapy', 'botox']]
 ];
 
+// These restored guides are attracting the bulk of search traffic. Prioritize
+// the treatment actually discussed; on recovery guides avoid unrelated
+// promotional options rather than filling every slot with a fallback.
+const GUIDE_TREATMENTS: Record<string, string[]> = {
+  'microneedling-ruined-my-skin': ['microneedling'],
+  'treat-cystic-acne-after-microneedling': ['microneedling'],
+  'ultherapy-ruined-my-face': ['ultherapy'],
+  'cool-peel-recovery-day-by-day': ['coollaser'],
+  'co2-laser-recovery-photos': ['coollaser'],
+  'cool-peel-before-after': ['coollaser'],
+  'best-non-surgical-treatment-sagging-neck-jowls': ['necklift', 'renulift', 'ultherapy'],
+  'botox-double-chin-guide': ['botox', 'kybella', 'ultherapy']
+};
+
 const FALLBACK = ['ultherapy', 'coollaser', 'botox'];
 
 export function relatedTreatmentSlugs(post: { slug: string; title: string }, limit = 3): string[] {
+  if (GUIDE_TREATMENTS[post.slug]) return GUIDE_TREATMENTS[post.slug].slice(0, limit);
   const text = `${post.slug} ${post.title}`.toLowerCase();
   const out: string[] = [];
   for (const [re, slugs] of RULES) {
