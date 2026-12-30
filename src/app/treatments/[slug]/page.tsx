@@ -10,6 +10,7 @@ import { DEFAULT_VISIT_STEPS, getDefaultAccordions, getDefaultFaqs } from '@/dat
 import { treatmentSearchCopy, treatmentSummary } from '@/data/treatment-search-copy';
 import { EXOSOME_ADDON } from '@/data/add-ons';
 import BookingLink from '@/components/BookingLink';
+import ClinicChoice from '@/components/ClinicChoice';
 import EventPromo from '@/components/EventPromo';
 import MedicalReview from '@/components/MedicalReview';
 import { abs, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo';
@@ -270,6 +271,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             <BookingLink className="btn btn--on-band">{treatment.slug === 'dysport' ? 'Book a Dysport consult' : treatment.cta}</BookingLink>
             <Link href="/find-my-treatment/" className="btn btn--ghost-on-band">Is this right for me?</Link>
           </div>
+          <ClinicChoice />
         </div>
         <div className="detail-hero__media">
           {heroImageSrc ? (
@@ -415,12 +417,10 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
             <h2 className="detail-aside__title">Pick a time online</h2>
             <div className="detail-aside__actions">
               <BookingLink>Book Online</BookingLink>
-              <a href="tel:5614066123" className="detail-aside__call">Call 561-406-6123</a>
             </div>
+            <ClinicChoice variant="aside" />
             <p className="detail-aside__note">
-              <Link href="/locations/stuart/">Stuart</Link> (845 SE Osceola, 772-266-4450) or{' '}
-              <Link href="/locations/tequesta/">Tequesta</Link> (304 Tequesta Dr, 561-406-6123).
-              {' '}{isInjectable ? (
+              {isInjectable ? (
                 <>Injectable consultations and treatments are with <Link href="/about/#dr-barrett">Dr. Barrett</Link> and include an individualized facial assessment.</>
               ) : isLaserTechnicianTreatment ? (
                 <>This service is performed by a laser technician with over four years of experience who trained under <Link href="/about/#dr-barrett">Dr. Barrett</Link>. Your consultation includes a personalized assessment for this treatment.</>

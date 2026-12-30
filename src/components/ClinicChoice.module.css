@@ -1,0 +1,46 @@
+.choice {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--renu-border-muted);
+  max-width: 500px;
+}
+.dark {
+  color: var(--renu-white);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.clinics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clinic {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.location, .call {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.location {
+  font-weight: 600;
+}
+.dark .location { color: var(--renu-gold-light); }
+.dark .call { color: var(--renu-white); }
+.aside .clinics { grid-template-columns: 1fr; gap: 10px; }
+.aside .location, .aside .call { color: var(--renu-espresso); }
+.address { color: var(--renu-meta-gray); font-size: 13px; }
+.location:focus-visible, .call:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

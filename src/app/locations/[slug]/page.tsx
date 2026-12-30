@@ -133,7 +133,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
         <div className="detail-facts__cell"><div className="detail-facts__key">Address</div><div className="detail-facts__value">{location.street}<br />{location.city}, FL {location.zip}</div></div>
         <div className="detail-facts__cell"><div className="detail-facts__key">Phone</div><div className="detail-facts__value"><a href={`tel:${location.phone}`}>{location.phone.replace('+1-', '')}</a></div></div>
         <div className="detail-facts__cell"><div className="detail-facts__key">Hours</div><div className="detail-facts__value">Mon–Fri<br />9:00–5:00</div></div>
-        <div className="detail-facts__cell"><div className="detail-facts__key">Patient reviews</div><div className="detail-facts__value">{review.count}<br />{review.rating.toFixed(1)}★ average</div></div>
+        <div className="detail-facts__cell"><div className="detail-facts__key">Google reviews</div><div className="detail-facts__value">{review.count}<br />{review.rating.toFixed(1)}★ average<br /><a href={location.mapUrl} target="_blank" rel="noopener" aria-label={`Read Google reviews for RENU ${location.city}`}>Read Google reviews</a></div></div>
       </section>
 
       <section className="section section--bg-surface">

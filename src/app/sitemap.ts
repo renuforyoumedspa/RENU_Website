@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/seo';
 // URL that redirects is treated by Google as a mistake.
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly'; lastModified: string }[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly', lastModified: '2026-12-30' },
-  { path: '/treatments/', priority: 0.9, changeFrequency: 'weekly', lastModified: '2026-12-27' },
+  { path: '/treatments/', priority: 0.9, changeFrequency: 'weekly', lastModified: '2026-12-30' },
   { path: '/about/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-15' },
   { path: '/contact/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: '/locations/', priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const treatmentEntries: MetadataRoute.Sitemap = treatments.map((t) => ({
     url: `${SITE_URL}/treatments/${t.slug}/`,
-    lastModified: t.slug === 'necklift' ? latestDate(['2026-12-29', t._updatedAt]) : ['microneedling', 'coollaser', 'kybella', 'dysport', 'xeomin', 'sculptra', 'radiesse', 'browlift', 'renulift', 'restylane', 'lyft', 'hair', 'plasmapen', 'tightening', 'buttlift'].includes(t.slug) ? latestDate(['2026-12-28', t._updatedAt]) : ['ultherapy', 'lips'].includes(t.slug) ? latestDate(['2026-12-27', t._updatedAt]) : t.slug === 'botox' ? latestDate(['2026-12-23', t._updatedAt]) : t._updatedAt ? new Date(t._updatedAt) : undefined,
+    lastModified: latestDate(['2026-12-30', t._updatedAt]),
     changeFrequency: 'monthly',
     priority: 0.8
   }));

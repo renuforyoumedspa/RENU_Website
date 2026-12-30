@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getAllTreatments } from '@/sanity/lib/queries';
 import TreatmentCards from '@/components/TreatmentCards';
+import ClinicChoice from '@/components/ClinicChoice';
 import TreatmentsGrid from '@/components/TreatmentsGrid';
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default async function TreatmentsIndexPage() {
           <span className="idx-header__eyebrow">All treatments</span>
           <h1 className="idx-header__title">Nonsurgical treatments in Stuart and Tequesta</h1>
           <p className="idx-header__lead">Explore {treatments.length} treatments for the face, skin, body and hair. Find out what each treatment is for and how to book a consultation.</p>
+          <ClinicChoice />
         </div>
       </section>
 

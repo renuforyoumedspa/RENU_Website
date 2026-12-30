@@ -95,7 +95,7 @@ export default async function HomePage() {
               alt={about.drBarrettPortrait.alt || 'Dr. Valerie Barrett, MD'}
               fill
               sizes="(min-width: 960px) 40vw, 90vw"
-              priority
+              loading="lazy"
             />
           </div>
           <div className="provider__content">
