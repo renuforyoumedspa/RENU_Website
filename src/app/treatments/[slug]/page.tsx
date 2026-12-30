@@ -18,6 +18,11 @@ import { medicalReviewWebPageJsonLd } from '@/lib/medical-review';
 
 const COOL_LASER_GUIDES = [
   {
+    href: '/blog/laser-resurfacing-season-south-florida/',
+    title: 'Planning laser resurfacing in South Florida',
+    text: 'Prepare questions for your consultation in Stuart or Tequesta, near Jupiter.'
+  },
+  {
     href: '/cool-peel-before-after/',
     title: 'CoolPeel before and after',
     text: 'See existing RENU Cool Laser patient results and learn what makes a useful comparison.'
@@ -33,6 +38,26 @@ const COOL_LASER_GUIDES = [
     text: 'Understand what recovery photographs can show and why settings, treatment depth and healing matter.'
   }
 ] as const;
+
+
+// Existing patient aftercare pages, not new clinical guidance. Only map
+// treatments whose procedure matches the documented instructions; do not
+// infer a device, product, or protocol from a similar treatment name.
+const TREATMENT_AFTERCARE = {
+  botox: { href: '/botox-xeomin-dysport-post-care-instructions/', label: 'Wrinkle-relaxing injectable aftercare instructions' },
+  dysport: { href: '/botox-xeomin-dysport-post-care-instructions/', label: 'Wrinkle-relaxing injectable aftercare instructions' },
+  xeomin: { href: '/botox-xeomin-dysport-post-care-instructions/', label: 'Wrinkle-relaxing injectable aftercare instructions' },
+  lips: { href: '/dermal-filler-post-care-instructions/', label: 'Dermal filler aftercare instructions' },
+  restylane: { href: '/dermal-filler-post-care-instructions/', label: 'Dermal filler aftercare instructions' },
+  lyft: { href: '/dermal-filler-post-care-instructions/', label: 'Dermal filler aftercare instructions' },
+  sculptra: { href: '/sculptra-post-care-instructions/', label: 'Collagen-stimulating injectable aftercare instructions' },
+  microneedling: { href: '/microneedling-post-care-instructions/', label: 'Microneedling aftercare instructions' }
+} as const satisfies Record<string, { href: string; label: string }>;
+
+const BROW_LIFT_COMPARISON_FAQ = {
+  q: 'Is a thread brow lift the same as a wrinkle-relaxing injectable?',
+  a: 'No. A thread brow lift uses threads to support the brow, while wrinkle-relaxing injectables act on muscles. They are different approaches. A consultation with RENU helps you discuss which, if either, fits your goals.'
+};
 
 const CONSERVATIVE_FACT_OVERRIDES: Partial<Record<string, { resultsShow: string; lasts: string }>> = {
   renulift: { resultsShow: 'Discussed at consult', lasts: 'Varies by patient' },
@@ -137,7 +162,12 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     : [...authoredFaqs, ...getDefaultFaqs(treatment).slice(0, 5 - authoredFaqs.length)];
   // RENU does not publish treatment pricing or cost guidance online. Keep
   // price questions out of both the visible FAQ and FAQPage structured data.
-  const faqs = baseFaqs.filter((faq) => !isPriceQuestion(faq.q));
+  const faqs = baseFaqs.filter((faq) => !isPriceQuestion(faq.q)).map((faq) =>
+    treatment.slug === 'browlift' && /^What concerns does RENU[’']s Brow Lift page address\?$/i.test(faq.q)
+      ? BROW_LIFT_COMPARISON_FAQ
+      : faq
+  );
+  const aftercare = TREATMENT_AFTERCARE[treatment.slug as keyof typeof TREATMENT_AFTERCARE];
   // Before & after photos from Sanity (treatment → "Before & after photos").
   const realBeforeAfters = (treatment.beforeAfters || [])
     .map((entry) => ({ entry, resolved: resolveBeforeAfter(entry) }))
@@ -448,6 +478,11 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
               </div>
             ))}
           </div>
+          {aftercare && (
+            <div className="detail-treats__prose" style={{ marginTop: 24 }}>
+              <p><strong>Already had your treatment?</strong> If your provider gave you these instructions, you can revisit the <Link href={aftercare.href}>{aftercare.label}</Link>. Follow the personalized guidance from your visit, and contact your RENU clinic with questions.</p>
+            </div>
+          )}
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { blogPostPath, getAllTreatments, getAllBlogPosts } from '@/sanity/lib/queries';
 import { SITE_URL } from '@/lib/seo';
+import { POST_CARE_PAGES } from '@/data/post-care';
 
 // Every URL here ends in "/" — the form the site serves (trailingSlash in
 // next.config.ts) and the form each page's canonical tag names. A sitemap
@@ -51,5 +52,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The blog index only goes in once there's something on it.
   const blogIndexEntry: MetadataRoute.Sitemap = posts.length ? [{ url: `${SITE_URL}/blog/`, lastModified: latestDate(['2026-12-27', ...posts.map((p) => p._updatedAt || p.pubDate)]), changeFrequency: 'weekly', priority: 0.6 }] : [];
 
-  return [...staticEntries, ...treatmentEntries, ...blogIndexEntry, ...blogEntries];
+  // Already-public, indexable patient instruction pages. Do not pretend
+  // their content was changed just because they are added to the sitemap.
+  const aftercareEntries: MetadataRoute.Sitemap = POST_CARE_PAGES.map((page) => ({
+    url: `${SITE_URL}/${page.slug}/`,
+    // Last actual content/metadata change: bd4655a, December 11.
+    lastModified: "2026-12-11"
+  }));
+
+  return [...staticEntries, ...treatmentEntries, ...blogIndexEntry, ...blogEntries, ...aftercareEntries];
 }

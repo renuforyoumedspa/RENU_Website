@@ -204,4 +204,78 @@ export const STATIC_BLOG_POSTS: BlogPost[] = [{
       ' to talk through your options, understand the proposed plan and make an informed choice about your skin.'
     ])
   ]
+}, {
+  _id: 'static-laser-resurfacing-season-south-florida',
+  slug: 'laser-resurfacing-season-south-florida',
+  title: 'Laser Resurfacing in South Florida: Planning Your Consultation',
+  description: 'Considering laser skin resurfacing near Stuart, Tequesta or Jupiter? Prepare questions about your skin goals, outdoor activities and personalized aftercare at RENU.',
+  pubDate: '2026-12-30T13:10:00.000Z',
+  _updatedAt: '2026-12-30T13:10:00.000Z',
+  tags: ['Laser skin resurfacing', 'Stuart', 'Tequesta', 'Jupiter', 'Consultation planning'],
+  draft: false,
+  body: [
+    p('laser-plan-intro', [
+      'South Florida life often means a calendar filled with outdoor activities, celebrations, travel and time with family. If you are considering laser skin resurfacing during the social season, your plans are useful information to bring to a consultation. The aim is to discuss your skin goals and the practical details of a possible treatment before you make a decision—not to choose a treatment simply because a particular month has arrived.'
+    ]),
+    p('laser-plan-intro-2', [
+      'RENU Medical Aesthetics offers ',
+      { text: 'laser skin resurfacing consultations', href: '/treatments/coollaser/' },
+      ' in Stuart and Tequesta. The Tequesta clinic is also an option for patients from nearby Jupiter and Palm Beach Gardens. This guide is designed to help you organize questions for your individual consultation, rather than give a treatment schedule or a recovery plan.'
+    ]),
+    h2('laser-plan-goals', 'Start with your skin goals'),
+    p('laser-plan-goals-1', [
+      'The treatment information on RENU’s laser resurfacing page focuses on uneven texture and tone, fine lines and visible sun damage. If more than one of those concerns matters to you, consider how you would describe each to your provider. Are you concerned about rough-looking texture on one area, or about the way your skin looks overall? Bring the questions that are most relevant to you, including concerns that may not be addressed by resurfacing.'
+    ]),
+    p('laser-plan-goals-2', [
+      'Your consultation is an opportunity to review your goals, previous treatments, relevant health information and the areas you want to address. Tell your RENU provider what you would like to change and what you would prefer to leave unchanged. Ask which options are appropriate for your skin, what the proposed plan is intended to address, and what alternatives or risks you should understand. You do not need to arrive with a treatment decision already made.'
+    ]),
+    h2('laser-plan-outdoors', 'Bring your outdoor plans into the conversation'),
+    p('laser-plan-outdoors-1', [
+      'In Florida, questions about outdoor activities can be part of planning a resurfacing consultation. Share your usual routine, including outdoor work, sports, boating, beach outings and travel, so that your provider understands what your everyday life looks like. If you have upcoming commitments, mention those as well. The right aftercare and sun-protection plan is something to discuss with the treating provider for your particular situation.'
+    ]),
+    p('laser-plan-outdoors-2', [
+      'Rather than following a general online calendar, ask RENU how your particular plans fit with the proposed treatment and personalized aftercare. Tell your provider about the skincare products you use and any questions about managing your usual routine. If anything about the instructions is unclear, ask for clarification before deciding whether to proceed.'
+    ]),
+    h2('laser-plan-calendar', 'Discuss your calendar without assuming a treatment deadline'),
+    p('laser-plan-calendar-1', [
+      'Some patients begin researching aesthetic care because they have a wedding, a family gathering or a busy social season in mind. Others are simply considering options for their skin and have no specific occasion. In either case, share your priorities with RENU. An important date is a topic for the consultation, not a guarantee of an outcome or a reason to assume that a procedure is appropriate.'
+    ]),
+    p('laser-plan-calendar-2', [
+      'If you are interested in learning about RENU before choosing a consultation, the ',
+      { text: 'clinic events page', href: '/events/' },
+      ' lists upcoming opportunities to stay informed. A personal consultation is the place to ask questions specific to your skin and medical history.'
+    ]),
+    h2('laser-plan-questions', 'Questions to bring to your consultation'),
+    p('laser-plan-questions-1', [
+      'Consider writing down the questions you want to ask: Is laser resurfacing appropriate for my skin concerns? How does it differ from other options? What benefits, alternatives and possible risks should I understand? Who performs my treatment? What personalized instructions would I receive? How can I contact the clinic if I have questions afterward? Your provider should explain the proposed plan before you decide whether to proceed.'
+    ]),
+    p('laser-plan-questions-2', [
+      'If you are comparing options for texture, read RENU’s ',
+      { text: 'microneedling and laser resurfacing comparison', href: '/blog/microneedling-vs-cool-laser/' },
+      '. Use it to prepare questions, not to select a treatment without an individualized assessment.'
+    ]),
+    h2('laser-plan-aftercare', 'Use recovery resources to prepare questions'),
+    p('laser-plan-aftercare-1', [
+      'RENU’s ',
+      { text: 'laser resurfacing recovery guide', href: '/cool-peel-recovery-day-by-day/' },
+      ' and ',
+      { text: 'guide to interpreting recovery photographs', href: '/co2-laser-recovery-photos/' },
+      ' offer context for a conversation about recovery. Photographs are not guarantees of results. These resources do not replace the personalized post-care instructions provided by your treating technician.'
+    ]),
+    p('laser-plan-aftercare-2', [
+      'At RENU, laser resurfacing is performed by a laser technician with over four years of experience who trained under Dr. Valerie Barrett. Ask your provider to explain the proposed treatment and the instructions relevant to your individual plan. Your consultation is also an opportunity to discuss who to contact with questions about care.'
+    ]),
+    h2('laser-plan-local', 'Plan your visit in Stuart or Tequesta'),
+    p('laser-plan-local-1', [
+      'Choose RENU’s ',
+      { text: 'Stuart clinic', href: '/locations/stuart/' },
+      ' on SE Osceola Street, or the ',
+      { text: 'Tequesta clinic near Jupiter', href: '/locations/tequesta/' },
+      ' on Tequesta Drive. Both locations offer consultations where you can discuss your skin concerns, your health history and the questions you have about resurfacing.'
+    ]),
+    p('laser-plan-local-2', [
+      { text: 'Book a consultation with RENU', href: 'https://app.decodahealth.com/renu/self-schedule' },
+      ', or call Stuart at 772-266-4450 or Tequesta at 561-406-6123. Bring your questions so you can make an informed decision about the options available to you.'
+    ])
+  ]
 }];

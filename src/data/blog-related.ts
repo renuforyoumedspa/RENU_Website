@@ -30,6 +30,8 @@ const RULES: [RegExp, string[]][] = [
 // the treatment actually discussed; on recovery guides avoid unrelated
 // promotional options rather than filling every slot with a fallback.
 const GUIDE_TREATMENTS: Record<string, string[]> = {
+  // The planning guide has its own contextual links; avoid unrelated generic cards.
+  'laser-resurfacing-season-south-florida': [],
   'microneedling-ruined-my-skin': ['microneedling'],
   'treat-cystic-acne-after-microneedling': ['microneedling'],
   'ultherapy-ruined-my-face': ['ultherapy'],
