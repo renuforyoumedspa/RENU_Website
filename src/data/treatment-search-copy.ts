@@ -95,7 +95,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   ultherapy: {
     searchName: 'Ultherapy® Skin Tightening',
     summary: 'Focused ultrasound skin tightening for the face, chest and décolleté. Offered in Stuart and Tequesta, FL.',
-    metaDescription: 'Ultherapy® in Stuart and Tequesta, performed by a laser technician with over four years of experience who trained under Dr. Barrett.',
+    metaDescription: 'Ultherapy® skin tightening in Stuart and Tequesta, near Jupiter, by a laser technician trained under Dr. Barrett. Explore treatment and book a consultation.',
     technician: true
   },
   xeomin: {
@@ -119,7 +119,9 @@ export function treatmentSearchCopy(treatment: TreatmentInfo) {
   const copy = COPY[treatment.slug];
   const name = treatmentLinkName(treatment);
   return {
-    title: `${name} in Stuart & Tequesta, FL | RENU`,
+    title: treatment.slug === 'ultherapy'
+      ? 'Ultherapy® in Stuart & Tequesta, FL, near Jupiter | RENU'
+      : `${name} in Stuart & Tequesta, FL | RENU`,
     description: copy?.metaDescription ?? (copy?.technician
       ? `${name} in Stuart and Tequesta, near Jupiter, FL, ${TECHNICIAN_CREDIT}.`
       : `${treatmentSummary(treatment)} Visit RENU in Stuart or Tequesta, FL, near Jupiter and Palm Beach Gardens.`)

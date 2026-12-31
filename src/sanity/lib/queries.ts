@@ -118,6 +118,18 @@ const TREATMENT_PROJECTION = `{
 // cards, alt fallback and structured data. Leave the original CMS record and
 // unrelated medical/aftercare terminology intact.
 function publicTreatment(treatment: Treatment): Treatment {
+  if (treatment.slug === 'lyft' && Array.isArray(treatment.body)) {
+    // Retain the clinic links and all other authored CMS copy.
+    return {
+      ...treatment,
+      body: treatment.body.map((block) => block?._type === 'block' && Array.isArray(block.children)
+        ? { ...block, children: block.children.map((span: { text?: string }) =>
+            typeof span.text === 'string'
+              ? { ...span, text: span.text.replace('Patients also visit from nearby Treasure Coast and Palm Beach County communities.', 'Patients also come from Jupiter, Palm Beach Gardens, Hobe Sound and Palm City.') }
+              : span) }
+        : block)
+    };
+  }
   if (treatment.slug !== 'kybella') return treatment;
   const contentImage = treatment.contentImage;
   const normalizedAlt = treatment.contentImageAlt?.replace('Kybella / DCA', 'Kybella®');

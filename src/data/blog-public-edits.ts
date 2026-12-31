@@ -4,6 +4,8 @@ import type { BlogPost } from '@/sanity/lib/queries';
 // original records, media, provider attribution and URL; a newer CMS edit
 // supersedes this release so clinician-approved future edits are not masked.
 const EDITED_AT = '2026-12-29T13:30:00Z';
+const JUPITER_CONTACT_EDITED_AT = '2026-12-31T13:45:00Z';
+const JUPITER_ULTHERAPY_SLUG = 'jupiter-residents-ask-where-can-ultherapy-be-performed';
 const BOTOX_PATH = '/treatments/botox/';
 const DURATION_SLUG = 'how-long-does-botox-last';
 const NECK_GUIDE_SLUG = 'best-non-surgical-treatment-sagging-neck-jowls';
@@ -52,6 +54,21 @@ const durationReplacements: Record<string, ReturnType<typeof block>> = {
 };
 
 export function applyBlogPublicEdits(post: BlogPost): BlogPost {
+  if (post.slug === JUPITER_ULTHERAPY_SLUG) {
+    if (post._updatedAt && Date.parse(post._updatedAt) > Date.parse(JUPITER_CONTACT_EDITED_AT)) return post;
+    const body = Array.isArray(post.body) ? post.body : undefined;
+    // List projection has no body; keep the article and sitemap dates aligned.
+    if (!body) return { ...post, _updatedAt: JUPITER_CONTACT_EDITED_AT };
+    if (!body.some((item) => item?._key === 'jup26-18')) return post;
+    const contact = block('renu-jupiter-contact', [
+      'Call Tequesta at ', { text: '561-406-6123', href: 'tel:+15614066123' },
+      ' or Stuart at ', { text: '772-266-4450', href: 'tel:+17722664450' }, '.'
+    ]);
+    return {
+      ...post, _updatedAt: JUPITER_CONTACT_EDITED_AT,
+      body: body.flatMap((item) => item?._key === 'jup26-18' ? [item, contact] : [item])
+    };
+  }
   const anchorAfter = LINKED_POSTS[post.slug];
   if (post.slug !== DURATION_SLUG && post.slug !== NECK_GUIDE_SLUG && !anchorAfter) return post;
   if (post._updatedAt && Date.parse(post._updatedAt) > Date.parse(EDITED_AT)) return post;

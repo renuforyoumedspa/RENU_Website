@@ -67,6 +67,7 @@ const components: PortableTextComponents = {
   marks: {
     link: ({ value, children }: { value?: { href?: string }; children: React.ReactNode }) => {
       const href = value?.href || '#';
+      if (href.startsWith('tel:')) return <a href={href}>{children}</a>;
       return href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
     }
   }

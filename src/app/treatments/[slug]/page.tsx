@@ -162,11 +162,29 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
     : [...authoredFaqs, ...getDefaultFaqs(treatment).slice(0, 5 - authoredFaqs.length)];
   // RENU does not publish treatment pricing or cost guidance online. Keep
   // price questions out of both the visible FAQ and FAQPage structured data.
-  const faqs = baseFaqs.filter((faq) => !isPriceQuestion(faq.q)).map((faq) =>
-    treatment.slug === 'browlift' && /^What concerns does RENU[’']s Brow Lift page address\?$/i.test(faq.q)
-      ? BROW_LIFT_COMPARISON_FAQ
-      : faq
-  );
+  const faqs = baseFaqs.filter((faq) => !isPriceQuestion(faq.q)).map((faq) => {
+    if (treatment.slug === 'browlift' && /^What concerns does RENU[’']s Brow Lift page address\?$/i.test(faq.q)) {
+      return BROW_LIFT_COMPARISON_FAQ;
+    }
+    if (treatment.slug === 'ultherapy' && faq.q === 'What happens at a Ultherapy® consultation?') {
+      return { ...faq, q: 'What happens at an Ultherapy® consultation?' };
+    }
+    // Use patient questions, not descriptions of the website. Retain the
+    // concerns and individual assessment already documented for these options.
+    if (treatment.slug === 'lyft' && faq.q === 'What concerns does the RENU Restylane Lyft page address?') {
+      return {
+        q: 'What can Restylane Lyft help with?',
+        a: 'RENU considers this firmer filler for selected cheek-volume and facial-definition goals, including projection higher on the cheekbone. Dr. Barrett determines whether this option, another option or no treatment is appropriate at your consultation.'
+      };
+    }
+    if (treatment.slug === 'radiesse' && faq.q === 'What areas does the RENU Radiesse page address?') {
+      return {
+        q: 'What can Radiesse help with?',
+        a: 'Jawline and lower-face contour are among the concerns discussed at RENU; the treatment information also includes a hand rejuvenation patient example. Dr. Barrett confirms the appropriate treatment area during consultation.'
+      };
+    }
+    return faq;
+  });
   const aftercare = TREATMENT_AFTERCARE[treatment.slug as keyof typeof TREATMENT_AFTERCARE];
   // Before & after photos from Sanity (treatment → "Before & after photos").
   const realBeforeAfters = (treatment.beforeAfters || [])
