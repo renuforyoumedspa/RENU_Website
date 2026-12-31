@@ -1,9 +1,16 @@
+import { BOOKING_URL } from '@/data/site-data';
+
 // Internal migration targets verified on the live site. Keep the historical
 // redirects themselves for inbound links, but render a direct canonical link
 // when an existing article refers to a current page. Do not turn an article's
 // mention of a discontinued product or a broad concern into a recommendation
 // for a different treatment.
 const DIRECT_DESTINATIONS: Record<string, string> = {
+  // Direct booking links use the existing Decoda destination, avoiding a
+  // redirect and allowing the existing opt-in booking_click listener to
+  // recognize the action without collecting any additional user data.
+  '/book': BOOKING_URL,
+  '/book/': BOOKING_URL,
   '/blog/lip-filler-how-it-creats-perfict-pout/': '/treatments/lips/',
   '/treatments/templelift/': '/treatments/renulift/',
   '/blog/pdo-threads-the-latest-trends/': '/treatments/renulift/',
