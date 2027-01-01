@@ -4,6 +4,9 @@ import type { BlogPost } from '@/sanity/lib/queries';
 // original records, media, provider attribution and URL; a newer CMS edit
 // supersedes this release so clinician-approved future edits are not masked.
 const EDITED_AT = '2026-12-29T13:30:00Z';
+const CONSULTATION_EDITS_AT = '2027-01-01T09:06:00Z';
+const LASER_RESULTS_SLUG = 'cool-peel-before-after';
+const ULTHERAPY_COMPARISON_SLUG = 'ultherapy-vs-facelift';
 const JUPITER_CONTACT_EDITED_AT = '2026-12-31T13:45:00Z';
 const JUPITER_ULTHERAPY_SLUG = 'jupiter-residents-ask-where-can-ultherapy-be-performed';
 const BOTOX_PATH = '/treatments/botox/';
@@ -54,6 +57,37 @@ const durationReplacements: Record<string, ReturnType<typeof block>> = {
 };
 
 export function applyBlogPublicEdits(post: BlogPost): BlogPost {
+  // The medical discussion, images and attribution stay intact. Add a
+  // location-specific next step to these existing patient guides.
+  if (post.slug === LASER_RESULTS_SLUG || post.slug === ULTHERAPY_COMPARISON_SLUG) {
+    if (post._updatedAt && Date.parse(post._updatedAt) > Date.parse(CONSULTATION_EDITS_AT)) return post;
+    const body = Array.isArray(post.body) ? post.body : undefined;
+    if (!body) return { ...post, _updatedAt: CONSULTATION_EDITS_AT };
+    const isLaserResults = post.slug === LASER_RESULTS_SLUG;
+    const anchor = isLaserResults ? 'restore48' : 'uvf-27';
+    if (!body.some((item) => item?._key === anchor)) return post;
+    const nextStep = isLaserResults ? [
+      block('renu-laser-consult-heading', ['Considering laser resurfacing?'], 'h2'),
+      block('renu-laser-consult', [
+        'If you are looking at these photographs to decide what to ask about at your consultation, read our ',
+        { text: 'laser skin resurfacing treatment page', href: '/treatments/coollaser/' },
+        '. Coming from Jupiter? Our ', { text: 'Tequesta clinic', href: '/locations/tequesta/' },
+        ' is on Tequesta Drive. ', { text: 'Call 561-406-6123', href: 'tel:+15614066123' },
+        ' or ', { text: 'book a consultation', href: '/book/' },
+        '. You can also visit our ', { text: 'Stuart clinic', href: '/locations/stuart/' }, '.'
+      ])
+    ] : [
+      block('renu-ultherapy-consult-location', [
+        'If you are visiting from Jupiter, see our ', { text: 'Tequesta clinic', href: '/locations/tequesta/' },
+        ' for directions or ', { text: 'call 561-406-6123', href: 'tel:+15614066123' },
+        '. Our ', { text: 'Stuart clinic', href: '/locations/stuart/' }, ' is also available.'
+      ])
+    ];
+    return {
+      ...post, _updatedAt: CONSULTATION_EDITS_AT,
+      body: body.flatMap((item) => item?._key === anchor ? [item, ...nextStep] : [item])
+    };
+  }
   if (post.slug === JUPITER_ULTHERAPY_SLUG) {
     if (post._updatedAt && Date.parse(post._updatedAt) > Date.parse(JUPITER_CONTACT_EDITED_AT)) return post;
     const body = Array.isArray(post.body) ? post.body : undefined;

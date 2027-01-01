@@ -22,8 +22,8 @@ const HOMEPAGE_GALLERY_LIMIT = 12;
 // The first six of the client's most recommended treatments.
 const FAVORITE_IDS = MOST_RECOMMENDED.slice(0, 6);
 const FAVORITE_CTA_LABELS: Record<string, string> = {
-  ultherapy: 'Lift & Tighten Naturally',
-  coollaser: 'Get Flawless Skin',
+  ultherapy: 'Book a Consultation',
+  coollaser: 'Book a Laser Consultation',
   necklift: 'Redefine Your Neck',
   browlift: 'Raise Your Brow',
   tightening: 'Sculpt & Tighten',

@@ -23,7 +23,7 @@ const COPY: Partial<Record<string, { searchName: string; summary: string; metaDe
   coollaser: {
     searchName: 'Cool Laser Skin Resurfacing',
     summary: 'RENU Cool Laser is a laser resurfacing treatment for uneven texture and tone, fine lines and sun damage, with about 3–5 days of downtime. Offered in Stuart and Tequesta, FL.',
-    metaDescription: 'Cool Laser resurfacing in Stuart and Tequesta, performed by a laser technician with over four years of experience who trained under Dr. Barrett.',
+    metaDescription: 'Explore laser skin resurfacing in Stuart and at our Tequesta clinic near Jupiter. Treatments are performed by a laser technician trained under Dr. Barrett.',
     technician: true
   },
   dysport: {
@@ -121,7 +121,9 @@ export function treatmentSearchCopy(treatment: TreatmentInfo) {
   return {
     title: treatment.slug === 'ultherapy'
       ? 'Ultherapy® in Stuart & Tequesta, FL, near Jupiter | RENU'
-      : `${name} in Stuart & Tequesta, FL | RENU`,
+      : treatment.slug === 'coollaser'
+        ? 'Cool Laser Resurfacing in Stuart & Tequesta, near Jupiter | RENU'
+        : `${name} in Stuart & Tequesta, FL | RENU`,
     description: copy?.metaDescription ?? (copy?.technician
       ? `${name} in Stuart and Tequesta, near Jupiter, FL, ${TECHNICIAN_CREDIT}.`
       : `${treatmentSummary(treatment)} Visit RENU in Stuart or Tequesta, FL, near Jupiter and Palm Beach Gardens.`)

@@ -405,6 +405,7 @@ export default async function TreatmentDetailPage({ params }: { params: Promise<
                     <section>
                       <h3>Explore treatment and location guides</h3>
                       <p>Read our <Link href="/blog/ultherapy-vs-facelift/">comparison of ultrasound skin tightening and surgical facelift</Link> or our <Link href="/blog/jupiter-residents-ask-where-can-ultherapy-be-performed/">guide for patients near Jupiter</Link>.</p>
+                      <p>Visiting from Jupiter? See the <Link href="/locations/tequesta/">Tequesta clinic</Link> for directions and contact details before you book.</p>
                     </section>
                   )}
                   {treatment.slug === 'restylane' && (
